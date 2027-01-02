@@ -12,23 +12,35 @@ import dev.octri.showcase.resend.models.GetUsageResponseSuccess
 object Usage {
 
     /**
-     * Retrieves current account usage and plan limits. Use the response to review consumption and limits across email,
-     * contacts, segments, broadcasts, AI credits, automation runs, domains, and rate limits.
+     * Retrieves current account usage and plan limits. Use the response to review consumption and
+     * limits across email, contacts, segments, broadcasts, AI credits, automation runs, domains,
+     * and rate limits.
      *
      * Retrieve your account's current usage and plan limits.
      */
-    suspend fun usageGet(clientConfig: ClientConfig, options: RequestOptions? = null): GetUsageResponseSuccess {
+    suspend fun usageGet(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): GetUsageResponseSuccess {
         return usageGetWithRawResponse(clientConfig, options).data
     }
 
-    /** [usageGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [usageGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun usageGetWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetUsageResponseSuccess> {
         return SdkClient.request<GetUsageResponseSuccess>(
-            SdkClient.RequestSpec("GET", "/usage", config = clientConfig, operationId = "usageGet", options = options)
+            SdkClient.RequestSpec(
+                "GET",
+                "/usage",
+                config = clientConfig,
+                operationId = "usageGet",
+                options = options,
+            )
         )
     }
-
 }

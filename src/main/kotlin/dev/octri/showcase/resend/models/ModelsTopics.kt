@@ -9,34 +9,28 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.resend.SdkResource
 
 data class CreateTopicOptions(
-    /**
-     * The name of the topic. Max 50 characters.
-     */
+    /** The name of the topic. Max 50 characters. */
     val name: String,
-    /**
-     * The default subscription status for the topic. Cannot be changed after creation.
-     */
-    @JsonProperty("default_subscription") val defaultSubscription: CreateTopicOptionsDefaultSubscriptionEnum,
-    /**
-     * A description of the topic. Max 200 characters.
-     */
+    /** The default subscription status for the topic. Cannot be changed after creation. */
+    @JsonProperty("default_subscription")
+    val defaultSubscription: CreateTopicOptionsDefaultSubscriptionEnum,
+    /** A description of the topic. Max 200 characters. */
     val description: String? = null,
     /**
-     * The visibility of the topic. Public topics are visible to all contacts on the unsubscribe page. Private topics
-     * are only visible to opted-in contacts.
+     * The visibility of the topic. Public topics are visible to all contacts on the unsubscribe
+     * page. Private topics are only visible to opted-in contacts.
      */
-    val visibility: CreateTopicOptionsVisibilityEnum? = null
+    val visibility: CreateTopicOptionsVisibilityEnum? = null,
 ) : SdkResource()
 
-/**
- * The default subscription status for the topic. Cannot be changed after creation.
- */
-class CreateTopicOptionsDefaultSubscriptionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The default subscription status for the topic. Cannot be changed after creation. */
+class CreateTopicOptionsDefaultSubscriptionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateTopicOptionsDefaultSubscriptionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -45,19 +39,21 @@ class CreateTopicOptionsDefaultSubscriptionEnum private constructor(
         @JvmField val OPT_OUT = CreateTopicOptionsDefaultSubscriptionEnum("opt_out")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateTopicOptionsDefaultSubscriptionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateTopicOptionsDefaultSubscriptionEnum(value)
     }
 }
 
 /**
- * The visibility of the topic. Public topics are visible to all contacts on the unsubscribe page. Private topics are
- * only visible to opted-in contacts.
+ * The visibility of the topic. Public topics are visible to all contacts on the unsubscribe page.
+ * Private topics are only visible to opted-in contacts.
  */
-class CreateTopicOptionsVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateTopicOptionsVisibilityEnum && value == other.value
+class CreateTopicOptionsVisibilityEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateTopicOptionsVisibilityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -66,62 +62,44 @@ class CreateTopicOptionsVisibilityEnum private constructor(
         @JvmField val PRIVATE = CreateTopicOptionsVisibilityEnum("private")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateTopicOptionsVisibilityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateTopicOptionsVisibilityEnum(value)
     }
 }
 
 data class CreateTopicResponseSuccess(
-    /**
-     * The ID of the topic.
-     */
+    /** The ID of the topic. */
     val id: String? = null,
-    /**
-     * The object type of the response.
-     */
-    @JsonProperty("object") val `object`: String? = null
+    /** The object type of the response. */
+    @JsonProperty("object") val `object`: String? = null,
 ) : SdkResource()
 
 data class GetTopicResponseSuccess(
-    /**
-     * The ID of the topic.
-     */
+    /** The ID of the topic. */
     val id: String? = null,
-    /**
-     * The object type.
-     */
+    /** The object type. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * The name of the topic.
-     */
+    /** The name of the topic. */
     val name: String? = null,
-    /**
-     * A description of the topic.
-     */
+    /** A description of the topic. */
     val description: String? = null,
-    /**
-     * The default subscription status for the topic.
-     */
+    /** The default subscription status for the topic. */
     @JsonProperty("default_subscription")
     val defaultSubscription: GetTopicResponseSuccessDefaultSubscriptionEnum? = null,
-    /**
-     * The visibility of the topic.
-     */
+    /** The visibility of the topic. */
     val visibility: GetTopicResponseSuccessVisibilityEnum? = null,
-    /**
-     * Timestamp indicating when the topic was created.
-     */
-    @JsonProperty("created_at") val createdAt: String? = null
+    /** Timestamp indicating when the topic was created. */
+    @JsonProperty("created_at") val createdAt: String? = null,
 ) : SdkResource()
 
-/**
- * The default subscription status for the topic.
- */
-class GetTopicResponseSuccessDefaultSubscriptionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The default subscription status for the topic. */
+class GetTopicResponseSuccessDefaultSubscriptionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetTopicResponseSuccessDefaultSubscriptionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -130,18 +108,18 @@ class GetTopicResponseSuccessDefaultSubscriptionEnum private constructor(
         @JvmField val OPT_OUT = GetTopicResponseSuccessDefaultSubscriptionEnum("opt_out")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetTopicResponseSuccessDefaultSubscriptionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetTopicResponseSuccessDefaultSubscriptionEnum(value)
     }
 }
 
-/**
- * The visibility of the topic.
- */
-class GetTopicResponseSuccessVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetTopicResponseSuccessVisibilityEnum && value == other.value
+/** The visibility of the topic. */
+class GetTopicResponseSuccessVisibilityEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetTopicResponseSuccessVisibilityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -150,47 +128,35 @@ class GetTopicResponseSuccessVisibilityEnum private constructor(
         @JvmField val PRIVATE = GetTopicResponseSuccessVisibilityEnum("private")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetTopicResponseSuccessVisibilityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetTopicResponseSuccessVisibilityEnum(value)
     }
 }
 
 data class ListTopicsResponseSuccessDataItem(
-    /**
-     * Unique identifier for the topic.
-     */
+    /** Unique identifier for the topic. */
     val id: String? = null,
-    /**
-     * Name of the topic.
-     */
+    /** Name of the topic. */
     val name: String? = null,
-    /**
-     * A description of the topic.
-     */
+    /** A description of the topic. */
     val description: String? = null,
-    /**
-     * The default subscription status for the topic.
-     */
+    /** The default subscription status for the topic. */
     @JsonProperty("default_subscription")
     val defaultSubscription: ListTopicsResponseSuccessDataItemDefaultSubscriptionEnum? = null,
-    /**
-     * The visibility of the topic.
-     */
+    /** The visibility of the topic. */
     val visibility: ListTopicsResponseSuccessDataItemVisibilityEnum? = null,
-    /**
-     * Timestamp indicating when the topic was created.
-     */
-    @JsonProperty("created_at") val createdAt: String? = null
+    /** Timestamp indicating when the topic was created. */
+    @JsonProperty("created_at") val createdAt: String? = null,
 ) : SdkResource()
 
-/**
- * The default subscription status for the topic.
- */
-class ListTopicsResponseSuccessDataItemDefaultSubscriptionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The default subscription status for the topic. */
+class ListTopicsResponseSuccessDataItemDefaultSubscriptionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListTopicsResponseSuccessDataItemDefaultSubscriptionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -199,19 +165,20 @@ class ListTopicsResponseSuccessDataItemDefaultSubscriptionEnum private construct
         @JvmField val OPT_OUT = ListTopicsResponseSuccessDataItemDefaultSubscriptionEnum("opt_out")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListTopicsResponseSuccessDataItemDefaultSubscriptionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            ListTopicsResponseSuccessDataItemDefaultSubscriptionEnum(value)
     }
 }
 
-/**
- * The visibility of the topic.
- */
-class ListTopicsResponseSuccessDataItemVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The visibility of the topic. */
+class ListTopicsResponseSuccessDataItemVisibilityEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListTopicsResponseSuccessDataItemVisibilityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -220,63 +187,45 @@ class ListTopicsResponseSuccessDataItemVisibilityEnum private constructor(
         @JvmField val PRIVATE = ListTopicsResponseSuccessDataItemVisibilityEnum("private")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListTopicsResponseSuccessDataItemVisibilityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListTopicsResponseSuccessDataItemVisibilityEnum(value)
     }
 }
 
 data class ListTopicsResponseSuccess(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Indicates if there are more results available.
-     */
+    /** Indicates if there are more results available. */
     @JsonProperty("has_more") val hasMore: Boolean? = null,
-    /**
-     * Array containing topic information.
-     */
-    val data: List<ListTopicsResponseSuccessDataItem>? = null
+    /** Array containing topic information. */
+    val data: List<ListTopicsResponseSuccessDataItem>? = null,
 ) : SdkResource()
 
 data class RemoveTopicResponseSuccess(
-    /**
-     * The ID of the topic.
-     */
+    /** The ID of the topic. */
     val id: String? = null,
-    /**
-     * The object type.
-     */
+    /** The object type. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Indicates whether the topic was successfully deleted.
-     */
-    val deleted: Boolean? = null
+    /** Indicates whether the topic was successfully deleted. */
+    val deleted: Boolean? = null,
 ) : SdkResource()
 
 data class UpdateTopicOptions(
-    /**
-     * The name of the topic. Max 50 characters.
-     */
+    /** The name of the topic. Max 50 characters. */
     val name: String? = null,
-    /**
-     * A description of the topic. Max 200 characters.
-     */
+    /** A description of the topic. Max 200 characters. */
     val description: String? = null,
-    /**
-     * The visibility of the topic.
-     */
-    val visibility: UpdateTopicOptionsVisibilityEnum? = null
+    /** The visibility of the topic. */
+    val visibility: UpdateTopicOptionsVisibilityEnum? = null,
 ) : SdkResource()
 
-/**
- * The visibility of the topic.
- */
-class UpdateTopicOptionsVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateTopicOptionsVisibilityEnum && value == other.value
+/** The visibility of the topic. */
+class UpdateTopicOptionsVisibilityEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateTopicOptionsVisibilityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -285,17 +234,14 @@ class UpdateTopicOptionsVisibilityEnum private constructor(
         @JvmField val PRIVATE = UpdateTopicOptionsVisibilityEnum("private")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateTopicOptionsVisibilityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateTopicOptionsVisibilityEnum(value)
     }
 }
 
 data class UpdateTopicResponseSuccess(
-    /**
-     * The ID of the topic.
-     */
+    /** The ID of the topic. */
     val id: String? = null,
-    /**
-     * The object type.
-     */
-    @JsonProperty("object") val `object`: String? = null
+    /** The object type. */
+    @JsonProperty("object") val `object`: String? = null,
 ) : SdkResource()

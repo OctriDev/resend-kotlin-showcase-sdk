@@ -9,41 +9,36 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.resend.SdkResource
 
 data class CreateDomainClaimRequest(
-    /**
-     * The name of the domain you want to claim.
-     */
+    /** The name of the domain you want to claim. */
     val name: String,
     /**
-     * The region where emails will be sent from. Possible values are us-east-1 | eu-west-1 | sa-east-1 | ap-northeast-1
+     * The region where emails will be sent from. Possible values are us-east-1 | eu-west-1 |
+     * sa-east-1 | ap-northeast-1
      */
     val region: CreateDomainClaimRequestRegionEnum? = null,
     /**
-     * For advanced use cases, choose a subdomain for the Return-Path address. Defaults to 'send' (i.e.,
-     * send.yourdomain.tld).
+     * For advanced use cases, choose a subdomain for the Return-Path address. Defaults to 'send'
+     * (i.e., send.yourdomain.tld).
      */
     @JsonProperty("custom_return_path") val customReturnPath: String? = null,
-    /**
-     * Track the open rate of each email.
-     */
+    /** Track the open rate of each email. */
     @JsonProperty("open_tracking") val openTracking: Boolean? = null,
-    /**
-     * Track clicks within the body of each HTML email.
-     */
+    /** Track clicks within the body of each HTML email. */
     @JsonProperty("click_tracking") val clickTracking: Boolean? = null,
-    /**
-     * The subdomain to use for click and open tracking.
-     */
-    @JsonProperty("tracking_subdomain") val trackingSubdomain: String? = null
+    /** The subdomain to use for click and open tracking. */
+    @JsonProperty("tracking_subdomain") val trackingSubdomain: String? = null,
 ) : SdkResource()
 
 /**
- * The region where emails will be sent from. Possible values are us-east-1 | eu-west-1 | sa-east-1 | ap-northeast-1
+ * The region where emails will be sent from. Possible values are us-east-1 | eu-west-1 | sa-east-1
+ * | ap-northeast-1
  */
-class CreateDomainClaimRequestRegionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateDomainClaimRequestRegionEnum && value == other.value
+class CreateDomainClaimRequestRegionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateDomainClaimRequestRegionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -54,6 +49,7 @@ class CreateDomainClaimRequestRegionEnum private constructor(
         @JvmField val AP_NORTHEAST_1 = CreateDomainClaimRequestRegionEnum("ap-northeast-1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDomainClaimRequestRegionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateDomainClaimRequestRegionEnum(value)
     }
 }

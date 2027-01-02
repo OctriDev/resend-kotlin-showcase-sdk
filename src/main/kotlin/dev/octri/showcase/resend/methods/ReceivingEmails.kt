@@ -22,32 +22,35 @@ import kotlinx.coroutines.flow.Flow
 object ReceivingEmails {
 
     /**
-     * Lists received emails with cursor-based pagination. Use `limit` to control the number of results and `after` or
-     * `before` to select a pagination cursor; the cursor parameters cannot be used together.
+     * Lists received emails with cursor-based pagination. Use `limit` to control the number of
+     * results and `after` or `before` to select a pagination cursor; the cursor parameters cannot
+     * be used together.
      *
      * @param limit Maximum number of received emails to return.
-     * @param after Pagination cursor to fetch results after this email ID. Cannot be
-     *   used with 'before'.
-     * @param before Pagination cursor to fetch results before this email ID. Cannot
-     *   be used with 'after'.
+     * @param after Pagination cursor to fetch results after this email ID. Cannot be used with
+     *   'before'.
+     * @param before Pagination cursor to fetch results before this email ID. Cannot be used with
+     *   'after'.
      */
     suspend fun list(
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListReceivedEmailsResponse {
         return listWithRawResponse(clientConfig, limit, after, before, options).data
     }
 
-    /** [list], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [list], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     */
     suspend fun listWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListReceivedEmailsResponse> {
         if (after != null) {
             Validation.validateUuid("after", after)
@@ -62,33 +65,35 @@ object ReceivingEmails {
                 "GET",
                 "/emails/receiving",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                    ),
                 operationId = "list",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists received emails with cursor-based pagination. Use `limit` to control the number of results and `after` or
-     * `before` to select a pagination cursor; the cursor parameters cannot be used together.
+     * Lists received emails with cursor-based pagination. Use `limit` to control the number of
+     * results and `after` or `before` to select a pagination cursor; the cursor parameters cannot
+     * be used together.
      *
      * @param limit Maximum number of received emails to return.
-     * @param after Pagination cursor to fetch results after this email ID. Cannot be
-     *   used with 'before'.
-     * @param before Pagination cursor to fetch results before this email ID. Cannot
-     *   be used with 'after'.
+     * @param after Pagination cursor to fetch results after this email ID. Cannot be used with
+     *   'before'.
+     * @param before Pagination cursor to fetch results before this email ID. Cannot be used with
+     *   'after'.
      */
     fun listPaginated(
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListReceivedEmailsResponseDataItem> =
         sdkItems(listPages(clientConfig, limit, after, before, options))
 
@@ -98,34 +103,37 @@ object ReceivingEmails {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListReceivedEmailsResponse, ListReceivedEmailsResponseDataItem>> = sdkPages(after) { position ->
-        val answer = list(clientConfig, limit, position, before, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore == true) found.last().id else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListReceivedEmailsResponse, ListReceivedEmailsResponseDataItem>> =
+        sdkPages(after) { position ->
+            val answer = list(clientConfig, limit, position, before, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore == true) found.last().id else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves a received email by its identifier. Use `email_id` to select the email; the response includes its
-     * message content, headers, recipients, receipt time, and attachments.
+     * Retrieves a received email by its identifier. Use `email_id` to select the email; the
+     * response includes its message content, headers, recipients, receipt time, and attachments.
      *
      * @param emailId The ID of the received email.
      */
     suspend fun get(
         clientConfig: ClientConfig,
         emailId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetReceivedEmailResponse {
         return getWithRawResponse(clientConfig, emailId, options).data
     }
 
-    /** [get], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [get], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     */
     suspend fun getWithRawResponse(
         clientConfig: ClientConfig,
         emailId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetReceivedEmailResponse> {
         Validation.validateUuid("email_id", emailId)
 
@@ -135,21 +143,21 @@ object ReceivingEmails {
                 "/emails/receiving/${SdkClient.encodePathSegment(emailId, name = "email_id")}",
                 config = clientConfig,
                 operationId = "get",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists attachments for a received email. Use `email_id` to select the email and `after` or `before` to navigate
-     * through attachment results.
+     * Lists attachments for a received email. Use `email_id` to select the email and `after` or
+     * `before` to navigate through attachment results.
      *
      * @param emailId The ID of the received email.
      * @param limit Maximum number of attachments to return.
-     * @param after Pagination cursor to fetch results after this attachment ID.
-     *   Cannot be used with 'before'.
-     * @param before Pagination cursor to fetch results before this attachment ID.
-     *   Cannot be used with 'after'.
+     * @param after Pagination cursor to fetch results after this attachment ID. Cannot be used with
+     *   'before'.
+     * @param before Pagination cursor to fetch results before this attachment ID. Cannot be used
+     *   with 'after'.
      */
     suspend fun listAttachments(
         clientConfig: ClientConfig,
@@ -157,19 +165,23 @@ object ReceivingEmails {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListAttachmentsResponse {
-        return listAttachmentsWithRawResponse(clientConfig, emailId, limit, after, before, options).data
+        return listAttachmentsWithRawResponse(clientConfig, emailId, limit, after, before, options)
+            .data
     }
 
-    /** [listAttachments], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listAttachments], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listAttachmentsWithRawResponse(
         clientConfig: ClientConfig,
         emailId: String,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListAttachmentsResponse> {
         Validation.validateUuid("email_id", emailId)
 
@@ -187,27 +199,28 @@ object ReceivingEmails {
                 "/emails/receiving/${SdkClient.encodePathSegment(emailId, name = "email_id")}" +
                     "/attachments",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                    ),
                 operationId = "listAttachments",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists attachments for a received email. Use `email_id` to select the email and `after` or `before` to navigate
-     * through attachment results.
+     * Lists attachments for a received email. Use `email_id` to select the email and `after` or
+     * `before` to navigate through attachment results.
      *
      * @param emailId The ID of the received email.
      * @param limit Maximum number of attachments to return.
-     * @param after Pagination cursor to fetch results after this attachment ID.
-     *   Cannot be used with 'before'.
-     * @param before Pagination cursor to fetch results before this attachment ID.
-     *   Cannot be used with 'after'.
+     * @param after Pagination cursor to fetch results after this attachment ID. Cannot be used with
+     *   'before'.
+     * @param before Pagination cursor to fetch results before this attachment ID. Cannot be used
+     *   with 'after'.
      */
     fun listAttachmentsPaginated(
         clientConfig: ClientConfig,
@@ -215,7 +228,7 @@ object ReceivingEmails {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListAttachmentsResponseDataItem> =
         sdkItems(listAttachmentsPages(clientConfig, emailId, limit, after, before, options))
 
@@ -226,18 +239,20 @@ object ReceivingEmails {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListAttachmentsResponse, ListAttachmentsResponseDataItem>> = sdkPages(after) { position ->
-        val answer = listAttachments(clientConfig, emailId, limit, position, before, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore == true) found.last().id else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListAttachmentsResponse, ListAttachmentsResponseDataItem>> =
+        sdkPages(after) { position ->
+            val answer = listAttachments(clientConfig, emailId, limit, position, before, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore == true) found.last().id else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves an attachment belonging to a received email. Use `email_id` to identify the email and `attachment_id`
-     * to select its attachment; the response includes a signed download URL and its expiration time.
+     * Retrieves an attachment belonging to a received email. Use `email_id` to identify the email
+     * and `attachment_id` to select its attachment; the response includes a signed download URL and
+     * its expiration time.
      *
      * @param emailId The ID of the received email.
      * @param attachmentId The ID of the attachment.
@@ -246,17 +261,20 @@ object ReceivingEmails {
         clientConfig: ClientConfig,
         emailId: String,
         attachmentId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RetrievedAttachment {
         return getAttachmentWithRawResponse(clientConfig, emailId, attachmentId, options).data
     }
 
-    /** [getAttachment], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getAttachment], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getAttachmentWithRawResponse(
         clientConfig: ClientConfig,
         emailId: String,
         attachmentId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RetrievedAttachment> {
         Validation.validateUuid("email_id", emailId)
 
@@ -270,9 +288,8 @@ object ReceivingEmails {
                     "/${SdkClient.encodePathSegment(attachmentId, name = "attachment_id")}",
                 config = clientConfig,
                 operationId = "getAttachment",
-                options = options
+                options = options,
             )
         )
     }
-
 }

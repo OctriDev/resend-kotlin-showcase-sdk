@@ -9,32 +9,25 @@ import dev.octri.showcase.resend.SdkResource
 
 data class WebhookEventBounce(
     /**
-     * Array of SMTP diagnostic responses from the receiving server, one entry per recipient (e.g., `smtp; 550 5.1.1
-     * user unknown`).
+     * Array of SMTP diagnostic responses from the receiving server, one entry per recipient (e.g.,
+     * `smtp; 550 5.1.1 user unknown`).
      */
     val diagnosticCode: List<String>,
-    /**
-     * Detailed bounce message describing why the email bounced.
-     */
+    /** Detailed bounce message describing why the email bounced. */
     val message: String,
-    /**
-     * Bounce sub-type.
-     */
+    /** Bounce sub-type. */
     val subType: WebhookEventBounceSubTypeEnum,
-    /**
-     * Bounce type.
-     */
-    val type: WebhookEventBounceTypeEnum
+    /** Bounce type. */
+    val type: WebhookEventBounceTypeEnum,
 ) : SdkResource()
 
-/**
- * Bounce sub-type.
- */
-class WebhookEventBounceSubTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookEventBounceSubTypeEnum && value == other.value
+/** Bounce sub-type. */
+class WebhookEventBounceSubTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookEventBounceSubTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -48,18 +41,18 @@ class WebhookEventBounceSubTypeEnum private constructor(
         @JvmField val ATTACHMENTREJECTED = WebhookEventBounceSubTypeEnum("AttachmentRejected")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookEventBounceSubTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookEventBounceSubTypeEnum(value)
     }
 }
 
-/**
- * Bounce type.
- */
-class WebhookEventBounceTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookEventBounceTypeEnum && value == other.value
+/** Bounce type. */
+class WebhookEventBounceTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookEventBounceTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -69,6 +62,7 @@ class WebhookEventBounceTypeEnum private constructor(
         @JvmField val PERMANENT = WebhookEventBounceTypeEnum("Permanent")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookEventBounceTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookEventBounceTypeEnum(value)
     }
 }

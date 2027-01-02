@@ -10,23 +10,17 @@ import dev.octri.showcase.resend.SdkResource
 import java.time.OffsetDateTime
 
 data class InboxEmailReceivedEvent(
-    /**
-     * The event type.
-     */
+    /** The event type. */
     val type: InboxEmailReceivedEventTypeEnum,
-    /**
-     * Timestamp when the event was emitted.
-     */
+    /** Timestamp when the event was emitted. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     /**
      * The data of an `inbox.thread.created`, `inbox.email.received` or `inbox.email.sent` event.
      */
-    val data: InboxThreadEmailEventData
+    val data: InboxThreadEmailEventData,
 ) : SdkResource()
 
-/**
- * The event type.
- */
+/** The event type. */
 enum class InboxEmailReceivedEventTypeEnum(@JsonValue val value: String) {
     INBOX_EMAIL_RECEIVED("inbox.email.received");
 
@@ -35,29 +29,24 @@ enum class InboxEmailReceivedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class InboxEmailSentEvent(
-    /**
-     * The event type.
-     */
+    /** The event type. */
     val type: InboxEmailSentEventTypeEnum,
-    /**
-     * Timestamp when the event was emitted.
-     */
+    /** Timestamp when the event was emitted. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     /**
      * The data of an `inbox.thread.created`, `inbox.email.received` or `inbox.email.sent` event.
      */
-    val data: InboxThreadEmailEventData
+    val data: InboxThreadEmailEventData,
 ) : SdkResource()
 
-/**
- * The event type.
- */
+/** The event type. */
 enum class InboxEmailSentEventTypeEnum(@JsonValue val value: String) {
     INBOX_EMAIL_SENT("inbox.email.sent");
 
@@ -66,7 +55,8 @@ enum class InboxEmailSentEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

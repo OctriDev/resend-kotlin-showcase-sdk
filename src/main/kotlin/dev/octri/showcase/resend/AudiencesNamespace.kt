@@ -11,30 +11,37 @@ import kotlin.Deprecated
 
 class AudiencesNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates an audience with the name you provide. Use the Segments endpoints instead, because this audience
-     * operation is deprecated. This operation is closing down and will be removed on a date not specified in the API
-     * definition.
+     * Creates an audience with the name you provide. Use the Segments endpoints instead, because
+     * this audience operation is deprecated. This operation is closing down and will be removed on
+     * a date not specified in the API definition.
      *
-     * Deprecated: Use Segments instead. These endpoints still work, but will be removed in the future.
+     * Deprecated: Use Segments instead. These endpoints still work, but will be removed in the
+     * future.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
-    suspend fun create(name: String, options: RequestOptions? = null): CreateAudienceResponseSuccess {
-        return dev.octri.showcase.resend.methods.Audiences.audiencesCreate(clientConfig, name, options)
+    suspend fun create(
+        name: String,
+        options: RequestOptions? = null,
+    ): CreateAudienceResponseSuccess {
+        return dev.octri.showcase.resend.methods.Audiences.audiencesCreate(
+            clientConfig,
+            name,
+            options,
+        )
     }
 
     /**
-     * Lists audiences with their identifiers, names, and creation timestamps. Use the Segments endpoints instead,
-     * because this audience operation is deprecated. This operation is closing down and will be removed on a date not
-     * specified in the API definition.
+     * Lists audiences with their identifiers, names, and creation timestamps. Use the Segments
+     * endpoints instead, because this audience operation is deprecated. This operation is closing
+     * down and will be removed on a date not specified in the API definition.
      *
-     * Deprecated: Use Segments instead. These endpoints still work, but will be removed in the future.
+     * Deprecated: Use Segments instead. These endpoints still work, but will be removed in the
+     * future.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -43,28 +50,34 @@ class AudiencesNamespace(private val clientConfig: ClientConfig) {
     }
 
     /**
-     * Deletes an audience selected by its ID. Use the Segments endpoints instead, because this audience operation is
-     * deprecated. This operation is closing down and will be removed on a date not specified in the API definition.
+     * Deletes an audience selected by its ID. Use the Segments endpoints instead, because this
+     * audience operation is deprecated. This operation is closing down and will be removed on a
+     * date not specified in the API definition.
      *
-     * Deprecated: Use Segments instead. These endpoints still work, but will be removed in the future.
+     * Deprecated: Use Segments instead. These endpoints still work, but will be removed in the
+     * future.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun remove(id: String, options: RequestOptions? = null): RemoveAudienceResponseSuccess {
-        return dev.octri.showcase.resend.methods.Audiences.audiencesRemove(clientConfig, id, options)
+        return dev.octri.showcase.resend.methods.Audiences.audiencesRemove(
+            clientConfig,
+            id,
+            options,
+        )
     }
 
     /**
-     * Retrieves an audience by its ID. Use the Segments endpoints instead, because this audience operation is
-     * deprecated. This operation is closing down and will be removed on a date not specified in the API definition.
+     * Retrieves an audience by its ID. Use the Segments endpoints instead, because this audience
+     * operation is deprecated. This operation is closing down and will be removed on a date not
+     * specified in the API definition.
      *
-     * Deprecated: Use Segments instead. These endpoints still work, but will be removed in the future.
+     * Deprecated: Use Segments instead. These endpoints still work, but will be removed in the
+     * future.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -72,77 +85,105 @@ class AudiencesNamespace(private val clientConfig: ClientConfig) {
         return dev.octri.showcase.resend.methods.Audiences.audiencesGet(clientConfig, id, options)
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [AudiencesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [AudiencesNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates an audience with the name you provide. Use the Segments endpoints instead, because this audience
-         * operation is deprecated. This operation is closing down and will be removed on a date not specified in the
-         * API definition.
+         * Creates an audience with the name you provide. Use the Segments endpoints instead,
+         * because this audience operation is deprecated. This operation is closing down and will be
+         * removed on a date not specified in the API definition.
          *
-         * Deprecated: Use Segments instead. These endpoints still work, but will be removed in the future.
+         * Deprecated: Use Segments instead. These endpoints still work, but will be removed in the
+         * future.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
-        suspend fun create(name: String, options: RequestOptions? = null): SdkResponse<CreateAudienceResponseSuccess> {
+        suspend fun create(
+            name: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<CreateAudienceResponseSuccess> {
             return dev.octri.showcase.resend.methods.Audiences.audiencesCreateWithRawResponse(
                 clientConfig,
                 name,
-                options
+                options,
             )
         }
 
         /**
-         * Lists audiences with their identifiers, names, and creation timestamps. Use the Segments endpoints instead,
-         * because this audience operation is deprecated. This operation is closing down and will be removed on a date
-         * not specified in the API definition.
+         * Lists audiences with their identifiers, names, and creation timestamps. Use the Segments
+         * endpoints instead, because this audience operation is deprecated. This operation is
+         * closing down and will be removed on a date not specified in the API definition.
          *
-         * Deprecated: Use Segments instead. These endpoints still work, but will be removed in the future.
+         * Deprecated: Use Segments instead. These endpoints still work, but will be removed in the
+         * future.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
-        suspend fun list(options: RequestOptions? = null): SdkResponse<ListAudiencesResponseSuccess> {
-            return dev.octri.showcase.resend.methods.Audiences.audiencesListWithRawResponse(clientConfig, options)
+        suspend fun list(
+            options: RequestOptions? = null
+        ): SdkResponse<ListAudiencesResponseSuccess> {
+            return dev.octri.showcase.resend.methods.Audiences.audiencesListWithRawResponse(
+                clientConfig,
+                options,
+            )
         }
 
         /**
-         * Deletes an audience selected by its ID. Use the Segments endpoints instead, because this audience operation
-         * is deprecated. This operation is closing down and will be removed on a date not specified in the API
-         * definition.
+         * Deletes an audience selected by its ID. Use the Segments endpoints instead, because this
+         * audience operation is deprecated. This operation is closing down and will be removed on a
+         * date not specified in the API definition.
          *
-         * Deprecated: Use Segments instead. These endpoints still work, but will be removed in the future.
+         * Deprecated: Use Segments instead. These endpoints still work, but will be removed in the
+         * future.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
-        suspend fun remove(id: String, options: RequestOptions? = null): SdkResponse<RemoveAudienceResponseSuccess> {
-            return dev.octri.showcase.resend.methods.Audiences.audiencesRemoveWithRawResponse(clientConfig, id, options)
+        suspend fun remove(
+            id: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<RemoveAudienceResponseSuccess> {
+            return dev.octri.showcase.resend.methods.Audiences.audiencesRemoveWithRawResponse(
+                clientConfig,
+                id,
+                options,
+            )
         }
 
         /**
-         * Retrieves an audience by its ID. Use the Segments endpoints instead, because this audience operation is
-         * deprecated. This operation is closing down and will be removed on a date not specified in the API definition.
+         * Retrieves an audience by its ID. Use the Segments endpoints instead, because this
+         * audience operation is deprecated. This operation is closing down and will be removed on a
+         * date not specified in the API definition.
          *
-         * Deprecated: Use Segments instead. These endpoints still work, but will be removed in the future.
+         * Deprecated: Use Segments instead. These endpoints still work, but will be removed in the
+         * future.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
-        suspend fun get(id: String, options: RequestOptions? = null): SdkResponse<GetAudienceResponseSuccess> {
-            return dev.octri.showcase.resend.methods.Audiences.audiencesGetWithRawResponse(clientConfig, id, options)
+        suspend fun get(
+            id: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<GetAudienceResponseSuccess> {
+            return dev.octri.showcase.resend.methods.Audiences.audiencesGetWithRawResponse(
+                clientConfig,
+                id,
+                options,
+            )
         }
-
     }
 }

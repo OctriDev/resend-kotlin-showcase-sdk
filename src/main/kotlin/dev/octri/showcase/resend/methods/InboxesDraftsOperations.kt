@@ -22,12 +22,14 @@ import kotlinx.coroutines.flow.Flow
 
 internal object InboxesListDraftsOperation {
     /**
-     * Lists unsent drafts in an inbox, ordered by most recently updated. Use `after` or `before` with a Draft ID from
-     * the current page to navigate results; do not supply both cursors together.
+     * Lists unsent drafts in an inbox, ordered by most recently updated. Use `after` or `before`
+     * with a Draft ID from the current page to navigate results; do not supply both cursors
+     * together.
      *
-     * Returns the unsent drafts on the inbox, most recently updated first. The `after` and `before` cursors take a
-     * Draft ID from the current page, and only one of them can be passed. A cursor that is not a UUID, or both cursors
-     * together, return a 422. A cursor that is not an unsent draft on this inbox returns a 404.
+     * Returns the unsent drafts on the inbox, most recently updated first. The `after` and `before`
+     * cursors take a Draft ID from the current page, and only one of them can be passed. A cursor
+     * that is not a UUID, or both cursors together, return a 422. A cursor that is not an unsent
+     * draft on this inbox returns a 404.
      *
      * @param inboxId The Inbox ID. An email address is not accepted.
      * @param limit Number of items to return.
@@ -40,19 +42,30 @@ internal object InboxesListDraftsOperation {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListInboxDraftsResponseSuccess {
-        return inboxesListDraftsWithRawResponse(clientConfig, inboxId, limit, after, before, options).data
+        return inboxesListDraftsWithRawResponse(
+                clientConfig,
+                inboxId,
+                limit,
+                after,
+                before,
+                options,
+            )
+            .data
     }
 
-    /** [inboxesListDrafts], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [inboxesListDrafts], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun inboxesListDraftsWithRawResponse(
         clientConfig: ClientConfig,
         inboxId: String,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListInboxDraftsResponseSuccess> {
         Validation.validateUuid("inbox_id", inboxId)
 
@@ -65,24 +78,27 @@ internal object InboxesListDraftsOperation {
                 "GET",
                 "/inboxes/${SdkClient.encodePathSegment(inboxId, name = "inbox_id")}/drafts",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                    ),
                 operationId = "inboxesListDrafts",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists unsent drafts in an inbox, ordered by most recently updated. Use `after` or `before` with a Draft ID from
-     * the current page to navigate results; do not supply both cursors together.
+     * Lists unsent drafts in an inbox, ordered by most recently updated. Use `after` or `before`
+     * with a Draft ID from the current page to navigate results; do not supply both cursors
+     * together.
      *
-     * Returns the unsent drafts on the inbox, most recently updated first. The `after` and `before` cursors take a
-     * Draft ID from the current page, and only one of them can be passed. A cursor that is not a UUID, or both cursors
-     * together, return a 422. A cursor that is not an unsent draft on this inbox returns a 404.
+     * Returns the unsent drafts on the inbox, most recently updated first. The `after` and `before`
+     * cursors take a Draft ID from the current page, and only one of them can be passed. A cursor
+     * that is not a UUID, or both cursors together, return a 422. A cursor that is not an unsent
+     * draft on this inbox returns a 404.
      *
      * @param inboxId The Inbox ID. An email address is not accepted.
      * @param limit Number of items to return.
@@ -95,7 +111,7 @@ internal object InboxesListDraftsOperation {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<InboxDraftListItem> =
         sdkItems(inboxesListDraftsPages(clientConfig, inboxId, limit, after, before, options))
 
@@ -106,60 +122,60 @@ internal object InboxesListDraftsOperation {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListInboxDraftsResponseSuccess, InboxDraftListItem>> = sdkPages(after) { position ->
-        val answer = inboxesListDrafts(clientConfig, inboxId, limit, position, before, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) found.last().id else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListInboxDraftsResponseSuccess, InboxDraftListItem>> =
+        sdkPages(after) { position ->
+            val answer = inboxesListDrafts(clientConfig, inboxId, limit, position, before, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) found.last().id else null
+            Triple(answer, found, next)
+        }
 }
 
 internal object InboxesCreateDraftOperation {
     /**
-     * Creates an unsent draft in an inbox, either as a new thread or as a reply in an existing thread. Supply at least
-     * one non-empty recipient, subject, body, or attachment field; reply drafts require both `thread_id` and
-     * `reply_to_email_id`. If a reply draft already exists for the target email, the response returns its ID and only a
-     * supplied `attachments` value is applied.
+     * Creates an unsent draft in an inbox, either as a new thread or as a reply in an existing
+     * thread. Supply at least one non-empty recipient, subject, body, or attachment field; reply
+     * drafts require both `thread_id` and `reply_to_email_id`. If a reply draft already exists for
+     * the target email, the response returns its ID and only a supplied `attachments` value is
+     * applied.
      *
-     * Creates an unsent draft on the inbox. Omit `thread_id` and `reply_to_email_id` for a draft that starts a new
-     * thread. Pass both together for a reply draft in an existing thread. A reply draft without `to` is addressed to
-     * the sender of the email it replies to, or to its Reply-To when set. For an email the inbox sent, it defaults to
-     * that email's `to` recipients. Send `to: []` to leave it empty. At least one of `to`, `cc`, `bcc`, `subject`,
-     * `text`, `html` or `attachments` must…
+     * Creates an unsent draft on the inbox. Omit `thread_id` and `reply_to_email_id` for a draft
+     * that starts a new thread. Pass both together for a reply draft in an existing thread. A reply
+     * draft without `to` is addressed to the sender of the email it replies to, or to its Reply-To
+     * when set. For an email the inbox sent, it defaults to that email's `to` recipients. Send `to:
+     * []` to leave it empty. At least one of `to`, `cc`, `bcc`, `subject`, `text`, `html` or
+     * `attachments` must…
      *
      * @param inboxId The Inbox ID. An email address is not accepted.
-     * @param idempotencyKey A unique key for the request, so the draft is created
-     *   only once. A retry with the same key within 24 hours returns the first
-     *   successful (2xx) response, with the `idempotent-replayed: true` header. A
-     *   failed request is not stored, so it can be retried with the same key. Reusing
-     *   the key with a different body, or while the first request is still running,
-     *   returns a 409. An empty key, or one longer than 256 characters, returns a 400
-     *   `invalid_idempotency_key`. Learn more
-     * @param to The recipients. For multiple addresses, send an array of strings.
-     *   Each value can include a friendly name, for example `Ada Lovelace
-     *   <ada@example.org>`. Each address is `email@example.com` or `Name
-     *   <email@example.com>`. An address that is not valid returns a 422.
-     * @param cc The CC recipients. For multiple addresses, send an array of strings.
-     *   Each address is `email@example.com` or `Name <email@example.com>`. An address
-     *   that is not valid returns a 422.
-     * @param bcc The BCC recipients. For multiple addresses, send an array of
-     *   strings. Each address is `email@example.com` or `Name <email@example.com>`. An
-     *   address that is not valid returns a 422.
-     * @param subject The subject. Max 2000 characters. A string that is only
-     *   whitespace, or that contains a line break, is rejected.
+     * @param idempotencyKey A unique key for the request, so the draft is created only once. A
+     *   retry with the same key within 24 hours returns the first successful (2xx) response, with
+     *   the `idempotent-replayed: true` header. A failed request is not stored, so it can be
+     *   retried with the same key. Reusing the key with a different body, or while the first
+     *   request is still running, returns a 409. An empty key, or one longer than 256 characters,
+     *   returns a 400 `invalid_idempotency_key`. Learn more
+     * @param to The recipients. For multiple addresses, send an array of strings. Each value can
+     *   include a friendly name, for example `Ada Lovelace <ada@example.org>`. Each address is
+     *   `email@example.com` or `Name <email@example.com>`. An address that is not valid returns
+     *   a 422.
+     * @param cc The CC recipients. For multiple addresses, send an array of strings. Each address
+     *   is `email@example.com` or `Name <email@example.com>`. An address that is not valid returns
+     *   a 422.
+     * @param bcc The BCC recipients. For multiple addresses, send an array of strings. Each address
+     *   is `email@example.com` or `Name <email@example.com>`. An address that is not valid returns
+     *   a 422.
+     * @param subject The subject. Max 2000 characters. A string that is only whitespace, or that
+     *   contains a line break, is rejected.
      * @param html The HTML body.
      * @param text The plain text body.
-     * @param attachments Files to store on the draft. Each one needs `content`,
-     *   `filename` and `content_type`. A `path` without `content` returns a 422, and
-     *   when both are sent, `path` is ignored. A `content_id` returns a 422. The files
-     *   on a draft can total at most 25 MB. An empty file or a blocked file type
-     *   returns a 422.
-     * @param threadId The Thread ID to reply in. Must be sent with
-     *   `reply_to_email_id`.
-     * @param replyToEmailId The Email ID to reply to, as returned in `data[].id` by
-     *   the list thread emails endpoint. Must be sent with `thread_id`.
+     * @param attachments Files to store on the draft. Each one needs `content`, `filename` and
+     *   `content_type`. A `path` without `content` returns a 422, and when both are sent, `path` is
+     *   ignored. A `content_id` returns a 422. The files on a draft can total at most 25 MB. An
+     *   empty file or a blocked file type returns a 422.
+     * @param threadId The Thread ID to reply in. Must be sent with `reply_to_email_id`.
+     * @param replyToEmailId The Email ID to reply to, as returned in `data[].id` by the list thread
+     *   emails endpoint. Must be sent with `thread_id`.
      */
     suspend fun inboxesCreateDraft(
         clientConfig: ClientConfig,
@@ -174,26 +190,30 @@ internal object InboxesCreateDraftOperation {
         attachments: List<InboxDraftAttachmentInput>? = null,
         threadId: String? = null,
         replyToEmailId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateInboxDraftResponseSuccess {
         return inboxesCreateDraftWithRawResponse(
-            clientConfig,
-            inboxId,
-            idempotencyKey,
-            to,
-            cc,
-            bcc,
-            subject,
-            html,
-            text,
-            attachments,
-            threadId,
-            replyToEmailId,
-            options
-        ).data
+                clientConfig,
+                inboxId,
+                idempotencyKey,
+                to,
+                cc,
+                bcc,
+                subject,
+                html,
+                text,
+                attachments,
+                threadId,
+                replyToEmailId,
+                options,
+            )
+            .data
     }
 
-    /** [inboxesCreateDraft], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [inboxesCreateDraft], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun inboxesCreateDraftWithRawResponse(
         clientConfig: ClientConfig,
         inboxId: String,
@@ -207,12 +227,16 @@ internal object InboxesCreateDraftOperation {
         attachments: List<InboxDraftAttachmentInput>? = null,
         threadId: String? = null,
         replyToEmailId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateInboxDraftResponseSuccess> {
         Validation.validateUuid("inbox_id", inboxId)
 
         if (idempotencyKey != null) {
-            Validation.validateLength("Idempotency-Key", idempotencyKey, Validation.LengthOpts(min = 1, max = 256))
+            Validation.validateLength(
+                "Idempotency-Key",
+                idempotencyKey,
+                Validation.LengthOpts(min = 1, max = 256),
+            )
         }
 
         if (to != null) {
@@ -228,7 +252,11 @@ internal object InboxesCreateDraftOperation {
         }
 
         if (subject != null) {
-            Validation.validateLength("subject", subject, Validation.LengthOpts(min = 1, max = 2000))
+            Validation.validateLength(
+                "subject",
+                subject,
+                Validation.LengthOpts(min = 1, max = 2000),
+            )
         }
 
         if (threadId != null) {
@@ -244,20 +272,24 @@ internal object InboxesCreateDraftOperation {
                 "POST",
                 "/inboxes/${SdkClient.encodePathSegment(inboxId, name = "inbox_id")}/drafts",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "to" to SdkClient.omitIfNull(to),
-                    "cc" to SdkClient.omitIfNull(cc),
-                    "bcc" to SdkClient.omitIfNull(bcc),
-                    "subject" to SdkClient.omitIfNull(subject),
-                    "html" to SdkClient.omitIfNull(html),
-                    "text" to SdkClient.omitIfNull(text),
-                    "attachments" to SdkClient.omitIfNull(attachments),
-                    "thread_id" to SdkClient.omitIfNull(threadId),
-                    "reply_to_email_id" to SdkClient.omitIfNull(replyToEmailId)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "to" to SdkClient.omitIfNull(to),
+                        "cc" to SdkClient.omitIfNull(cc),
+                        "bcc" to SdkClient.omitIfNull(bcc),
+                        "subject" to SdkClient.omitIfNull(subject),
+                        "html" to SdkClient.omitIfNull(html),
+                        "text" to SdkClient.omitIfNull(text),
+                        "attachments" to SdkClient.omitIfNull(attachments),
+                        "thread_id" to SdkClient.omitIfNull(threadId),
+                        "reply_to_email_id" to SdkClient.omitIfNull(replyToEmailId),
+                    ),
                 operationId = "inboxesCreateDraft",
-                extraHeaders = SdkClient.headers("Idempotency-Key" to SdkClient.headerValue(idempotencyKey, false)),
-                options = options
+                extraHeaders =
+                    SdkClient.headers(
+                        "Idempotency-Key" to SdkClient.headerValue(idempotencyKey, false)
+                    ),
+                options = options,
             )
         )
     }
@@ -265,8 +297,8 @@ internal object InboxesCreateDraftOperation {
 
 internal object InboxesGetDraftOperation {
     /**
-     * Retrieves a specific draft from an inbox. Use the inbox and draft identifiers to inspect its recipients, content,
-     * thread association, timestamps, and stored attachments.
+     * Retrieves a specific draft from an inbox. Use the inbox and draft identifiers to inspect its
+     * recipients, content, thread association, timestamps, and stored attachments.
      *
      * @param inboxId The Inbox ID. An email address is not accepted.
      * @param draftId The Draft ID.
@@ -275,17 +307,20 @@ internal object InboxesGetDraftOperation {
         clientConfig: ClientConfig,
         inboxId: String,
         draftId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): InboxDraft {
         return inboxesGetDraftWithRawResponse(clientConfig, inboxId, draftId, options).data
     }
 
-    /** [inboxesGetDraft], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [inboxesGetDraft], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun inboxesGetDraftWithRawResponse(
         clientConfig: ClientConfig,
         inboxId: String,
         draftId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<InboxDraft> {
         Validation.validateUuid("inbox_id", inboxId)
 
@@ -298,7 +333,7 @@ internal object InboxesGetDraftOperation {
                     "/${SdkClient.encodePathSegment(draftId, name = "draft_id")}",
                 config = clientConfig,
                 operationId = "inboxesGetDraft",
-                options = options
+                options = options,
             )
         )
     }
@@ -306,38 +341,38 @@ internal object InboxesGetDraftOperation {
 
 internal object InboxesUpdateDraftOperation {
     /**
-     * Updates the content of an unsent draft in an inbox. Send only the fields you want to change; sending
-     * `attachments` replaces all attachments, while sending `text` or `html` replaces the entire body. The merged draft
-     * must retain at least one non-empty field and no more than 50 combined recipients.
+     * Updates the content of an unsent draft in an inbox. Send only the fields you want to change;
+     * sending `attachments` replaces all attachments, while sending `text` or `html` replaces the
+     * entire body. The merged draft must retain at least one non-empty field and no more than 50
+     * combined recipients.
      *
-     * Updates the content of an unsent draft. Omitted fields are left unchanged. Send at least one of `to`, `cc`,
-     * `bcc`, `subject`, `text`, `html` or `attachments`. Sending `attachments` replaces every attachment on the draft.
-     * A request that sets `text` or `html` replaces the whole body. The body part you omit from that request becomes
-     * `null`. The merged draft must still contain at least one non-empty field, and its combined recipients cannot
-     * exceed 50. A draft that was already…
+     * Updates the content of an unsent draft. Omitted fields are left unchanged. Send at least one
+     * of `to`, `cc`, `bcc`, `subject`, `text`, `html` or `attachments`. Sending `attachments`
+     * replaces every attachment on the draft. A request that sets `text` or `html` replaces the
+     * whole body. The body part you omit from that request becomes `null`. The merged draft must
+     * still contain at least one non-empty field, and its combined recipients cannot exceed 50. A
+     * draft that was already…
      *
      * @param inboxId The Inbox ID. An email address is not accepted.
      * @param draftId The Draft ID.
-     * @param to The recipients. For multiple addresses, send an array of strings.
-     *   Each value can include a friendly name. Pass `null` to clear. Each address is
-     *   `email@example.com` or `Name <email@example.com>`. An address that is not
-     *   valid returns a 422.
+     * @param to The recipients. For multiple addresses, send an array of strings. Each value can
+     *   include a friendly name. Pass `null` to clear. Each address is `email@example.com` or `Name
+     *   <email@example.com>`. An address that is not valid returns a 422.
      * @param cc The CC recipients. Pass `null` or `[]` to clear. Each address is
-     *   `email@example.com` or `Name <email@example.com>`. An address that is not
-     *   valid returns a 422.
+     *   `email@example.com` or `Name <email@example.com>`. An address that is not valid returns
+     *   a 422.
      * @param bcc The BCC recipients. Pass `null` or `[]` to clear. Each address is
-     *   `email@example.com` or `Name <email@example.com>`. An address that is not
-     *   valid returns a 422.
-     * @param subject The subject. Max 2000 characters. Cannot be only whitespace or
-     *   contain a line break. Pass `null` to clear.
+     *   `email@example.com` or `Name <email@example.com>`. An address that is not valid returns
+     *   a 422.
+     * @param subject The subject. Max 2000 characters. Cannot be only whitespace or contain a line
+     *   break. Pass `null` to clear.
      * @param html The HTML body. Pass `null` to clear.
      * @param text The plain text body. Pass `null` to clear.
-     * @param attachments Files to store on the draft. Each one needs `content`,
-     *   `filename` and `content_type`. A `path` without `content` returns a 422, and
-     *   when both are sent, `path` is ignored. A `content_id` returns a 422. The files
-     *   on a draft can total at most 25 MB. An empty file or a blocked file type
-     *   returns a 422. Sending the field replaces every attachment on the draft. Send
-     *   `[]` to remove them all. `null` also removes them all.
+     * @param attachments Files to store on the draft. Each one needs `content`, `filename` and
+     *   `content_type`. A `path` without `content` returns a 422, and when both are sent, `path` is
+     *   ignored. A `content_id` returns a 422. The files on a draft can total at most 25 MB. An
+     *   empty file or a blocked file type returns a 422. Sending the field replaces every
+     *   attachment on the draft. Send `[]` to remove them all. `null` also removes them all.
      */
     suspend fun inboxesUpdateDraft(
         clientConfig: ClientConfig,
@@ -350,24 +385,28 @@ internal object InboxesUpdateDraftOperation {
         html: String? = null,
         text: String? = null,
         attachments: List<InboxDraftAttachmentInput>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): InboxDraft {
         return inboxesUpdateDraftWithRawResponse(
-            clientConfig,
-            inboxId,
-            draftId,
-            to,
-            cc,
-            bcc,
-            subject,
-            html,
-            text,
-            attachments,
-            options
-        ).data
+                clientConfig,
+                inboxId,
+                draftId,
+                to,
+                cc,
+                bcc,
+                subject,
+                html,
+                text,
+                attachments,
+                options,
+            )
+            .data
     }
 
-    /** [inboxesUpdateDraft], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [inboxesUpdateDraft], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun inboxesUpdateDraftWithRawResponse(
         clientConfig: ClientConfig,
         inboxId: String,
@@ -379,7 +418,7 @@ internal object InboxesUpdateDraftOperation {
         html: String? = null,
         text: String? = null,
         attachments: List<InboxDraftAttachmentInput>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<InboxDraft> {
         Validation.validateUuid("inbox_id", inboxId)
 
@@ -398,7 +437,11 @@ internal object InboxesUpdateDraftOperation {
         }
 
         if (subject != null) {
-            Validation.validateLength("subject", subject, Validation.LengthOpts(min = 1, max = 2000))
+            Validation.validateLength(
+                "subject",
+                subject,
+                Validation.LengthOpts(min = 1, max = 2000),
+            )
         }
 
         return SdkClient.request<InboxDraft>(
@@ -407,17 +450,18 @@ internal object InboxesUpdateDraftOperation {
                 "/inboxes/${SdkClient.encodePathSegment(inboxId, name = "inbox_id")}/drafts" +
                     "/${SdkClient.encodePathSegment(draftId, name = "draft_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "to" to SdkClient.omitIfNull(to),
-                    "cc" to SdkClient.omitIfNull(cc),
-                    "bcc" to SdkClient.omitIfNull(bcc),
-                    "subject" to SdkClient.omitIfNull(subject),
-                    "html" to SdkClient.omitIfNull(html),
-                    "text" to SdkClient.omitIfNull(text),
-                    "attachments" to SdkClient.omitIfNull(attachments)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "to" to SdkClient.omitIfNull(to),
+                        "cc" to SdkClient.omitIfNull(cc),
+                        "bcc" to SdkClient.omitIfNull(bcc),
+                        "subject" to SdkClient.omitIfNull(subject),
+                        "html" to SdkClient.omitIfNull(html),
+                        "text" to SdkClient.omitIfNull(text),
+                        "attachments" to SdkClient.omitIfNull(attachments),
+                    ),
                 operationId = "inboxesUpdateDraft",
-                options = options
+                options = options,
             )
         )
     }
@@ -425,10 +469,11 @@ internal object InboxesUpdateDraftOperation {
 
 internal object InboxesRemoveDraftOperation {
     /**
-     * Deletes an unsent draft from an inbox. Use the inbox and draft identifiers to select the draft to discard; drafts
-     * that have already been sent are not eligible for removal.
+     * Deletes an unsent draft from an inbox. Use the inbox and draft identifiers to select the
+     * draft to discard; drafts that have already been sent are not eligible for removal.
      *
-     * Discards an unsent draft. A draft that was already sent, or that changed during the request, returns a 409.
+     * Discards an unsent draft. A draft that was already sent, or that changed during the request,
+     * returns a 409.
      *
      * @param inboxId The Inbox ID. An email address is not accepted.
      * @param draftId The Draft ID.
@@ -437,17 +482,20 @@ internal object InboxesRemoveDraftOperation {
         clientConfig: ClientConfig,
         inboxId: String,
         draftId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RemoveInboxDraftResponseSuccess {
         return inboxesRemoveDraftWithRawResponse(clientConfig, inboxId, draftId, options).data
     }
 
-    /** [inboxesRemoveDraft], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [inboxesRemoveDraft], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun inboxesRemoveDraftWithRawResponse(
         clientConfig: ClientConfig,
         inboxId: String,
         draftId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RemoveInboxDraftResponseSuccess> {
         Validation.validateUuid("inbox_id", inboxId)
 
@@ -460,7 +508,7 @@ internal object InboxesRemoveDraftOperation {
                     "/${SdkClient.encodePathSegment(draftId, name = "draft_id")}",
                 config = clientConfig,
                 operationId = "inboxesRemoveDraft",
-                options = options
+                options = options,
             )
         )
     }
@@ -468,29 +516,30 @@ internal object InboxesRemoveDraftOperation {
 
 internal object InboxesSendDraftOperation {
     /**
-     * Submits an unsent draft from the inbox address. A reply draft is sent in its existing thread, while a standalone
-     * draft starts a new thread; you can add custom headers in the optional request body. Before sending, the draft
-     * must have at least one recipient, a non-empty subject, and an HTML or plain-text body.
+     * Submits an unsent draft from the inbox address. A reply draft is sent in its existing thread,
+     * while a standalone draft starts a new thread; you can add custom headers in the optional
+     * request body. Before sending, the draft must have at least one recipient, a non-empty
+     * subject, and an HTML or plain-text body.
      *
-     * Sends the draft from the inbox address. A reply draft is sent in its thread. A draft without a thread starts a
-     * new thread. The draft must have at least one `to` recipient, a non-empty `subject`, and `html` or `text`, or the
-     * request returns a 422. A draft that was already sent returns a 409. The request body is optional and takes only
-     * `headers`. The whole email, encoded, can be at most 40 MB, or the request returns a 422.
+     * Sends the draft from the inbox address. A reply draft is sent in its thread. A draft without
+     * a thread starts a new thread. The draft must have at least one `to` recipient, a non-empty
+     * `subject`, and `html` or `text`, or the request returns a 422. A draft that was already sent
+     * returns a 409. The request body is optional and takes only `headers`. The whole email,
+     * encoded, can be at most 40 MB, or the request returns a 422.
      *
      * @param inboxId The Inbox ID. An email address is not accepted.
      * @param draftId The Draft ID.
-     * @param idempotencyKey A unique key for the request, so the draft is sent only
-     *   once. A retry with the same key within 24 hours returns the first successful
-     *   (2xx) response, with the `idempotent-replayed: true` header. A failed request
-     *   is not stored, so it can be retried with the same key. Reusing the key with a
-     *   different body, or while the first request is still running, returns a 409. An
-     *   empty key, or one longer than 256 characters, returns a 400
-     *   `invalid_idempotency_key`. Learn more
-     * @param headers Custom headers to add to the email. The `In-Reply-To`,
-     *   `References` and `Reply-To` headers are set by Resend and cannot be set here.
-     *   Sending one of them, in any letter case, returns a 422. Header names cannot be
-     *   empty, and names and values cannot contain line breaks or null characters, or
-     *   the request returns a 422. `null` means no custom headers.
+     * @param idempotencyKey A unique key for the request, so the draft is sent only once. A retry
+     *   with the same key within 24 hours returns the first successful (2xx) response, with the
+     *   `idempotent-replayed: true` header. A failed request is not stored, so it can be retried
+     *   with the same key. Reusing the key with a different body, or while the first request is
+     *   still running, returns a 409. An empty key, or one longer than 256 characters, returns a
+     *   400 `invalid_idempotency_key`. Learn more
+     * @param headers Custom headers to add to the email. The `In-Reply-To`, `References` and
+     *   `Reply-To` headers are set by Resend and cannot be set here. Sending one of them, in any
+     *   letter case, returns a 422. Header names cannot be empty, and names and values cannot
+     *   contain line breaks or null characters, or the request returns a 422. `null` means no
+     *   custom headers.
      */
     suspend fun inboxesSendDraft(
         clientConfig: ClientConfig,
@@ -498,26 +547,41 @@ internal object InboxesSendDraftOperation {
         draftId: String,
         idempotencyKey: String? = null,
         headers: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SendInboxDraftResponseSuccess {
-        return inboxesSendDraftWithRawResponse(clientConfig, inboxId, draftId, idempotencyKey, headers, options).data
+        return inboxesSendDraftWithRawResponse(
+                clientConfig,
+                inboxId,
+                draftId,
+                idempotencyKey,
+                headers,
+                options,
+            )
+            .data
     }
 
-    /** [inboxesSendDraft], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [inboxesSendDraft], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun inboxesSendDraftWithRawResponse(
         clientConfig: ClientConfig,
         inboxId: String,
         draftId: String,
         idempotencyKey: String? = null,
         headers: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SendInboxDraftResponseSuccess> {
         Validation.validateUuid("inbox_id", inboxId)
 
         Validation.validateUuid("draft_id", draftId)
 
         if (idempotencyKey != null) {
-            Validation.validateLength("Idempotency-Key", idempotencyKey, Validation.LengthOpts(min = 1, max = 256))
+            Validation.validateLength(
+                "Idempotency-Key",
+                idempotencyKey,
+                Validation.LengthOpts(min = 1, max = 256),
+            )
         }
 
         return SdkClient.request<SendInboxDraftResponseSuccess>(
@@ -528,8 +592,11 @@ internal object InboxesSendDraftOperation {
                 config = clientConfig,
                 body = SdkClient.bodyMap("headers" to SdkClient.omitIfNull(headers)),
                 operationId = "inboxesSendDraft",
-                extraHeaders = SdkClient.headers("Idempotency-Key" to SdkClient.headerValue(idempotencyKey, false)),
-                options = options
+                extraHeaders =
+                    SdkClient.headers(
+                        "Idempotency-Key" to SdkClient.headerValue(idempotencyKey, false)
+                    ),
+                options = options,
             )
         )
     }

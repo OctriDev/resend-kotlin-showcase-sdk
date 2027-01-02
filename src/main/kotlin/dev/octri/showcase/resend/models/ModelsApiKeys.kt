@@ -9,49 +9,43 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.resend.SdkResource
 
 data class ApiKey(
-    /**
-     * The ID of the API key.
-     */
+    /** The ID of the API key. */
     val id: String? = null,
-    /**
-     * The name of the API key.
-     */
+    /** The name of the API key. */
     val name: String? = null,
-    /**
-     * The date and time the API key was created.
-     */
+    /** The date and time the API key was created. */
     @JsonProperty("created_at") val createdAt: String? = null,
-    /**
-     * The date and time the API key was last used.
-     */
-    @JsonProperty("last_used_at") val lastUsedAt: String? = null
+    /** The date and time the API key was last used. */
+    @JsonProperty("last_used_at") val lastUsedAt: String? = null,
 ) : SdkResource()
 
 data class CreateApiKeyRequest(
-    /**
-     * The API key name.
-     */
+    /** The API key name. */
     val name: String,
     /**
-     * The API key can have full access to Resend’s API or be only restricted to send emails. * full_access - Can
-     * create, delete, get, and update any resource. * sending_access - Can only send emails.
+     * The API key can have full access to Resend’s API or be only restricted to send emails. *
+     * full_access - Can create, delete, get, and update any resource. * sending_access - Can only
+     * send emails.
      */
     val permission: CreateApiKeyRequestPermissionEnum? = null,
     /**
-     * Restrict an API key to send emails only from a specific domain. Only used when the permission is sending_access.
+     * Restrict an API key to send emails only from a specific domain. Only used when the permission
+     * is sending_access.
      */
-    @JsonProperty("domain_id") val domainId: String? = null
+    @JsonProperty("domain_id") val domainId: String? = null,
 ) : SdkResource()
 
 /**
- * The API key can have full access to Resend’s API or be only restricted to send emails. * full_access - Can create,
- * delete, get, and update any resource. * sending_access - Can only send emails.
+ * The API key can have full access to Resend’s API or be only restricted to send emails. *
+ * full_access - Can create, delete, get, and update any resource. * sending_access - Can only send
+ * emails.
  */
-class CreateApiKeyRequestPermissionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateApiKeyRequestPermissionEnum && value == other.value
+class CreateApiKeyRequestPermissionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateApiKeyRequestPermissionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -60,62 +54,43 @@ class CreateApiKeyRequestPermissionEnum private constructor(
         @JvmField val SENDING_ACCESS = CreateApiKeyRequestPermissionEnum("sending_access")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateApiKeyRequestPermissionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateApiKeyRequestPermissionEnum(value)
     }
 }
 
 data class CreateApiKeyResponse(
-    /**
-     * The ID of the API key.
-     */
+    /** The ID of the API key. */
     val id: String? = null,
-    /**
-     * The token of the API key.
-     */
-    val token: String? = null
+    /** The token of the API key. */
+    val token: String? = null,
 ) : SdkResource()
 
 data class DeleteApiKeyResponse(
-    /**
-     * The type of object.
-     */
+    /** The type of object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * The ID of the API key.
-     */
+    /** The ID of the API key. */
     val id: String? = null,
-    /**
-     * Indicates whether the API key was successfully deleted.
-     */
-    val deleted: Boolean? = null
+    /** Indicates whether the API key was successfully deleted. */
+    val deleted: Boolean? = null,
 ) : SdkResource()
 
 data class ListApiKeysResponse(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Indicates if there are more results available.
-     */
+    /** Indicates if there are more results available. */
     @JsonProperty("has_more") val hasMore: Boolean? = null,
-    val data: List<ApiKey>? = null
+    val data: List<ApiKey>? = null,
 ) : SdkResource()
 
 data class UpdateApiKeyRequest(
-    /**
-     * The API key name.
-     */
+    /** The API key name. */
     val name: String
 ) : SdkResource()
 
 data class UpdateApiKeyResponse(
-    /**
-     * The type of object.
-     */
+    /** The type of object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * The ID of the API key.
-     */
-    val id: String? = null
+    /** The ID of the API key. */
+    val id: String? = null,
 ) : SdkResource()

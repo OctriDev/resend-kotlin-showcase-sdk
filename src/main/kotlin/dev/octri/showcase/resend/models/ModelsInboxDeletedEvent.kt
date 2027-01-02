@@ -10,23 +10,15 @@ import dev.octri.showcase.resend.SdkResource
 import java.time.OffsetDateTime
 
 data class InboxDeletedEvent(
-    /**
-     * The event type.
-     */
+    /** The event type. */
     val type: InboxDeletedEventTypeEnum,
-    /**
-     * Timestamp when the event was emitted.
-     */
+    /** Timestamp when the event was emitted. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * The data of an `inbox.deleted` event.
-     */
-    val data: InboxDeletedEventData
+    /** The data of an `inbox.deleted` event. */
+    val data: InboxDeletedEventData,
 ) : SdkResource()
 
-/**
- * The event type.
- */
+/** The event type. */
 enum class InboxDeletedEventTypeEnum(@JsonValue val value: String) {
     INBOX_DELETED("inbox.deleted");
 
@@ -35,33 +27,26 @@ enum class InboxDeletedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The data of an `inbox.deleted` event.
- */
+/** The data of an `inbox.deleted` event. */
 data class InboxDeletedEventData(
-    /**
-     * What made the change.
-     */
+    /** What made the change. */
     val source: InboxEventSource,
-    /**
-     * The ID of the inbox.
-     */
-    @JsonProperty("inbox_id") val inboxId: String
+    /** The ID of the inbox. */
+    @JsonProperty("inbox_id") val inboxId: String,
 ) : SdkResource()
 
-/**
- * What made the change.
- */
-class InboxEventSource private constructor(
-    @get:JsonValue val value: String,
-) {
+/** What made the change. */
+class InboxEventSource private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is InboxEventSource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -72,6 +57,7 @@ class InboxEventSource private constructor(
         @JvmField val SYSTEM = InboxEventSource("system")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InboxEventSource(value)
+        @JvmStatic
+        fun fromValue(value: String) = InboxEventSource(value)
     }
 }

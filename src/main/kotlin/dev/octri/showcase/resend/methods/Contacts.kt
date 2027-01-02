@@ -41,48 +41,38 @@ import kotlinx.coroutines.flow.Flow
 object Contacts {
 
     data class CreateContactOptionsSegmentsItem(
-        /**
-         * The segment ID
-         */
+        /** The segment ID */
         val id: String? = null
     ) : SdkResource()
 
     data class CreateContactOptionsTopicsItem(
-        /**
-         * The topic ID.
-         */
+        /** The topic ID. */
         val id: String? = null,
-        /**
-         * The subscription status for this topic.
-         */
-        val subscription: CreateContactOptionsTopicsItemSubscriptionEnum? = null
+        /** The subscription status for this topic. */
+        val subscription: CreateContactOptionsTopicsItemSubscriptionEnum? = null,
     ) : SdkResource()
 
     data class UpdateContactTopicsOptionsTopicsItem(
-        /**
-         * The ID of the topic.
-         */
+        /** The ID of the topic. */
         val id: String? = null,
-        /**
-         * The subscription status (opt_in or opt_out).
-         */
-        val subscription: UpdateContactTopicsOptionsTopicsItemSubscriptionEnum? = null
+        /** The subscription status (opt_in or opt_out). */
+        val subscription: UpdateContactTopicsOptionsTopicsItemSubscriptionEnum? = null,
     ) : SdkResource()
 
     /**
-     * Creates a contact with an email address and optional profile, subscription, and grouping details. Include
-     * `email`; you can also set custom `properties`, add `segments`, or configure `topics`.
+     * Creates a contact with an email address and optional profile, subscription, and grouping
+     * details. Include `email`; you can also set custom `properties`, add `segments`, or configure
+     * `topics`.
      *
      * @param email Email address of the contact.
      * @param firstName First name of the contact.
      * @param lastName Last name of the contact.
-     * @param unsubscribed The Contact's global subscription status. If set to true,
-     *   the contact will be unsubscribed from all Broadcasts.
+     * @param unsubscribed The Contact's global subscription status. If set to true, the contact
+     *   will be unsubscribed from all Broadcasts.
      * @param properties A map of custom property keys and values to create.
      * @param segments Array of segment IDs to add the contact to.
      * @param topics Array of topic subscriptions for the contact.
-     * @param audienceId Unique identifier of the audience to which the contact
-     *   belongs.
+     * @param audienceId Unique identifier of the audience to which the contact belongs.
      */
     suspend fun contactsCreate(
         clientConfig: ClientConfig,
@@ -94,23 +84,27 @@ object Contacts {
         segments: List<CreateContactOptionsSegmentsItem>? = null,
         topics: List<CreateContactOptionsTopicsItem>? = null,
         audienceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateContactResponseSuccess {
         return contactsCreateWithRawResponse(
-            clientConfig,
-            email,
-            firstName,
-            lastName,
-            unsubscribed,
-            properties,
-            segments,
-            topics,
-            audienceId,
-            options
-        ).data
+                clientConfig,
+                email,
+                firstName,
+                lastName,
+                unsubscribed,
+                properties,
+                segments,
+                topics,
+                audienceId,
+                options,
+            )
+            .data
     }
 
-    /** [contactsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [contactsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun contactsCreateWithRawResponse(
         clientConfig: ClientConfig,
         email: String,
@@ -121,32 +115,33 @@ object Contacts {
         segments: List<CreateContactOptionsSegmentsItem>? = null,
         topics: List<CreateContactOptionsTopicsItem>? = null,
         audienceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateContactResponseSuccess> {
         return SdkClient.request<CreateContactResponseSuccess>(
             SdkClient.RequestSpec(
                 "POST",
                 "/contacts",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "email" to email,
-                    "first_name" to SdkClient.omitIfNull(firstName),
-                    "last_name" to SdkClient.omitIfNull(lastName),
-                    "unsubscribed" to SdkClient.omitIfNull(unsubscribed),
-                    "properties" to SdkClient.omitIfNull(properties),
-                    "segments" to SdkClient.omitIfNull(segments),
-                    "topics" to SdkClient.omitIfNull(topics),
-                    "audience_id" to SdkClient.omitIfNull(audienceId)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "email" to email,
+                        "first_name" to SdkClient.omitIfNull(firstName),
+                        "last_name" to SdkClient.omitIfNull(lastName),
+                        "unsubscribed" to SdkClient.omitIfNull(unsubscribed),
+                        "properties" to SdkClient.omitIfNull(properties),
+                        "segments" to SdkClient.omitIfNull(segments),
+                        "topics" to SdkClient.omitIfNull(topics),
+                        "audience_id" to SdkClient.omitIfNull(audienceId),
+                    ),
                 operationId = "contactsCreate",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists contacts, with each result including contact information. Use `after` or `before` to navigate results by
-     * cursor, and `limit` to control the number of items returned.
+     * Lists contacts, with each result including contact information. Use `after` or `before` to
+     * navigate results by cursor, and `limit` to control the number of items returned.
      *
      * @param limit Number of items to return.
      * @param after Return items after this cursor.
@@ -157,18 +152,21 @@ object Contacts {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListContactsResponseSuccess {
         return contactsListWithRawResponse(clientConfig, limit, after, before, options).data
     }
 
-    /** [contactsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [contactsList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun contactsListWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListContactsResponseSuccess> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -179,20 +177,21 @@ object Contacts {
                 "GET",
                 "/contacts",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                    ),
                 operationId = "contactsList",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists contacts, with each result including contact information. Use `after` or `before` to navigate results by
-     * cursor, and `limit` to control the number of items returned.
+     * Lists contacts, with each result including contact information. Use `after` or `before` to
+     * navigate results by cursor, and `limit` to control the number of items returned.
      *
      * @param limit Number of items to return.
      * @param after Return items after this cursor.
@@ -203,7 +202,7 @@ object Contacts {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListContactsResponseSuccessDataItem> =
         sdkItems(contactsListPages(clientConfig, limit, after, before, options))
 
@@ -213,28 +212,29 @@ object Contacts {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListContactsResponseSuccess, ListContactsResponseSuccessDataItem>> = sdkPages(after) { position ->
-        val answer = contactsList(clientConfig, limit, position, before, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore == true) found.last().id else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListContactsResponseSuccess, ListContactsResponseSuccessDataItem>> =
+        sdkPages(after) { position ->
+            val answer = contactsList(clientConfig, limit, position, before, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore == true) found.last().id else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates a contact import from a CSV file. Include the file and optionally provide a column mapping, conflict
-     * strategy, segments, or topic subscriptions for imported contacts.
+     * Creates a contact import from a CSV file. Include the file and optionally provide a column
+     * mapping, conflict strategy, segments, or topic subscriptions for imported contacts.
      *
      * @param file CSV file to import. Maximum size is 50MB.
-     * @param columnMap JSON-encoded object mapping contact fields and custom
-     *   property keys to CSV column names. Supports `email`, `first_name`,
-     *   `last_name`, `unsubscribed`, and `properties`. Custom property mappings can
-     *   include `type` as `string`, `number`, or `boolean`; defaults to `string`.
+     * @param columnMap JSON-encoded object mapping contact fields and custom property keys to CSV
+     *   column names. Supports `email`, `first_name`, `last_name`, `unsubscribed`, and
+     *   `properties`. Custom property mappings can include `type` as `string`, `number`, or
+     *   `boolean`; defaults to `string`.
      * @param onConflict Strategy to use when an imported contact already exists.
      * @param segments JSON-encoded array of segments to add imported contacts to.
-     * @param topics JSON-encoded array of topic subscriptions to apply to imported
-     *   contacts. Each `subscription` must be `opt_in` or `opt_out`.
+     * @param topics JSON-encoded array of topic subscriptions to apply to imported contacts. Each
+     *   `subscription` must be `opt_in` or `opt_out`.
      */
     suspend fun contactsCreateImport(
         clientConfig: ClientConfig,
@@ -243,20 +243,24 @@ object Contacts {
         onConflict: CreateContactImportOptionsOnConflictEnum? = null,
         segments: String? = null,
         topics: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateContactImportResponseSuccess {
         return contactsCreateImportWithRawResponse(
-            clientConfig,
-            file,
-            columnMap,
-            onConflict,
-            segments,
-            topics,
-            options
-        ).data
+                clientConfig,
+                file,
+                columnMap,
+                onConflict,
+                segments,
+                topics,
+                options,
+            )
+            .data
     }
 
-    /** [contactsCreateImport], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [contactsCreateImport], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun contactsCreateImportWithRawResponse(
         clientConfig: ClientConfig,
         file: SdkClient.UploadFile,
@@ -264,30 +268,31 @@ object Contacts {
         onConflict: CreateContactImportOptionsOnConflictEnum? = null,
         segments: String? = null,
         topics: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateContactImportResponseSuccess> {
         return SdkClient.request<CreateContactImportResponseSuccess>(
             SdkClient.RequestSpec(
                 "POST",
                 "/contacts/imports",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "file" to file,
-                    "column_map" to SdkClient.omitIfNull(columnMap),
-                    "on_conflict" to SdkClient.omitIfNull(onConflict),
-                    "segments" to SdkClient.omitIfNull(segments),
-                    "topics" to SdkClient.omitIfNull(topics)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "file" to file,
+                        "column_map" to SdkClient.omitIfNull(columnMap),
+                        "on_conflict" to SdkClient.omitIfNull(onConflict),
+                        "segments" to SdkClient.omitIfNull(segments),
+                        "topics" to SdkClient.omitIfNull(topics),
+                    ),
                 contentType = "multipart/form-data",
                 operationId = "contactsCreateImport",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists contact imports and their processing information. Use `status` to filter by import state, and `after` or
-     * `before` to navigate results by cursor.
+     * Lists contact imports and their processing information. Use `status` to filter by import
+     * state, and `after` or `before` to navigate results by cursor.
      *
      * @param status Filter contact imports by status.
      * @param limit Number of items to return.
@@ -300,19 +305,30 @@ object Contacts {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListContactImportsResponseSuccess {
-        return contactsListImportsWithRawResponse(clientConfig, status, limit, after, before, options).data
+        return contactsListImportsWithRawResponse(
+                clientConfig,
+                status,
+                limit,
+                after,
+                before,
+                options,
+            )
+            .data
     }
 
-    /** [contactsListImports], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [contactsListImports], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun contactsListImportsWithRawResponse(
         clientConfig: ClientConfig,
         status: ContactsListImportsStatus? = null,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListContactImportsResponseSuccess> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -323,21 +339,22 @@ object Contacts {
                 "GET",
                 "/contacts/imports",
                 config = clientConfig,
-                query = mapOf(
-                    "status" to SdkClient.queryValue(status),
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before)
-                ),
+                query =
+                    mapOf(
+                        "status" to SdkClient.queryValue(status),
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                    ),
                 operationId = "contactsListImports",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists contact imports and their processing information. Use `status` to filter by import state, and `after` or
-     * `before` to navigate results by cursor.
+     * Lists contact imports and their processing information. Use `status` to filter by import
+     * state, and `after` or `before` to navigate results by cursor.
      *
      * @param status Filter contact imports by status.
      * @param limit Number of items to return.
@@ -350,7 +367,7 @@ object Contacts {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ContactImport> =
         sdkItems(contactsListImportsPages(clientConfig, status, limit, after, before, options))
 
@@ -361,34 +378,38 @@ object Contacts {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListContactImportsResponseSuccess, ContactImport>> = sdkPages(after) { position ->
-        val answer = contactsListImports(clientConfig, status, limit, position, before, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore == true) found.last().id else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListContactImportsResponseSuccess, ContactImport>> =
+        sdkPages(after) { position ->
+            val answer = contactsListImports(clientConfig, status, limit, position, before, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore == true) found.last().id else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves a contact import by its identifier. Use the import record to review its status, timestamps, and
-     * processing counts.
+     * Retrieves a contact import by its identifier. Use the import record to review its status,
+     * timestamps, and processing counts.
      *
      * @param id The Contact Import ID.
      */
     suspend fun contactsGetImport(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetContactImportResponseSuccess {
         return contactsGetImportWithRawResponse(clientConfig, id, options).data
     }
 
-    /** [contactsGetImport], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [contactsGetImport], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun contactsGetImportWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetContactImportResponseSuccess> {
         Validation.validateUuid("id", id)
 
@@ -398,30 +419,33 @@ object Contacts {
                 "/contacts/imports/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
                 operationId = "contactsGetImport",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Retrieves a contact by its ID or email address. Use this operation to inspect the contact's profile, subscription
-     * status, and custom properties.
+     * Retrieves a contact by its ID or email address. Use this operation to inspect the contact's
+     * profile, subscription status, and custom properties.
      *
      * @param id The Contact ID or email address.
      */
     suspend fun contactsGet(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetContactResponseSuccess {
         return contactsGetWithRawResponse(clientConfig, id, options).data
     }
 
-    /** [contactsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [contactsGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun contactsGetWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetContactResponseSuccess> {
         return SdkClient.request<GetContactResponseSuccess>(
             SdkClient.RequestSpec(
@@ -429,21 +453,21 @@ object Contacts {
                 "/contacts/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
                 operationId = "contactsGet",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates a contact identified by its ID or email address. Include only the profile, subscription, or custom
-     * property fields you want to change.
+     * Updates a contact identified by its ID or email address. Include only the profile,
+     * subscription, or custom property fields you want to change.
      *
      * @param id The Contact ID or email address.
      * @param email Email address of the contact.
      * @param firstName First name of the contact.
      * @param lastName Last name of the contact.
-     * @param unsubscribed The Contact's global subscription status. If set to true,
-     *   the contact will be unsubscribed from all Broadcasts.
+     * @param unsubscribed The Contact's global subscription status. If set to true, the contact
+     *   will be unsubscribed from all Broadcasts.
      * @param properties A map of custom property keys and values to update.
      */
     suspend fun contactsUpdate(
@@ -454,21 +478,25 @@ object Contacts {
         lastName: String? = null,
         unsubscribed: Boolean? = null,
         properties: Map<String, Any?>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateContactResponseSuccess {
         return contactsUpdateWithRawResponse(
-            clientConfig,
-            id,
-            email,
-            firstName,
-            lastName,
-            unsubscribed,
-            properties,
-            options
-        ).data
+                clientConfig,
+                id,
+                email,
+                firstName,
+                lastName,
+                unsubscribed,
+                properties,
+                options,
+            )
+            .data
     }
 
-    /** [contactsUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [contactsUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun contactsUpdateWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
@@ -477,45 +505,49 @@ object Contacts {
         lastName: String? = null,
         unsubscribed: Boolean? = null,
         properties: Map<String, Any?>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateContactResponseSuccess> {
         return SdkClient.request<UpdateContactResponseSuccess>(
             SdkClient.RequestSpec(
                 "PATCH",
                 "/contacts/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "email" to SdkClient.omitIfNull(email),
-                    "first_name" to SdkClient.omitIfNull(firstName),
-                    "last_name" to SdkClient.omitIfNull(lastName),
-                    "unsubscribed" to SdkClient.omitIfNull(unsubscribed),
-                    "properties" to SdkClient.omitIfNull(properties)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "email" to SdkClient.omitIfNull(email),
+                        "first_name" to SdkClient.omitIfNull(firstName),
+                        "last_name" to SdkClient.omitIfNull(lastName),
+                        "unsubscribed" to SdkClient.omitIfNull(unsubscribed),
+                        "properties" to SdkClient.omitIfNull(properties),
+                    ),
                 operationId = "contactsUpdate",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes a contact identified by its ID or email address. Use this operation to remove the contact from the
-     * contacts resource.
+     * Deletes a contact identified by its ID or email address. Use this operation to remove the
+     * contact from the contacts resource.
      *
      * @param id The Contact ID or email address.
      */
     suspend fun contactsRemove(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RemoveContactResponseSuccess {
         return contactsRemoveWithRawResponse(clientConfig, id, options).data
     }
 
-    /** [contactsRemove], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [contactsRemove], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun contactsRemoveWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RemoveContactResponseSuccess> {
         return SdkClient.request<RemoveContactResponseSuccess>(
             SdkClient.RequestSpec(
@@ -523,14 +555,14 @@ object Contacts {
                 "/contacts/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
                 operationId = "contactsRemove",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the segments associated with a contact. Use `contact_id` to select the contact and `after` or `before` to
-     * position results relative to a cursor.
+     * Lists the segments associated with a contact. Use `contact_id` to select the contact and
+     * `after` or `before` to position results relative to a cursor.
      *
      * @param contactId The Contact ID or email address.
      * @param limit Number of items to return.
@@ -543,19 +575,30 @@ object Contacts {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListContactSegmentsResponseSuccess {
-        return contactsListSegmentsWithRawResponse(clientConfig, contactId, limit, after, before, options).data
+        return contactsListSegmentsWithRawResponse(
+                clientConfig,
+                contactId,
+                limit,
+                after,
+                before,
+                options,
+            )
+            .data
     }
 
-    /** [contactsListSegments], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [contactsListSegments], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun contactsListSegmentsWithRawResponse(
         clientConfig: ClientConfig,
         contactId: String,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListContactSegmentsResponseSuccess> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -567,20 +610,21 @@ object Contacts {
                 "/contacts/${SdkClient.encodePathSegment(contactId, name = "contact_id")}" +
                     "/segments",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                    ),
                 operationId = "contactsListSegments",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the segments associated with a contact. Use `contact_id` to select the contact and `after` or `before` to
-     * position results relative to a cursor.
+     * Lists the segments associated with a contact. Use `contact_id` to select the contact and
+     * `after` or `before` to position results relative to a cursor.
      *
      * @param contactId The Contact ID or email address.
      * @param limit Number of items to return.
@@ -593,7 +637,7 @@ object Contacts {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListContactSegmentsResponseSuccessDataItem> =
         sdkItems(contactsListSegmentsPages(clientConfig, contactId, limit, after, before, options))
 
@@ -604,19 +648,22 @@ object Contacts {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListContactSegmentsResponseSuccess, ListContactSegmentsResponseSuccessDataItem>> =
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<ListContactSegmentsResponseSuccess, ListContactSegmentsResponseSuccessDataItem>
+    > =
         sdkPages(after) { position ->
-        val answer = contactsListSegments(clientConfig, contactId, limit, position, before, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore == true) found.last().id else null
-        Triple(answer, found, next)
-    }
+            val answer =
+                contactsListSegments(clientConfig, contactId, limit, position, before, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore == true) found.last().id else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Adds a contact to a segment. Supply the contact’s ID or email address and the segment ID to select the membership
-     * to create.
+     * Adds a contact to a segment. Supply the contact’s ID or email address and the segment ID to
+     * select the membership to create.
      *
      * @param contactId The Contact ID or email address.
      * @param segmentId The Segment ID.
@@ -625,17 +672,20 @@ object Contacts {
         clientConfig: ClientConfig,
         contactId: String,
         segmentId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AddContactToSegmentResponseSuccess {
         return contactsAddSegmentWithRawResponse(clientConfig, contactId, segmentId, options).data
     }
 
-    /** [contactsAddSegment], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [contactsAddSegment], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun contactsAddSegmentWithRawResponse(
         clientConfig: ClientConfig,
         contactId: String,
         segmentId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AddContactToSegmentResponseSuccess> {
         return SdkClient.request<AddContactToSegmentResponseSuccess>(
             SdkClient.RequestSpec(
@@ -644,14 +694,14 @@ object Contacts {
                     "/segments/${SdkClient.encodePathSegment(segmentId, name = "segment_id")}",
                 config = clientConfig,
                 operationId = "contactsAddSegment",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Removes a contact from a segment. Supply the contact’s ID or email address and the segment ID to select the
-     * membership to remove.
+     * Removes a contact from a segment. Supply the contact’s ID or email address and the segment ID
+     * to select the membership to remove.
      *
      * @param contactId The Contact ID or email address.
      * @param segmentId The Segment ID.
@@ -660,17 +710,21 @@ object Contacts {
         clientConfig: ClientConfig,
         contactId: String,
         segmentId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RemoveContactFromSegmentResponseSuccess {
-        return contactsRemoveSegmentWithRawResponse(clientConfig, contactId, segmentId, options).data
+        return contactsRemoveSegmentWithRawResponse(clientConfig, contactId, segmentId, options)
+            .data
     }
 
-    /** [contactsRemoveSegment], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [contactsRemoveSegment], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun contactsRemoveSegmentWithRawResponse(
         clientConfig: ClientConfig,
         contactId: String,
         segmentId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RemoveContactFromSegmentResponseSuccess> {
         return SdkClient.request<RemoveContactFromSegmentResponseSuccess>(
             SdkClient.RequestSpec(
@@ -679,14 +733,14 @@ object Contacts {
                     "/segments/${SdkClient.encodePathSegment(segmentId, name = "segment_id")}",
                 config = clientConfig,
                 operationId = "contactsRemoveSegment",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the topics and subscription statuses associated with a contact. Use `contact_id` to select the contact and
-     * `after` or `before` to position results relative to a cursor.
+     * Lists the topics and subscription statuses associated with a contact. Use `contact_id` to
+     * select the contact and `after` or `before` to position results relative to a cursor.
      *
      * @param contactId The Contact ID or email address.
      * @param limit Number of items to return.
@@ -699,19 +753,30 @@ object Contacts {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetContactTopicsResponseSuccess {
-        return contactsListTopicsWithRawResponse(clientConfig, contactId, limit, after, before, options).data
+        return contactsListTopicsWithRawResponse(
+                clientConfig,
+                contactId,
+                limit,
+                after,
+                before,
+                options,
+            )
+            .data
     }
 
-    /** [contactsListTopics], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [contactsListTopics], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun contactsListTopicsWithRawResponse(
         clientConfig: ClientConfig,
         contactId: String,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetContactTopicsResponseSuccess> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -722,20 +787,21 @@ object Contacts {
                 "GET",
                 "/contacts/${SdkClient.encodePathSegment(contactId, name = "contact_id")}/topics",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                    ),
                 operationId = "contactsListTopics",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the topics and subscription statuses associated with a contact. Use `contact_id` to select the contact and
-     * `after` or `before` to position results relative to a cursor.
+     * Lists the topics and subscription statuses associated with a contact. Use `contact_id` to
+     * select the contact and `after` or `before` to position results relative to a cursor.
      *
      * @param contactId The Contact ID or email address.
      * @param limit Number of items to return.
@@ -748,7 +814,7 @@ object Contacts {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<GetContactTopicsResponseSuccessDataItem> =
         sdkItems(contactsListTopicsPages(clientConfig, contactId, limit, after, before, options))
 
@@ -759,19 +825,20 @@ object Contacts {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<GetContactTopicsResponseSuccess, GetContactTopicsResponseSuccessDataItem>> =
         sdkPages(after) { position ->
-        val answer = contactsListTopics(clientConfig, contactId, limit, position, before, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore == true) found.last().id else null
-        Triple(answer, found, next)
-    }
+            val answer =
+                contactsListTopics(clientConfig, contactId, limit, position, before, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore == true) found.last().id else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Updates a contact’s subscriptions to topics. Supply the required `topics` array with each topic ID and its
-     * subscription status.
+     * Updates a contact’s subscriptions to topics. Supply the required `topics` array with each
+     * topic ID and its subscription status.
      *
      * @param contactId The Contact ID or email address.
      */
@@ -779,17 +846,20 @@ object Contacts {
         clientConfig: ClientConfig,
         contactId: String,
         topics: List<UpdateContactTopicsOptionsTopicsItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateContactTopicsResponseSuccess {
         return contactsUpdateTopicsWithRawResponse(clientConfig, contactId, topics, options).data
     }
 
-    /** [contactsUpdateTopics], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [contactsUpdateTopics], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun contactsUpdateTopicsWithRawResponse(
         clientConfig: ClientConfig,
         contactId: String,
         topics: List<UpdateContactTopicsOptionsTopicsItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateContactTopicsResponseSuccess> {
         return SdkClient.request<UpdateContactTopicsResponseSuccess>(
             SdkClient.RequestSpec(
@@ -798,9 +868,8 @@ object Contacts {
                 config = clientConfig,
                 body = SdkClient.bodyMap("topics" to topics),
                 operationId = "contactsUpdateTopics",
-                options = options
+                options = options,
             )
         )
     }
-
 }

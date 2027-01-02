@@ -10,20 +10,14 @@ import dev.octri.showcase.resend.SdkResource
 import java.time.OffsetDateTime
 
 data class EmailReceivedEvent(
-    /**
-     * The event type.
-     */
+    /** The event type. */
     val type: EmailReceivedEventTypeEnum,
-    /**
-     * Timestamp when the event was emitted.
-     */
+    /** Timestamp when the event was emitted. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    val data: EmailReceivedEventData
+    val data: EmailReceivedEventData,
 ) : SdkResource()
 
-/**
- * The event type.
- */
+/** The event type. */
 enum class EmailReceivedEventTypeEnum(@JsonValue val value: String) {
     EMAIL_RECEIVED("email.received");
 
@@ -32,51 +26,34 @@ enum class EmailReceivedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class EmailReceivedEventData(
-    /**
-     * Unique identifier for the email.
-     */
+    /** Unique identifier for the email. */
     @JsonProperty("email_id") val emailId: String,
-    /**
-     * Timestamp when the email was received.
-     */
+    /** Timestamp when the email was received. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * Sender email address.
-     */
+    /** Sender email address. */
     val from: String,
-    /**
-     * Array of recipient email addresses.
-     */
+    /** Array of recipient email addresses. */
     val to: List<String>,
-    /**
-     * Email subject line.
-     */
+    /** Email subject line. */
     val subject: String,
-    /**
-     * The unique message ID from the email headers.
-     */
+    /** The unique message ID from the email headers. */
     @JsonProperty("message_id") val messageId: String,
-    /**
-     * BCC recipients.
-     */
+    /** BCC recipients. */
     val bcc: List<String>,
-    /**
-     * CC recipients.
-     */
+    /** CC recipients. */
     val cc: List<String>,
-    /**
-     * Array of attachment metadata.
-     */
+    /** Array of attachment metadata. */
     val attachments: List<WebhookEventAttachment>,
     /**
-     * The recipient addresses the email was forwarded for, taken from the `for` clause of the message's `Received`
-     * headers.
+     * The recipient addresses the email was forwarded for, taken from the `for` clause of the
+     * message's `Received` headers.
      */
-    @JsonProperty("received_for") val receivedFor: List<String>? = null
+    @JsonProperty("received_for") val receivedFor: List<String>? = null,
 ) : SdkResource()

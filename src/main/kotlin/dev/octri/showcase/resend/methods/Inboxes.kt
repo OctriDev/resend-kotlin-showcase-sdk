@@ -45,8 +45,9 @@ import kotlinx.coroutines.flow.Flow
 
 object Inboxes {
     /**
-     * Creates an inbox that sends and receives email at an address on one of the team's domains. Supply `email_address`
-     * and choose whether to enable `forwarding`; the domain's verification requirements depend on that setting.
+     * Creates an inbox that sends and receives email at an address on one of the team's domains.
+     * Supply `email_address` and choose whether to enable `forwarding`; the domain's verification
+     * requirements depend on that setting.
      */
     suspend fun inboxesCreate(
         clientConfig: ClientConfig,
@@ -54,7 +55,7 @@ object Inboxes {
         name: String? = null,
         fromName: String? = null,
         forwarding: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateInboxResponseSuccess =
         dev.octri.showcase.resend.methods.InboxesCreateOperation.inboxesCreate(
             clientConfig,
@@ -66,8 +67,9 @@ object Inboxes {
         )
 
     /**
-     * Creates an inbox that sends and receives email at an address on one of the team's domains. Supply `email_address`
-     * and choose whether to enable `forwarding`; the domain's verification requirements depend on that setting.
+     * Creates an inbox that sends and receives email at an address on one of the team's domains.
+     * Supply `email_address` and choose whether to enable `forwarding`; the domain's verification
+     * requirements depend on that setting.
      */
     suspend fun inboxesCreateWithRawResponse(
         clientConfig: ClientConfig,
@@ -75,7 +77,7 @@ object Inboxes {
         name: String? = null,
         fromName: String? = null,
         forwarding: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateInboxResponseSuccess> =
         dev.octri.showcase.resend.methods.InboxesCreateOperation.inboxesCreateWithRawResponse(
             clientConfig,
@@ -87,15 +89,16 @@ object Inboxes {
         )
 
     /**
-     * Lists the team's inboxes, ordered from newest to oldest. Use `after` or `before` with an inbox ID to navigate the
-     * results; list items include fewer fields than an individual inbox record.
+     * Lists the team's inboxes, ordered from newest to oldest. Use `after` or `before` with an
+     * inbox ID to navigate the results; list items include fewer fields than an individual inbox
+     * record.
      */
     suspend fun inboxesList(
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListInboxesResponseSuccess =
         dev.octri.showcase.resend.methods.InboxesListOperation.inboxesList(
             clientConfig,
@@ -106,15 +109,16 @@ object Inboxes {
         )
 
     /**
-     * Lists the team's inboxes, ordered from newest to oldest. Use `after` or `before` with an inbox ID to navigate the
-     * results; list items include fewer fields than an individual inbox record.
+     * Lists the team's inboxes, ordered from newest to oldest. Use `after` or `before` with an
+     * inbox ID to navigate the results; list items include fewer fields than an individual inbox
+     * record.
      */
     suspend fun inboxesListWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListInboxesResponseSuccess> =
         dev.octri.showcase.resend.methods.InboxesListOperation.inboxesListWithRawResponse(
             clientConfig,
@@ -125,15 +129,16 @@ object Inboxes {
         )
 
     /**
-     * Iterates through all pages: Lists the team's inboxes, ordered from newest to oldest. Use `after` or `before` with
-     * an inbox ID to navigate the results; list items include fewer fields than an individual inbox record.
+     * Iterates through all pages: Lists the team's inboxes, ordered from newest to oldest. Use
+     * `after` or `before` with an inbox ID to navigate the results; list items include fewer fields
+     * than an individual inbox record.
      */
     fun inboxesListPaginated(
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListInboxesResponseSuccessDataItem> =
         dev.octri.showcase.resend.methods.InboxesListOperation.inboxesListPaginated(
             clientConfig,
@@ -144,15 +149,16 @@ object Inboxes {
         )
 
     /**
-     * Lists the team's inboxes, ordered from newest to oldest. Use `after` or `before` with an inbox ID to navigate the
-     * results; list items include fewer fields than an individual inbox record.
+     * Lists the team's inboxes, ordered from newest to oldest. Use `after` or `before` with an
+     * inbox ID to navigate the results; list items include fewer fields than an individual inbox
+     * record.
      */
     fun inboxesListPages(
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListInboxesResponseSuccess, ListInboxesResponseSuccessDataItem>> =
         dev.octri.showcase.resend.methods.InboxesListOperation.inboxesListPages(
             clientConfig,
@@ -163,10 +169,14 @@ object Inboxes {
         )
 
     /**
-     * Retrieves a single inbox by its ID or email address. Use an email address for a case-insensitive address lookup,
-     * or a UUID to look up the inbox by ID.
+     * Retrieves a single inbox by its ID or email address. Use an email address for a
+     * case-insensitive address lookup, or a UUID to look up the inbox by ID.
      */
-    suspend fun inboxesGet(clientConfig: ClientConfig, inboxId: String, options: RequestOptions? = null): Inbox =
+    suspend fun inboxesGet(
+        clientConfig: ClientConfig,
+        inboxId: String,
+        options: RequestOptions? = null,
+    ): Inbox =
         dev.octri.showcase.resend.methods.InboxesGetOperation.inboxesGet(
             clientConfig,
             inboxId,
@@ -174,13 +184,13 @@ object Inboxes {
         )
 
     /**
-     * Retrieves a single inbox by its ID or email address. Use an email address for a case-insensitive address lookup,
-     * or a UUID to look up the inbox by ID.
+     * Retrieves a single inbox by its ID or email address. Use an email address for a
+     * case-insensitive address lookup, or a UUID to look up the inbox by ID.
      */
     suspend fun inboxesGetWithRawResponse(
         clientConfig: ClientConfig,
         inboxId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Inbox> =
         dev.octri.showcase.resend.methods.InboxesGetOperation.inboxesGetWithRawResponse(
             clientConfig,
@@ -189,15 +199,15 @@ object Inboxes {
         )
 
     /**
-     * Updates an inbox's internal name or the sender name recipients see. Provide at least one of `name` or
-     * `from_name`; omitted values remain unchanged.
+     * Updates an inbox's internal name or the sender name recipients see. Provide at least one of
+     * `name` or `from_name`; omitted values remain unchanged.
      */
     suspend fun inboxesUpdate(
         clientConfig: ClientConfig,
         inboxId: String,
         name: String? = null,
         fromName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateInboxResponseSuccess =
         dev.octri.showcase.resend.methods.InboxesUpdateOperation.inboxesUpdate(
             clientConfig,
@@ -208,15 +218,15 @@ object Inboxes {
         )
 
     /**
-     * Updates an inbox's internal name or the sender name recipients see. Provide at least one of `name` or
-     * `from_name`; omitted values remain unchanged.
+     * Updates an inbox's internal name or the sender name recipients see. Provide at least one of
+     * `name` or `from_name`; omitted values remain unchanged.
      */
     suspend fun inboxesUpdateWithRawResponse(
         clientConfig: ClientConfig,
         inboxId: String,
         name: String? = null,
         fromName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateInboxResponseSuccess> =
         dev.octri.showcase.resend.methods.InboxesUpdateOperation.inboxesUpdateWithRawResponse(
             clientConfig,
@@ -227,12 +237,13 @@ object Inboxes {
         )
 
     /**
-     * Deletes an existing inbox. Use its UUID as `inbox_id`; an email address is not accepted for this operation.
+     * Deletes an existing inbox. Use its UUID as `inbox_id`; an email address is not accepted for
+     * this operation.
      */
     suspend fun inboxesRemove(
         clientConfig: ClientConfig,
         inboxId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RemoveInboxResponseSuccess =
         dev.octri.showcase.resend.methods.InboxesRemoveOperation.inboxesRemove(
             clientConfig,
@@ -241,12 +252,13 @@ object Inboxes {
         )
 
     /**
-     * Deletes an existing inbox. Use its UUID as `inbox_id`; an email address is not accepted for this operation.
+     * Deletes an existing inbox. Use its UUID as `inbox_id`; an email address is not accepted for
+     * this operation.
      */
     suspend fun inboxesRemoveWithRawResponse(
         clientConfig: ClientConfig,
         inboxId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RemoveInboxResponseSuccess> =
         dev.octri.showcase.resend.methods.InboxesRemoveOperation.inboxesRemoveWithRawResponse(
             clientConfig,
@@ -255,13 +267,13 @@ object Inboxes {
         )
 
     /**
-     * Retrieves the agent settings for an inbox. An inbox without a configured agent has null `instructions` and `tone`
-     * values and an empty `enabled_actions` array.
+     * Retrieves the agent settings for an inbox. An inbox without a configured agent has null
+     * `instructions` and `tone` values and an empty `enabled_actions` array.
      */
     suspend fun inboxesGetAgent(
         clientConfig: ClientConfig,
         inboxId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): InboxAgent =
         dev.octri.showcase.resend.methods.InboxesGetAgentOperation.inboxesGetAgent(
             clientConfig,
@@ -270,13 +282,13 @@ object Inboxes {
         )
 
     /**
-     * Retrieves the agent settings for an inbox. An inbox without a configured agent has null `instructions` and `tone`
-     * values and an empty `enabled_actions` array.
+     * Retrieves the agent settings for an inbox. An inbox without a configured agent has null
+     * `instructions` and `tone` values and an empty `enabled_actions` array.
      */
     suspend fun inboxesGetAgentWithRawResponse(
         clientConfig: ClientConfig,
         inboxId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<InboxAgent> =
         dev.octri.showcase.resend.methods.InboxesGetAgentOperation.inboxesGetAgentWithRawResponse(
             clientConfig,
@@ -285,8 +297,9 @@ object Inboxes {
         )
 
     /**
-     * Updates the agent settings for an inbox, creating an agent if one is not configured. Provide at least one of
-     * `instructions`, `tone`, or `enabled_actions`; omitted fields keep their current values.
+     * Updates the agent settings for an inbox, creating an agent if one is not configured. Provide
+     * at least one of `instructions`, `tone`, or `enabled_actions`; omitted fields keep their
+     * current values.
      */
     suspend fun inboxesUpdateAgent(
         clientConfig: ClientConfig,
@@ -294,7 +307,7 @@ object Inboxes {
         instructions: String? = null,
         tone: String? = null,
         enabledActions: List<UpdateInboxAgentOptionsEnabledActionsItemEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateInboxAgentResponseSuccess =
         dev.octri.showcase.resend.methods.InboxesUpdateAgentOperation.inboxesUpdateAgent(
             clientConfig,
@@ -306,8 +319,9 @@ object Inboxes {
         )
 
     /**
-     * Updates the agent settings for an inbox, creating an agent if one is not configured. Provide at least one of
-     * `instructions`, `tone`, or `enabled_actions`; omitted fields keep their current values.
+     * Updates the agent settings for an inbox, creating an agent if one is not configured. Provide
+     * at least one of `instructions`, `tone`, or `enabled_actions`; omitted fields keep their
+     * current values.
      */
     suspend fun inboxesUpdateAgentWithRawResponse(
         clientConfig: ClientConfig,
@@ -315,25 +329,26 @@ object Inboxes {
         instructions: String? = null,
         tone: String? = null,
         enabledActions: List<UpdateInboxAgentOptionsEnabledActionsItemEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateInboxAgentResponseSuccess> =
-        dev.octri.showcase.resend.methods.InboxesUpdateAgentOperation.inboxesUpdateAgentWithRawResponse(
-            clientConfig,
-            inboxId,
-            instructions,
-            tone,
-            enabledActions,
-            options,
-        )
+        dev.octri.showcase.resend.methods.InboxesUpdateAgentOperation
+            .inboxesUpdateAgentWithRawResponse(
+                clientConfig,
+                inboxId,
+                instructions,
+                tone,
+                enabledActions,
+                options,
+            )
 
     /**
-     * Lists the labels attached to an inbox, ordered from oldest to newest. Use this endpoint to retrieve the inbox’s
-     * labels; the complete list is returned without pagination.
+     * Lists the labels attached to an inbox, ordered from oldest to newest. Use this endpoint to
+     * retrieve the inbox’s labels; the complete list is returned without pagination.
      */
     suspend fun inboxesListLabels(
         clientConfig: ClientConfig,
         inboxId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListInboxLabelsResponseSuccess =
         dev.octri.showcase.resend.methods.InboxesListLabelsOperation.inboxesListLabels(
             clientConfig,
@@ -342,30 +357,32 @@ object Inboxes {
         )
 
     /**
-     * Lists the labels attached to an inbox, ordered from oldest to newest. Use this endpoint to retrieve the inbox’s
-     * labels; the complete list is returned without pagination.
+     * Lists the labels attached to an inbox, ordered from oldest to newest. Use this endpoint to
+     * retrieve the inbox’s labels; the complete list is returned without pagination.
      */
     suspend fun inboxesListLabelsWithRawResponse(
         clientConfig: ClientConfig,
         inboxId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListInboxLabelsResponseSuccess> =
-        dev.octri.showcase.resend.methods.InboxesListLabelsOperation.inboxesListLabelsWithRawResponse(
-            clientConfig,
-            inboxId,
-            options,
-        )
+        dev.octri.showcase.resend.methods.InboxesListLabelsOperation
+            .inboxesListLabelsWithRawResponse(
+                clientConfig,
+                inboxId,
+                options,
+            )
 
     /**
-     * Creates a named, colored label on an inbox. Supply a `name` between 1 and 64 characters; names are unique per
-     * inbox, without regard to case, and `color` defaults to a random dashboard palette color when omitted.
+     * Creates a named, colored label on an inbox. Supply a `name` between 1 and 64 characters;
+     * names are unique per inbox, without regard to case, and `color` defaults to a random
+     * dashboard palette color when omitted.
      */
     suspend fun inboxesCreateLabel(
         clientConfig: ClientConfig,
         inboxId: String,
         name: String,
         color: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateInboxLabelResponseSuccess =
         dev.octri.showcase.resend.methods.InboxesCreateLabelOperation.inboxesCreateLabel(
             clientConfig,
@@ -376,27 +393,30 @@ object Inboxes {
         )
 
     /**
-     * Creates a named, colored label on an inbox. Supply a `name` between 1 and 64 characters; names are unique per
-     * inbox, without regard to case, and `color` defaults to a random dashboard palette color when omitted.
+     * Creates a named, colored label on an inbox. Supply a `name` between 1 and 64 characters;
+     * names are unique per inbox, without regard to case, and `color` defaults to a random
+     * dashboard palette color when omitted.
      */
     suspend fun inboxesCreateLabelWithRawResponse(
         clientConfig: ClientConfig,
         inboxId: String,
         name: String,
         color: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateInboxLabelResponseSuccess> =
-        dev.octri.showcase.resend.methods.InboxesCreateLabelOperation.inboxesCreateLabelWithRawResponse(
-            clientConfig,
-            inboxId,
-            name,
-            color,
-            options,
-        )
+        dev.octri.showcase.resend.methods.InboxesCreateLabelOperation
+            .inboxesCreateLabelWithRawResponse(
+                clientConfig,
+                inboxId,
+                name,
+                color,
+                options,
+            )
 
     /**
-     * Updates the name or color of an inbox label. Supply only the fields you want to change; omitted fields keep their
-     * current values, and a new name must remain unique on the inbox without regard to case.
+     * Updates the name or color of an inbox label. Supply only the fields you want to change;
+     * omitted fields keep their current values, and a new name must remain unique on the inbox
+     * without regard to case.
      */
     suspend fun inboxesUpdateLabel(
         clientConfig: ClientConfig,
@@ -404,7 +424,7 @@ object Inboxes {
         labelId: String,
         name: String? = null,
         color: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateInboxLabelResponseSuccess =
         dev.octri.showcase.resend.methods.InboxesUpdateLabelOperation.inboxesUpdateLabel(
             clientConfig,
@@ -416,8 +436,9 @@ object Inboxes {
         )
 
     /**
-     * Updates the name or color of an inbox label. Supply only the fields you want to change; omitted fields keep their
-     * current values, and a new name must remain unique on the inbox without regard to case.
+     * Updates the name or color of an inbox label. Supply only the fields you want to change;
+     * omitted fields keep their current values, and a new name must remain unique on the inbox
+     * without regard to case.
      */
     suspend fun inboxesUpdateLabelWithRawResponse(
         clientConfig: ClientConfig,
@@ -425,26 +446,27 @@ object Inboxes {
         labelId: String,
         name: String? = null,
         color: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateInboxLabelResponseSuccess> =
-        dev.octri.showcase.resend.methods.InboxesUpdateLabelOperation.inboxesUpdateLabelWithRawResponse(
-            clientConfig,
-            inboxId,
-            labelId,
-            name,
-            color,
-            options,
-        )
+        dev.octri.showcase.resend.methods.InboxesUpdateLabelOperation
+            .inboxesUpdateLabelWithRawResponse(
+                clientConfig,
+                inboxId,
+                labelId,
+                name,
+                color,
+                options,
+            )
 
     /**
-     * Deletes a label from an inbox and removes it from every thread that carries it. Use this endpoint when you want
-     * to remove the label itself as well as its associations with threads.
+     * Deletes a label from an inbox and removes it from every thread that carries it. Use this
+     * endpoint when you want to remove the label itself as well as its associations with threads.
      */
     suspend fun inboxesRemoveLabel(
         clientConfig: ClientConfig,
         inboxId: String,
         labelId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RemoveInboxLabelResponseSuccess =
         dev.octri.showcase.resend.methods.InboxesRemoveLabelOperation.inboxesRemoveLabel(
             clientConfig,
@@ -454,25 +476,27 @@ object Inboxes {
         )
 
     /**
-     * Deletes a label from an inbox and removes it from every thread that carries it. Use this endpoint when you want
-     * to remove the label itself as well as its associations with threads.
+     * Deletes a label from an inbox and removes it from every thread that carries it. Use this
+     * endpoint when you want to remove the label itself as well as its associations with threads.
      */
     suspend fun inboxesRemoveLabelWithRawResponse(
         clientConfig: ClientConfig,
         inboxId: String,
         labelId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RemoveInboxLabelResponseSuccess> =
-        dev.octri.showcase.resend.methods.InboxesRemoveLabelOperation.inboxesRemoveLabelWithRawResponse(
-            clientConfig,
-            inboxId,
-            labelId,
-            options,
-        )
+        dev.octri.showcase.resend.methods.InboxesRemoveLabelOperation
+            .inboxesRemoveLabelWithRawResponse(
+                clientConfig,
+                inboxId,
+                labelId,
+                options,
+            )
 
     /**
-     * Lists threads in an inbox, ordered by most recent activity first. Use `folders`, `labels`, or `read` to filter
-     * the results, and use `after` or `before` to navigate by thread ID; you can pass only one cursor at a time.
+     * Lists threads in an inbox, ordered by most recent activity first. Use `folders`, `labels`, or
+     * `read` to filter the results, and use `after` or `before` to navigate by thread ID; you can
+     * pass only one cursor at a time.
      */
     suspend fun inboxesListThreads(
         clientConfig: ClientConfig,
@@ -483,7 +507,7 @@ object Inboxes {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListInboxThreadsResponseSuccess =
         dev.octri.showcase.resend.methods.InboxesListThreadsOperation.inboxesListThreads(
             clientConfig,
@@ -498,8 +522,9 @@ object Inboxes {
         )
 
     /**
-     * Lists threads in an inbox, ordered by most recent activity first. Use `folders`, `labels`, or `read` to filter
-     * the results, and use `after` or `before` to navigate by thread ID; you can pass only one cursor at a time.
+     * Lists threads in an inbox, ordered by most recent activity first. Use `folders`, `labels`, or
+     * `read` to filter the results, and use `after` or `before` to navigate by thread ID; you can
+     * pass only one cursor at a time.
      */
     suspend fun inboxesListThreadsWithRawResponse(
         clientConfig: ClientConfig,
@@ -510,24 +535,25 @@ object Inboxes {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListInboxThreadsResponseSuccess> =
-        dev.octri.showcase.resend.methods.InboxesListThreadsOperation.inboxesListThreadsWithRawResponse(
-            clientConfig,
-            inboxId,
-            folders,
-            labels,
-            read,
-            limit,
-            after,
-            before,
-            options,
-        )
+        dev.octri.showcase.resend.methods.InboxesListThreadsOperation
+            .inboxesListThreadsWithRawResponse(
+                clientConfig,
+                inboxId,
+                folders,
+                labels,
+                read,
+                limit,
+                after,
+                before,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists threads in an inbox, ordered by most recent activity first. Use `folders`,
-     * `labels`, or `read` to filter the results, and use `after` or `before` to navigate by thread ID; you can pass
-     * only one cursor at a time.
+     * Iterates through all pages: Lists threads in an inbox, ordered by most recent activity first.
+     * Use `folders`, `labels`, or `read` to filter the results, and use `after` or `before` to
+     * navigate by thread ID; you can pass only one cursor at a time.
      */
     fun inboxesListThreadsPaginated(
         clientConfig: ClientConfig,
@@ -538,7 +564,7 @@ object Inboxes {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<InboxThread> =
         dev.octri.showcase.resend.methods.InboxesListThreadsOperation.inboxesListThreadsPaginated(
             clientConfig,
@@ -553,8 +579,9 @@ object Inboxes {
         )
 
     /**
-     * Lists threads in an inbox, ordered by most recent activity first. Use `folders`, `labels`, or `read` to filter
-     * the results, and use `after` or `before` to navigate by thread ID; you can pass only one cursor at a time.
+     * Lists threads in an inbox, ordered by most recent activity first. Use `folders`, `labels`, or
+     * `read` to filter the results, and use `after` or `before` to navigate by thread ID; you can
+     * pass only one cursor at a time.
      */
     fun inboxesListThreadsPages(
         clientConfig: ClientConfig,
@@ -565,7 +592,7 @@ object Inboxes {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListInboxThreadsResponseSuccess, InboxThread>> =
         dev.octri.showcase.resend.methods.InboxesListThreadsOperation.inboxesListThreadsPages(
             clientConfig,
@@ -580,10 +607,10 @@ object Inboxes {
         )
 
     /**
-     * Searches an inbox’s threads by email text, sender or recipient, attachment presence, and date. Combine filters to
-     * find threads matching all specified criteria; email-level filters must match the same email, and results may lag
-     * new emails by up to about a minute. Search covers the 10,000 threads with the newest matching email when more
-     * than 10,000 threads match.
+     * Searches an inbox’s threads by email text, sender or recipient, attachment presence, and
+     * date. Combine filters to find threads matching all specified criteria; email-level filters
+     * must match the same email, and results may lag new emails by up to about a minute. Search
+     * covers the 10,000 threads with the newest matching email when more than 10,000 threads match.
      */
     suspend fun inboxesSearchThreads(
         clientConfig: ClientConfig,
@@ -602,7 +629,7 @@ object Inboxes {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SearchInboxThreadsResponseSuccess =
         dev.octri.showcase.resend.methods.InboxesSearchThreadsOperation.inboxesSearchThreads(
             clientConfig,
@@ -625,10 +652,10 @@ object Inboxes {
         )
 
     /**
-     * Searches an inbox’s threads by email text, sender or recipient, attachment presence, and date. Combine filters to
-     * find threads matching all specified criteria; email-level filters must match the same email, and results may lag
-     * new emails by up to about a minute. Search covers the 10,000 threads with the newest matching email when more
-     * than 10,000 threads match.
+     * Searches an inbox’s threads by email text, sender or recipient, attachment presence, and
+     * date. Combine filters to find threads matching all specified criteria; email-level filters
+     * must match the same email, and results may lag new emails by up to about a minute. Search
+     * covers the 10,000 threads with the newest matching email when more than 10,000 threads match.
      */
     suspend fun inboxesSearchThreadsWithRawResponse(
         clientConfig: ClientConfig,
@@ -647,33 +674,35 @@ object Inboxes {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SearchInboxThreadsResponseSuccess> =
-        dev.octri.showcase.resend.methods.InboxesSearchThreadsOperation.inboxesSearchThreadsWithRawResponse(
-            clientConfig,
-            inboxId,
-            query,
-            from,
-            to,
-            cc,
-            bcc,
-            hasAttachment,
-            startDate,
-            endDate,
-            folders,
-            labels,
-            read,
-            limit,
-            after,
-            before,
-            options,
-        )
+        dev.octri.showcase.resend.methods.InboxesSearchThreadsOperation
+            .inboxesSearchThreadsWithRawResponse(
+                clientConfig,
+                inboxId,
+                query,
+                from,
+                to,
+                cc,
+                bcc,
+                hasAttachment,
+                startDate,
+                endDate,
+                folders,
+                labels,
+                read,
+                limit,
+                after,
+                before,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Searches an inbox’s threads by email text, sender or recipient, attachment presence,
-     * and date. Combine filters to find threads matching all specified criteria; email-level filters must match the
-     * same email, and results may lag new emails by up to about a minute. Search covers the 10,000 threads with the
-     * newest matching email when more than 10,000 threads match.
+     * Iterates through all pages: Searches an inbox’s threads by email text, sender or recipient,
+     * attachment presence, and date. Combine filters to find threads matching all specified
+     * criteria; email-level filters must match the same email, and results may lag new emails by up
+     * to about a minute. Search covers the 10,000 threads with the newest matching email when more
+     * than 10,000 threads match.
      */
     fun inboxesSearchThreadsPaginated(
         clientConfig: ClientConfig,
@@ -692,33 +721,34 @@ object Inboxes {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<InboxThreadSearchResult> =
-        dev.octri.showcase.resend.methods.InboxesSearchThreadsOperation.inboxesSearchThreadsPaginated(
-            clientConfig,
-            inboxId,
-            query,
-            from,
-            to,
-            cc,
-            bcc,
-            hasAttachment,
-            startDate,
-            endDate,
-            folders,
-            labels,
-            read,
-            limit,
-            after,
-            before,
-            options,
-        )
+        dev.octri.showcase.resend.methods.InboxesSearchThreadsOperation
+            .inboxesSearchThreadsPaginated(
+                clientConfig,
+                inboxId,
+                query,
+                from,
+                to,
+                cc,
+                bcc,
+                hasAttachment,
+                startDate,
+                endDate,
+                folders,
+                labels,
+                read,
+                limit,
+                after,
+                before,
+                options,
+            )
 
     /**
-     * Searches an inbox’s threads by email text, sender or recipient, attachment presence, and date. Combine filters to
-     * find threads matching all specified criteria; email-level filters must match the same email, and results may lag
-     * new emails by up to about a minute. Search covers the 10,000 threads with the newest matching email when more
-     * than 10,000 threads match.
+     * Searches an inbox’s threads by email text, sender or recipient, attachment presence, and
+     * date. Combine filters to find threads matching all specified criteria; email-level filters
+     * must match the same email, and results may lag new emails by up to about a minute. Search
+     * covers the 10,000 threads with the newest matching email when more than 10,000 threads match.
      */
     fun inboxesSearchThreadsPages(
         clientConfig: ClientConfig,
@@ -737,7 +767,7 @@ object Inboxes {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<SearchInboxThreadsResponseSuccess, InboxThreadSearchResult>> =
         dev.octri.showcase.resend.methods.InboxesSearchThreadsOperation.inboxesSearchThreadsPages(
             clientConfig,
@@ -760,14 +790,14 @@ object Inboxes {
         )
 
     /**
-     * Retrieves the summary of a single inbox thread. Use the list thread emails endpoint to retrieve the messages that
-     * make up the thread.
+     * Retrieves the summary of a single inbox thread. Use the list thread emails endpoint to
+     * retrieve the messages that make up the thread.
      */
     suspend fun inboxesGetThread(
         clientConfig: ClientConfig,
         inboxId: String,
         threadId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): InboxThreadSummary =
         dev.octri.showcase.resend.methods.InboxesGetThreadOperation.inboxesGetThread(
             clientConfig,
@@ -777,14 +807,14 @@ object Inboxes {
         )
 
     /**
-     * Retrieves the summary of a single inbox thread. Use the list thread emails endpoint to retrieve the messages that
-     * make up the thread.
+     * Retrieves the summary of a single inbox thread. Use the list thread emails endpoint to
+     * retrieve the messages that make up the thread.
      */
     suspend fun inboxesGetThreadWithRawResponse(
         clientConfig: ClientConfig,
         inboxId: String,
         threadId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<InboxThreadSummary> =
         dev.octri.showcase.resend.methods.InboxesGetThreadOperation.inboxesGetThreadWithRawResponse(
             clientConfig,
@@ -794,9 +824,9 @@ object Inboxes {
         )
 
     /**
-     * Updates a thread’s read state, folder, or labels. Supply at least one of `read`, `folder`, `add_label_ids`, or
-     * `remove_label_ids`; changes apply in that order and are not atomic, so earlier changes may remain applied if a
-     * later label operation fails.
+     * Updates a thread’s read state, folder, or labels. Supply at least one of `read`, `folder`,
+     * `add_label_ids`, or `remove_label_ids`; changes apply in that order and are not atomic, so
+     * earlier changes may remain applied if a later label operation fails.
      */
     suspend fun inboxesUpdateThread(
         clientConfig: ClientConfig,
@@ -806,7 +836,7 @@ object Inboxes {
         folder: UpdateInboxThreadOptionsFolderEnum? = null,
         addLabelIds: List<String>? = null,
         removeLabelIds: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): InboxThreadSummary =
         dev.octri.showcase.resend.methods.InboxesUpdateThreadOperation.inboxesUpdateThread(
             clientConfig,
@@ -820,9 +850,9 @@ object Inboxes {
         )
 
     /**
-     * Updates a thread’s read state, folder, or labels. Supply at least one of `read`, `folder`, `add_label_ids`, or
-     * `remove_label_ids`; changes apply in that order and are not atomic, so earlier changes may remain applied if a
-     * later label operation fails.
+     * Updates a thread’s read state, folder, or labels. Supply at least one of `read`, `folder`,
+     * `add_label_ids`, or `remove_label_ids`; changes apply in that order and are not atomic, so
+     * earlier changes may remain applied if a later label operation fails.
      */
     suspend fun inboxesUpdateThreadWithRawResponse(
         clientConfig: ClientConfig,
@@ -832,28 +862,30 @@ object Inboxes {
         folder: UpdateInboxThreadOptionsFolderEnum? = null,
         addLabelIds: List<String>? = null,
         removeLabelIds: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<InboxThreadSummary> =
-        dev.octri.showcase.resend.methods.InboxesUpdateThreadOperation.inboxesUpdateThreadWithRawResponse(
-            clientConfig,
-            inboxId,
-            threadId,
-            read,
-            folder,
-            addLabelIds,
-            removeLabelIds,
-            options,
-        )
+        dev.octri.showcase.resend.methods.InboxesUpdateThreadOperation
+            .inboxesUpdateThreadWithRawResponse(
+                clientConfig,
+                inboxId,
+                threadId,
+                read,
+                folder,
+                addLabelIds,
+                removeLabelIds,
+                options,
+            )
 
     /**
-     * Moves a thread to the `trash` folder and schedules it for deletion in 30 days. The move is reversible; update the
-     * thread’s `folder` to `inbox`, `archive`, or `spam` to restore it and clear the deletion deadline.
+     * Moves a thread to the `trash` folder and schedules it for deletion in 30 days. The move is
+     * reversible; update the thread’s `folder` to `inbox`, `archive`, or `spam` to restore it and
+     * clear the deletion deadline.
      */
     suspend fun inboxesRemoveThread(
         clientConfig: ClientConfig,
         inboxId: String,
         threadId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RemoveInboxThreadResponseSuccess =
         dev.octri.showcase.resend.methods.InboxesRemoveThreadOperation.inboxesRemoveThread(
             clientConfig,
@@ -863,25 +895,28 @@ object Inboxes {
         )
 
     /**
-     * Moves a thread to the `trash` folder and schedules it for deletion in 30 days. The move is reversible; update the
-     * thread’s `folder` to `inbox`, `archive`, or `spam` to restore it and clear the deletion deadline.
+     * Moves a thread to the `trash` folder and schedules it for deletion in 30 days. The move is
+     * reversible; update the thread’s `folder` to `inbox`, `archive`, or `spam` to restore it and
+     * clear the deletion deadline.
      */
     suspend fun inboxesRemoveThreadWithRawResponse(
         clientConfig: ClientConfig,
         inboxId: String,
         threadId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RemoveInboxThreadResponseSuccess> =
-        dev.octri.showcase.resend.methods.InboxesRemoveThreadOperation.inboxesRemoveThreadWithRawResponse(
-            clientConfig,
-            inboxId,
-            threadId,
-            options,
-        )
+        dev.octri.showcase.resend.methods.InboxesRemoveThreadOperation
+            .inboxesRemoveThreadWithRawResponse(
+                clientConfig,
+                inboxId,
+                threadId,
+                options,
+            )
 
     /**
-     * Lists the messages in a thread, ordered from oldest to newest. Use `after` with the last message ID to retrieve a
-     * newer page, or `before` with the first message ID to retrieve an older page; pass only one cursor at a time.
+     * Lists the messages in a thread, ordered from oldest to newest. Use `after` with the last
+     * message ID to retrieve a newer page, or `before` with the first message ID to retrieve an
+     * older page; pass only one cursor at a time.
      */
     suspend fun inboxesListThreadEmails(
         clientConfig: ClientConfig,
@@ -890,7 +925,7 @@ object Inboxes {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListInboxThreadEmailsResponseSuccess =
         dev.octri.showcase.resend.methods.InboxesListThreadEmailsOperation.inboxesListThreadEmails(
             clientConfig,
@@ -903,8 +938,9 @@ object Inboxes {
         )
 
     /**
-     * Lists the messages in a thread, ordered from oldest to newest. Use `after` with the last message ID to retrieve a
-     * newer page, or `before` with the first message ID to retrieve an older page; pass only one cursor at a time.
+     * Lists the messages in a thread, ordered from oldest to newest. Use `after` with the last
+     * message ID to retrieve a newer page, or `before` with the first message ID to retrieve an
+     * older page; pass only one cursor at a time.
      */
     suspend fun inboxesListThreadEmailsWithRawResponse(
         clientConfig: ClientConfig,
@@ -913,22 +949,23 @@ object Inboxes {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListInboxThreadEmailsResponseSuccess> =
-        dev.octri.showcase.resend.methods.InboxesListThreadEmailsOperation.inboxesListThreadEmailsWithRawResponse(
-            clientConfig,
-            inboxId,
-            threadId,
-            limit,
-            after,
-            before,
-            options,
-        )
+        dev.octri.showcase.resend.methods.InboxesListThreadEmailsOperation
+            .inboxesListThreadEmailsWithRawResponse(
+                clientConfig,
+                inboxId,
+                threadId,
+                limit,
+                after,
+                before,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists the messages in a thread, ordered from oldest to newest. Use `after` with the
-     * last message ID to retrieve a newer page, or `before` with the first message ID to retrieve an older page; pass
-     * only one cursor at a time.
+     * Iterates through all pages: Lists the messages in a thread, ordered from oldest to newest.
+     * Use `after` with the last message ID to retrieve a newer page, or `before` with the first
+     * message ID to retrieve an older page; pass only one cursor at a time.
      */
     fun inboxesListThreadEmailsPaginated(
         clientConfig: ClientConfig,
@@ -937,21 +974,23 @@ object Inboxes {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<InboxThreadEmail> =
-        dev.octri.showcase.resend.methods.InboxesListThreadEmailsOperation.inboxesListThreadEmailsPaginated(
-            clientConfig,
-            inboxId,
-            threadId,
-            limit,
-            after,
-            before,
-            options,
-        )
+        dev.octri.showcase.resend.methods.InboxesListThreadEmailsOperation
+            .inboxesListThreadEmailsPaginated(
+                clientConfig,
+                inboxId,
+                threadId,
+                limit,
+                after,
+                before,
+                options,
+            )
 
     /**
-     * Lists the messages in a thread, ordered from oldest to newest. Use `after` with the last message ID to retrieve a
-     * newer page, or `before` with the first message ID to retrieve an older page; pass only one cursor at a time.
+     * Lists the messages in a thread, ordered from oldest to newest. Use `after` with the last
+     * message ID to retrieve a newer page, or `before` with the first message ID to retrieve an
+     * older page; pass only one cursor at a time.
      */
     fun inboxesListThreadEmailsPages(
         clientConfig: ClientConfig,
@@ -960,28 +999,29 @@ object Inboxes {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListInboxThreadEmailsResponseSuccess, InboxThreadEmail>> =
-        dev.octri.showcase.resend.methods.InboxesListThreadEmailsOperation.inboxesListThreadEmailsPages(
-            clientConfig,
-            inboxId,
-            threadId,
-            limit,
-            after,
-            before,
-            options,
-        )
+        dev.octri.showcase.resend.methods.InboxesListThreadEmailsOperation
+            .inboxesListThreadEmailsPages(
+                clientConfig,
+                inboxId,
+                threadId,
+                limit,
+                after,
+                before,
+                options,
+            )
 
     /**
-     * Retrieves a specific email from an inbox thread. Use the inbox, thread, and email identifiers to select the
-     * message whose details you need.
+     * Retrieves a specific email from an inbox thread. Use the inbox, thread, and email identifiers
+     * to select the message whose details you need.
      */
     suspend fun inboxesGetThreadEmail(
         clientConfig: ClientConfig,
         inboxId: String,
         threadId: String,
         emailId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): InboxThreadEmail =
         dev.octri.showcase.resend.methods.InboxesGetThreadEmailOperation.inboxesGetThreadEmail(
             clientConfig,
@@ -992,28 +1032,30 @@ object Inboxes {
         )
 
     /**
-     * Retrieves a specific email from an inbox thread. Use the inbox, thread, and email identifiers to select the
-     * message whose details you need.
+     * Retrieves a specific email from an inbox thread. Use the inbox, thread, and email identifiers
+     * to select the message whose details you need.
      */
     suspend fun inboxesGetThreadEmailWithRawResponse(
         clientConfig: ClientConfig,
         inboxId: String,
         threadId: String,
         emailId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<InboxThreadEmail> =
-        dev.octri.showcase.resend.methods.InboxesGetThreadEmailOperation.inboxesGetThreadEmailWithRawResponse(
-            clientConfig,
-            inboxId,
-            threadId,
-            emailId,
-            options,
-        )
+        dev.octri.showcase.resend.methods.InboxesGetThreadEmailOperation
+            .inboxesGetThreadEmailWithRawResponse(
+                clientConfig,
+                inboxId,
+                threadId,
+                emailId,
+                options,
+            )
 
     /**
-     * Submits a reply to a message in an inbox thread directly from the inbox address, without storing a draft. Use
-     * `html` or `text` for the reply body; recipients are derived from the message, with `reply_all` controlling
-     * whether other recipients are copied. The reply is threaded under the original message.
+     * Submits a reply to a message in an inbox thread directly from the inbox address, without
+     * storing a draft. Use `html` or `text` for the reply body; recipients are derived from the
+     * message, with `reply_all` controlling whether other recipients are copied. The reply is
+     * threaded under the original message.
      */
     suspend fun inboxesReplyThreadEmail(
         clientConfig: ClientConfig,
@@ -1029,7 +1071,7 @@ object Inboxes {
         replyAll: Boolean? = null,
         attachments: List<Attachment>? = null,
         headers: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ReplyInboxThreadEmailResponseSuccess =
         dev.octri.showcase.resend.methods.InboxesReplyThreadEmailOperation.inboxesReplyThreadEmail(
             clientConfig,
@@ -1049,9 +1091,10 @@ object Inboxes {
         )
 
     /**
-     * Submits a reply to a message in an inbox thread directly from the inbox address, without storing a draft. Use
-     * `html` or `text` for the reply body; recipients are derived from the message, with `reply_all` controlling
-     * whether other recipients are copied. The reply is threaded under the original message.
+     * Submits a reply to a message in an inbox thread directly from the inbox address, without
+     * storing a draft. Use `html` or `text` for the reply body; recipients are derived from the
+     * message, with `reply_all` controlling whether other recipients are copied. The reply is
+     * threaded under the original message.
      */
     suspend fun inboxesReplyThreadEmailWithRawResponse(
         clientConfig: ClientConfig,
@@ -1067,29 +1110,31 @@ object Inboxes {
         replyAll: Boolean? = null,
         attachments: List<Attachment>? = null,
         headers: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ReplyInboxThreadEmailResponseSuccess> =
-        dev.octri.showcase.resend.methods.InboxesReplyThreadEmailOperation.inboxesReplyThreadEmailWithRawResponse(
-            clientConfig,
-            inboxId,
-            threadId,
-            emailId,
-            idempotencyKey,
-            cc,
-            bcc,
-            html,
-            text,
-            subject,
-            replyAll,
-            attachments,
-            headers,
-            options,
-        )
+        dev.octri.showcase.resend.methods.InboxesReplyThreadEmailOperation
+            .inboxesReplyThreadEmailWithRawResponse(
+                clientConfig,
+                inboxId,
+                threadId,
+                emailId,
+                idempotencyKey,
+                cc,
+                bcc,
+                html,
+                text,
+                subject,
+                replyAll,
+                attachments,
+                headers,
+                options,
+            )
 
     /**
-     * Submits a forward of a message from the inbox address directly, without storing a draft. Supply `to` recipients
-     * and optionally add a note with `html` or `text`; the original message is quoted and its attachments are included.
-     * Added attachments share the original message's limit of 10 files and 25 MB of content.
+     * Submits a forward of a message from the inbox address directly, without storing a draft.
+     * Supply `to` recipients and optionally add a note with `html` or `text`; the original message
+     * is quoted and its attachments are included. Added attachments share the original message's
+     * limit of 10 files and 25 MB of content.
      */
     suspend fun inboxesForwardThreadEmail(
         clientConfig: ClientConfig,
@@ -1105,29 +1150,31 @@ object Inboxes {
         subject: String? = null,
         attachments: List<Attachment>? = null,
         headers: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ForwardInboxThreadEmailResponseSuccess =
-        dev.octri.showcase.resend.methods.InboxesForwardThreadEmailOperation.inboxesForwardThreadEmail(
-            clientConfig,
-            inboxId,
-            threadId,
-            emailId,
-            to,
-            idempotencyKey,
-            cc,
-            bcc,
-            html,
-            text,
-            subject,
-            attachments,
-            headers,
-            options,
-        )
+        dev.octri.showcase.resend.methods.InboxesForwardThreadEmailOperation
+            .inboxesForwardThreadEmail(
+                clientConfig,
+                inboxId,
+                threadId,
+                emailId,
+                to,
+                idempotencyKey,
+                cc,
+                bcc,
+                html,
+                text,
+                subject,
+                attachments,
+                headers,
+                options,
+            )
 
     /**
-     * Submits a forward of a message from the inbox address directly, without storing a draft. Supply `to` recipients
-     * and optionally add a note with `html` or `text`; the original message is quoted and its attachments are included.
-     * Added attachments share the original message's limit of 10 files and 25 MB of content.
+     * Submits a forward of a message from the inbox address directly, without storing a draft.
+     * Supply `to` recipients and optionally add a note with `html` or `text`; the original message
+     * is quoted and its attachments are included. Added attachments share the original message's
+     * limit of 10 files and 25 MB of content.
      */
     suspend fun inboxesForwardThreadEmailWithRawResponse(
         clientConfig: ClientConfig,
@@ -1143,28 +1190,30 @@ object Inboxes {
         subject: String? = null,
         attachments: List<Attachment>? = null,
         headers: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ForwardInboxThreadEmailResponseSuccess> =
-        dev.octri.showcase.resend.methods.InboxesForwardThreadEmailOperation.inboxesForwardThreadEmailWithRawResponse(
-            clientConfig,
-            inboxId,
-            threadId,
-            emailId,
-            to,
-            idempotencyKey,
-            cc,
-            bcc,
-            html,
-            text,
-            subject,
-            attachments,
-            headers,
-            options,
-        )
+        dev.octri.showcase.resend.methods.InboxesForwardThreadEmailOperation
+            .inboxesForwardThreadEmailWithRawResponse(
+                clientConfig,
+                inboxId,
+                threadId,
+                emailId,
+                to,
+                idempotencyKey,
+                cc,
+                bcc,
+                html,
+                text,
+                subject,
+                attachments,
+                headers,
+                options,
+            )
 
     /**
-     * Lists unsent drafts in an inbox, ordered by most recently updated. Use `after` or `before` with a Draft ID from
-     * the current page to navigate results; do not supply both cursors together.
+     * Lists unsent drafts in an inbox, ordered by most recently updated. Use `after` or `before`
+     * with a Draft ID from the current page to navigate results; do not supply both cursors
+     * together.
      */
     suspend fun inboxesListDrafts(
         clientConfig: ClientConfig,
@@ -1172,7 +1221,7 @@ object Inboxes {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListInboxDraftsResponseSuccess =
         dev.octri.showcase.resend.methods.InboxesListDraftsOperation.inboxesListDrafts(
             clientConfig,
@@ -1184,8 +1233,9 @@ object Inboxes {
         )
 
     /**
-     * Lists unsent drafts in an inbox, ordered by most recently updated. Use `after` or `before` with a Draft ID from
-     * the current page to navigate results; do not supply both cursors together.
+     * Lists unsent drafts in an inbox, ordered by most recently updated. Use `after` or `before`
+     * with a Draft ID from the current page to navigate results; do not supply both cursors
+     * together.
      */
     suspend fun inboxesListDraftsWithRawResponse(
         clientConfig: ClientConfig,
@@ -1193,20 +1243,22 @@ object Inboxes {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListInboxDraftsResponseSuccess> =
-        dev.octri.showcase.resend.methods.InboxesListDraftsOperation.inboxesListDraftsWithRawResponse(
-            clientConfig,
-            inboxId,
-            limit,
-            after,
-            before,
-            options,
-        )
+        dev.octri.showcase.resend.methods.InboxesListDraftsOperation
+            .inboxesListDraftsWithRawResponse(
+                clientConfig,
+                inboxId,
+                limit,
+                after,
+                before,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists unsent drafts in an inbox, ordered by most recently updated. Use `after` or
-     * `before` with a Draft ID from the current page to navigate results; do not supply both cursors together.
+     * Iterates through all pages: Lists unsent drafts in an inbox, ordered by most recently
+     * updated. Use `after` or `before` with a Draft ID from the current page to navigate results;
+     * do not supply both cursors together.
      */
     fun inboxesListDraftsPaginated(
         clientConfig: ClientConfig,
@@ -1214,7 +1266,7 @@ object Inboxes {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<InboxDraftListItem> =
         dev.octri.showcase.resend.methods.InboxesListDraftsOperation.inboxesListDraftsPaginated(
             clientConfig,
@@ -1226,8 +1278,9 @@ object Inboxes {
         )
 
     /**
-     * Lists unsent drafts in an inbox, ordered by most recently updated. Use `after` or `before` with a Draft ID from
-     * the current page to navigate results; do not supply both cursors together.
+     * Lists unsent drafts in an inbox, ordered by most recently updated. Use `after` or `before`
+     * with a Draft ID from the current page to navigate results; do not supply both cursors
+     * together.
      */
     fun inboxesListDraftsPages(
         clientConfig: ClientConfig,
@@ -1235,7 +1288,7 @@ object Inboxes {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListInboxDraftsResponseSuccess, InboxDraftListItem>> =
         dev.octri.showcase.resend.methods.InboxesListDraftsOperation.inboxesListDraftsPages(
             clientConfig,
@@ -1247,10 +1300,11 @@ object Inboxes {
         )
 
     /**
-     * Creates an unsent draft in an inbox, either as a new thread or as a reply in an existing thread. Supply at least
-     * one non-empty recipient, subject, body, or attachment field; reply drafts require both `thread_id` and
-     * `reply_to_email_id`. If a reply draft already exists for the target email, the response returns its ID and only a
-     * supplied `attachments` value is applied.
+     * Creates an unsent draft in an inbox, either as a new thread or as a reply in an existing
+     * thread. Supply at least one non-empty recipient, subject, body, or attachment field; reply
+     * drafts require both `thread_id` and `reply_to_email_id`. If a reply draft already exists for
+     * the target email, the response returns its ID and only a supplied `attachments` value is
+     * applied.
      */
     suspend fun inboxesCreateDraft(
         clientConfig: ClientConfig,
@@ -1265,7 +1319,7 @@ object Inboxes {
         attachments: List<InboxDraftAttachmentInput>? = null,
         threadId: String? = null,
         replyToEmailId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateInboxDraftResponseSuccess =
         dev.octri.showcase.resend.methods.InboxesCreateDraftOperation.inboxesCreateDraft(
             clientConfig,
@@ -1284,10 +1338,11 @@ object Inboxes {
         )
 
     /**
-     * Creates an unsent draft in an inbox, either as a new thread or as a reply in an existing thread. Supply at least
-     * one non-empty recipient, subject, body, or attachment field; reply drafts require both `thread_id` and
-     * `reply_to_email_id`. If a reply draft already exists for the target email, the response returns its ID and only a
-     * supplied `attachments` value is applied.
+     * Creates an unsent draft in an inbox, either as a new thread or as a reply in an existing
+     * thread. Supply at least one non-empty recipient, subject, body, or attachment field; reply
+     * drafts require both `thread_id` and `reply_to_email_id`. If a reply draft already exists for
+     * the target email, the response returns its ID and only a supplied `attachments` value is
+     * applied.
      */
     suspend fun inboxesCreateDraftWithRawResponse(
         clientConfig: ClientConfig,
@@ -1302,33 +1357,34 @@ object Inboxes {
         attachments: List<InboxDraftAttachmentInput>? = null,
         threadId: String? = null,
         replyToEmailId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateInboxDraftResponseSuccess> =
-        dev.octri.showcase.resend.methods.InboxesCreateDraftOperation.inboxesCreateDraftWithRawResponse(
-            clientConfig,
-            inboxId,
-            idempotencyKey,
-            to,
-            cc,
-            bcc,
-            subject,
-            html,
-            text,
-            attachments,
-            threadId,
-            replyToEmailId,
-            options,
-        )
+        dev.octri.showcase.resend.methods.InboxesCreateDraftOperation
+            .inboxesCreateDraftWithRawResponse(
+                clientConfig,
+                inboxId,
+                idempotencyKey,
+                to,
+                cc,
+                bcc,
+                subject,
+                html,
+                text,
+                attachments,
+                threadId,
+                replyToEmailId,
+                options,
+            )
 
     /**
-     * Retrieves a specific draft from an inbox. Use the inbox and draft identifiers to inspect its recipients, content,
-     * thread association, timestamps, and stored attachments.
+     * Retrieves a specific draft from an inbox. Use the inbox and draft identifiers to inspect its
+     * recipients, content, thread association, timestamps, and stored attachments.
      */
     suspend fun inboxesGetDraft(
         clientConfig: ClientConfig,
         inboxId: String,
         draftId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): InboxDraft =
         dev.octri.showcase.resend.methods.InboxesGetDraftOperation.inboxesGetDraft(
             clientConfig,
@@ -1338,14 +1394,14 @@ object Inboxes {
         )
 
     /**
-     * Retrieves a specific draft from an inbox. Use the inbox and draft identifiers to inspect its recipients, content,
-     * thread association, timestamps, and stored attachments.
+     * Retrieves a specific draft from an inbox. Use the inbox and draft identifiers to inspect its
+     * recipients, content, thread association, timestamps, and stored attachments.
      */
     suspend fun inboxesGetDraftWithRawResponse(
         clientConfig: ClientConfig,
         inboxId: String,
         draftId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<InboxDraft> =
         dev.octri.showcase.resend.methods.InboxesGetDraftOperation.inboxesGetDraftWithRawResponse(
             clientConfig,
@@ -1355,9 +1411,10 @@ object Inboxes {
         )
 
     /**
-     * Updates the content of an unsent draft in an inbox. Send only the fields you want to change; sending
-     * `attachments` replaces all attachments, while sending `text` or `html` replaces the entire body. The merged draft
-     * must retain at least one non-empty field and no more than 50 combined recipients.
+     * Updates the content of an unsent draft in an inbox. Send only the fields you want to change;
+     * sending `attachments` replaces all attachments, while sending `text` or `html` replaces the
+     * entire body. The merged draft must retain at least one non-empty field and no more than 50
+     * combined recipients.
      */
     suspend fun inboxesUpdateDraft(
         clientConfig: ClientConfig,
@@ -1370,7 +1427,7 @@ object Inboxes {
         html: String? = null,
         text: String? = null,
         attachments: List<InboxDraftAttachmentInput>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): InboxDraft =
         dev.octri.showcase.resend.methods.InboxesUpdateDraftOperation.inboxesUpdateDraft(
             clientConfig,
@@ -1387,9 +1444,10 @@ object Inboxes {
         )
 
     /**
-     * Updates the content of an unsent draft in an inbox. Send only the fields you want to change; sending
-     * `attachments` replaces all attachments, while sending `text` or `html` replaces the entire body. The merged draft
-     * must retain at least one non-empty field and no more than 50 combined recipients.
+     * Updates the content of an unsent draft in an inbox. Send only the fields you want to change;
+     * sending `attachments` replaces all attachments, while sending `text` or `html` replaces the
+     * entire body. The merged draft must retain at least one non-empty field and no more than 50
+     * combined recipients.
      */
     suspend fun inboxesUpdateDraftWithRawResponse(
         clientConfig: ClientConfig,
@@ -1402,31 +1460,32 @@ object Inboxes {
         html: String? = null,
         text: String? = null,
         attachments: List<InboxDraftAttachmentInput>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<InboxDraft> =
-        dev.octri.showcase.resend.methods.InboxesUpdateDraftOperation.inboxesUpdateDraftWithRawResponse(
-            clientConfig,
-            inboxId,
-            draftId,
-            to,
-            cc,
-            bcc,
-            subject,
-            html,
-            text,
-            attachments,
-            options,
-        )
+        dev.octri.showcase.resend.methods.InboxesUpdateDraftOperation
+            .inboxesUpdateDraftWithRawResponse(
+                clientConfig,
+                inboxId,
+                draftId,
+                to,
+                cc,
+                bcc,
+                subject,
+                html,
+                text,
+                attachments,
+                options,
+            )
 
     /**
-     * Deletes an unsent draft from an inbox. Use the inbox and draft identifiers to select the draft to discard; drafts
-     * that have already been sent are not eligible for removal.
+     * Deletes an unsent draft from an inbox. Use the inbox and draft identifiers to select the
+     * draft to discard; drafts that have already been sent are not eligible for removal.
      */
     suspend fun inboxesRemoveDraft(
         clientConfig: ClientConfig,
         inboxId: String,
         draftId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RemoveInboxDraftResponseSuccess =
         dev.octri.showcase.resend.methods.InboxesRemoveDraftOperation.inboxesRemoveDraft(
             clientConfig,
@@ -1436,26 +1495,28 @@ object Inboxes {
         )
 
     /**
-     * Deletes an unsent draft from an inbox. Use the inbox and draft identifiers to select the draft to discard; drafts
-     * that have already been sent are not eligible for removal.
+     * Deletes an unsent draft from an inbox. Use the inbox and draft identifiers to select the
+     * draft to discard; drafts that have already been sent are not eligible for removal.
      */
     suspend fun inboxesRemoveDraftWithRawResponse(
         clientConfig: ClientConfig,
         inboxId: String,
         draftId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RemoveInboxDraftResponseSuccess> =
-        dev.octri.showcase.resend.methods.InboxesRemoveDraftOperation.inboxesRemoveDraftWithRawResponse(
-            clientConfig,
-            inboxId,
-            draftId,
-            options,
-        )
+        dev.octri.showcase.resend.methods.InboxesRemoveDraftOperation
+            .inboxesRemoveDraftWithRawResponse(
+                clientConfig,
+                inboxId,
+                draftId,
+                options,
+            )
 
     /**
-     * Submits an unsent draft from the inbox address. A reply draft is sent in its existing thread, while a standalone
-     * draft starts a new thread; you can add custom headers in the optional request body. Before sending, the draft
-     * must have at least one recipient, a non-empty subject, and an HTML or plain-text body.
+     * Submits an unsent draft from the inbox address. A reply draft is sent in its existing thread,
+     * while a standalone draft starts a new thread; you can add custom headers in the optional
+     * request body. Before sending, the draft must have at least one recipient, a non-empty
+     * subject, and an HTML or plain-text body.
      */
     suspend fun inboxesSendDraft(
         clientConfig: ClientConfig,
@@ -1463,7 +1524,7 @@ object Inboxes {
         draftId: String,
         idempotencyKey: String? = null,
         headers: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SendInboxDraftResponseSuccess =
         dev.octri.showcase.resend.methods.InboxesSendDraftOperation.inboxesSendDraft(
             clientConfig,
@@ -1475,9 +1536,10 @@ object Inboxes {
         )
 
     /**
-     * Submits an unsent draft from the inbox address. A reply draft is sent in its existing thread, while a standalone
-     * draft starts a new thread; you can add custom headers in the optional request body. Before sending, the draft
-     * must have at least one recipient, a non-empty subject, and an HTML or plain-text body.
+     * Submits an unsent draft from the inbox address. A reply draft is sent in its existing thread,
+     * while a standalone draft starts a new thread; you can add custom headers in the optional
+     * request body. Before sending, the draft must have at least one recipient, a non-empty
+     * subject, and an HTML or plain-text body.
      */
     suspend fun inboxesSendDraftWithRawResponse(
         clientConfig: ClientConfig,
@@ -1485,7 +1547,7 @@ object Inboxes {
         draftId: String,
         idempotencyKey: String? = null,
         headers: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SendInboxDraftResponseSuccess> =
         dev.octri.showcase.resend.methods.InboxesSendDraftOperation.inboxesSendDraftWithRawResponse(
             clientConfig,

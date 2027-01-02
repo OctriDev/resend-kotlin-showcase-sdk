@@ -16,8 +16,8 @@ import kotlinx.coroutines.flow.Flow
 
 class TemplatesNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates a new email template from its name and HTML content. Supply `name` and `html`; you can also set sender
-     * details, reply-to addresses, plain-text content, and template variables.
+     * Creates a new email template from its name and HTML content. Supply `name` and `html`; you
+     * can also set sender details, reply-to addresses, plain-text content, and template variables.
      */
     suspend fun create(
         name: String,
@@ -28,7 +28,7 @@ class TemplatesNamespace(private val clientConfig: ClientConfig) {
         replyTo: List<String>? = null,
         text: String? = null,
         variables: List<TemplateVariableInput>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateTemplateResponseSuccess {
         return dev.octri.showcase.resend.methods.Templates.templatesCreate(
             clientConfig,
@@ -40,72 +40,78 @@ class TemplatesNamespace(private val clientConfig: ClientConfig) {
             replyTo,
             text,
             variables,
-            options
+            options,
         )
     }
 
     /**
-     * Lists templates available to the authenticated user. Use `after` or `before` to navigate the results with a
-     * cursor, and `limit` to control the number of templates returned.
+     * Lists templates available to the authenticated user. Use `after` or `before` to navigate the
+     * results with a cursor, and `limit` to control the number of templates returned.
      */
     suspend fun list(
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListTemplatesResponseSuccess {
-        return dev.octri.showcase.resend.methods.Templates.templatesList(clientConfig, limit, after, before, options)
+        return dev.octri.showcase.resend.methods.Templates.templatesList(
+            clientConfig,
+            limit,
+            after,
+            before,
+            options,
+        )
     }
 
     /**
-     * Lists templates available to the authenticated user. Use `after` or `before` to navigate the results with a
-     * cursor, and `limit` to control the number of templates returned.
+     * Lists templates available to the authenticated user. Use `after` or `before` to navigate the
+     * results with a cursor, and `limit` to control the number of templates returned.
      */
     fun listPaginated(
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<TemplateListItem> {
         return dev.octri.showcase.resend.methods.Templates.templatesListPaginated(
             clientConfig,
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists templates available to the authenticated user. Use `after` or `before` to navigate the results with a
-     * cursor, and `limit` to control the number of templates returned.
+     * Lists templates available to the authenticated user. Use `after` or `before` to navigate the
+     * results with a cursor, and `limit` to control the number of templates returned.
      */
     fun listPages(
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListTemplatesResponseSuccess, TemplateListItem>> {
         return dev.octri.showcase.resend.methods.Templates.templatesListPages(
             clientConfig,
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a template by its ID or alias. Use the returned details to inspect the template content, variables, and
-     * publication status.
+     * Retrieves a template by its ID or alias. Use the returned details to inspect the template
+     * content, variables, and publication status.
      */
     suspend fun get(id: String, options: RequestOptions? = null): Template {
         return dev.octri.showcase.resend.methods.Templates.templatesGet(clientConfig, id, options)
     }
 
     /**
-     * Updates an existing template with the fields you provide. Use the `id` path parameter to select the template and
-     * send only the template properties you want to change.
+     * Updates an existing template with the fields you provide. Use the `id` path parameter to
+     * select the template and send only the template properties you want to change.
      */
     suspend fun update(
         id: String,
@@ -117,7 +123,7 @@ class TemplatesNamespace(private val clientConfig: ClientConfig) {
         html: String? = null,
         text: String? = null,
         variables: List<TemplateVariableInput>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateTemplateResponseSuccess {
         return dev.octri.showcase.resend.methods.Templates.templatesUpdate(
             clientConfig,
@@ -130,42 +136,67 @@ class TemplatesNamespace(private val clientConfig: ClientConfig) {
             html,
             text,
             variables,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a template selected by its ID or alias. Use this operation when you want to remove the template; the
-     * response indicates whether it was deleted.
+     * Deletes a template selected by its ID or alias. Use this operation when you want to remove
+     * the template; the response indicates whether it was deleted.
      */
     suspend fun remove(id: String, options: RequestOptions? = null): RemoveTemplateResponseSuccess {
-        return dev.octri.showcase.resend.methods.Templates.templatesRemove(clientConfig, id, options)
+        return dev.octri.showcase.resend.methods.Templates.templatesRemove(
+            clientConfig,
+            id,
+            options,
+        )
     }
 
     /**
-     * Publishes a template selected by its ID or alias. Use this operation to make the template's current version
-     * published.
+     * Publishes a template selected by its ID or alias. Use this operation to make the template's
+     * current version published.
      */
-    suspend fun publish(id: String, options: RequestOptions? = null): PublishTemplateResponseSuccess {
-        return dev.octri.showcase.resend.methods.Templates.templatesPublish(clientConfig, id, options)
+    suspend fun publish(
+        id: String,
+        options: RequestOptions? = null,
+    ): PublishTemplateResponseSuccess {
+        return dev.octri.showcase.resend.methods.Templates.templatesPublish(
+            clientConfig,
+            id,
+            options,
+        )
     }
 
     /**
-     * Creates a duplicate of a template selected by its ID or alias. Use this operation when you want a separate
-     * template based on an existing one.
+     * Creates a duplicate of a template selected by its ID or alias. Use this operation when you
+     * want a separate template based on an existing one.
      */
-    suspend fun duplicate(id: String, options: RequestOptions? = null): DuplicateTemplateResponseSuccess {
-        return dev.octri.showcase.resend.methods.Templates.templatesDuplicate(clientConfig, id, options)
+    suspend fun duplicate(
+        id: String,
+        options: RequestOptions? = null,
+    ): DuplicateTemplateResponseSuccess {
+        return dev.octri.showcase.resend.methods.Templates.templatesDuplicate(
+            clientConfig,
+            id,
+            options,
+        )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [TemplatesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [TemplatesNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates a new email template from its name and HTML content. Supply `name` and `html`; you can also set
-         * sender details, reply-to addresses, plain-text content, and template variables.
+         * Creates a new email template from its name and HTML content. Supply `name` and `html`;
+         * you can also set sender details, reply-to addresses, plain-text content, and template
+         * variables.
          */
         suspend fun create(
             name: String,
@@ -176,7 +207,7 @@ class TemplatesNamespace(private val clientConfig: ClientConfig) {
             replyTo: List<String>? = null,
             text: String? = null,
             variables: List<TemplateVariableInput>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CreateTemplateResponseSuccess> {
             return dev.octri.showcase.resend.methods.Templates.templatesCreateWithRawResponse(
                 clientConfig,
@@ -188,40 +219,44 @@ class TemplatesNamespace(private val clientConfig: ClientConfig) {
                 replyTo,
                 text,
                 variables,
-                options
+                options,
             )
         }
 
         /**
-         * Lists templates available to the authenticated user. Use `after` or `before` to navigate the results with a
-         * cursor, and `limit` to control the number of templates returned.
+         * Lists templates available to the authenticated user. Use `after` or `before` to navigate
+         * the results with a cursor, and `limit` to control the number of templates returned.
          */
         suspend fun list(
             limit: Long? = null,
             after: String? = null,
             before: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListTemplatesResponseSuccess> {
             return dev.octri.showcase.resend.methods.Templates.templatesListWithRawResponse(
                 clientConfig,
                 limit,
                 after,
                 before,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a template by its ID or alias. Use the returned details to inspect the template content, variables,
-         * and publication status.
+         * Retrieves a template by its ID or alias. Use the returned details to inspect the template
+         * content, variables, and publication status.
          */
         suspend fun get(id: String, options: RequestOptions? = null): SdkResponse<Template> {
-            return dev.octri.showcase.resend.methods.Templates.templatesGetWithRawResponse(clientConfig, id, options)
+            return dev.octri.showcase.resend.methods.Templates.templatesGetWithRawResponse(
+                clientConfig,
+                id,
+                options,
+            )
         }
 
         /**
-         * Updates an existing template with the fields you provide. Use the `id` path parameter to select the template
-         * and send only the template properties you want to change.
+         * Updates an existing template with the fields you provide. Use the `id` path parameter to
+         * select the template and send only the template properties you want to change.
          */
         suspend fun update(
             id: String,
@@ -233,7 +268,7 @@ class TemplatesNamespace(private val clientConfig: ClientConfig) {
             html: String? = null,
             text: String? = null,
             variables: List<TemplateVariableInput>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<UpdateTemplateResponseSuccess> {
             return dev.octri.showcase.resend.methods.Templates.templatesUpdateWithRawResponse(
                 clientConfig,
@@ -246,44 +281,53 @@ class TemplatesNamespace(private val clientConfig: ClientConfig) {
                 html,
                 text,
                 variables,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a template selected by its ID or alias. Use this operation when you want to remove the template; the
-         * response indicates whether it was deleted.
+         * Deletes a template selected by its ID or alias. Use this operation when you want to
+         * remove the template; the response indicates whether it was deleted.
          */
-        suspend fun remove(id: String, options: RequestOptions? = null): SdkResponse<RemoveTemplateResponseSuccess> {
-            return dev.octri.showcase.resend.methods.Templates.templatesRemoveWithRawResponse(clientConfig, id, options)
+        suspend fun remove(
+            id: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<RemoveTemplateResponseSuccess> {
+            return dev.octri.showcase.resend.methods.Templates.templatesRemoveWithRawResponse(
+                clientConfig,
+                id,
+                options,
+            )
         }
 
         /**
-         * Publishes a template selected by its ID or alias. Use this operation to make the template's current version
-         * published.
+         * Publishes a template selected by its ID or alias. Use this operation to make the
+         * template's current version published.
          */
-        suspend fun publish(id: String, options: RequestOptions? = null): SdkResponse<PublishTemplateResponseSuccess> {
+        suspend fun publish(
+            id: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<PublishTemplateResponseSuccess> {
             return dev.octri.showcase.resend.methods.Templates.templatesPublishWithRawResponse(
                 clientConfig,
                 id,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a duplicate of a template selected by its ID or alias. Use this operation when you want a separate
-         * template based on an existing one.
+         * Creates a duplicate of a template selected by its ID or alias. Use this operation when
+         * you want a separate template based on an existing one.
          */
         suspend fun duplicate(
             id: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DuplicateTemplateResponseSuccess> {
             return dev.octri.showcase.resend.methods.Templates.templatesDuplicateWithRawResponse(
                 clientConfig,
                 id,
-                options
+                options,
             )
         }
-
     }
 }

@@ -25,14 +25,14 @@ import kotlinx.coroutines.flow.Flow
 object Templates {
 
     /**
-     * Creates a new email template from its name and HTML content. Supply `name` and `html`; you can also set sender
-     * details, reply-to addresses, plain-text content, and template variables.
+     * Creates a new email template from its name and HTML content. Supply `name` and `html`; you
+     * can also set sender details, reply-to addresses, plain-text content, and template variables.
      *
      * @param name The name of the template.
      * @param html The HTML version of the template.
      * @param alias The alias of the template.
-     * @param from Sender email address. To include a friendly name, use the format
-     *   "Your Name <sender@domain.com>".
+     * @param from Sender email address. To include a friendly name, use the format "Your Name
+     *   <sender@domain.com>".
      * @param subject Email subject.
      * @param replyTo Reply-to email addresses.
      * @param text The plain text version of the template.
@@ -47,23 +47,27 @@ object Templates {
         replyTo: List<String>? = null,
         text: String? = null,
         variables: List<TemplateVariableInput>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateTemplateResponseSuccess {
         return templatesCreateWithRawResponse(
-            clientConfig,
-            name,
-            html,
-            alias,
-            from,
-            subject,
-            replyTo,
-            text,
-            variables,
-            options
-        ).data
+                clientConfig,
+                name,
+                html,
+                alias,
+                from,
+                subject,
+                replyTo,
+                text,
+                variables,
+                options,
+            )
+            .data
     }
 
-    /** [templatesCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [templatesCreate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun templatesCreateWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
@@ -74,32 +78,33 @@ object Templates {
         replyTo: List<String>? = null,
         text: String? = null,
         variables: List<TemplateVariableInput>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateTemplateResponseSuccess> {
         return SdkClient.request<CreateTemplateResponseSuccess>(
             SdkClient.RequestSpec(
                 "POST",
                 "/templates",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "html" to html,
-                    "alias" to SdkClient.omitIfNull(alias),
-                    "from" to SdkClient.omitIfNull(from),
-                    "subject" to SdkClient.omitIfNull(subject),
-                    "reply_to" to SdkClient.omitIfNull(replyTo),
-                    "text" to SdkClient.omitIfNull(text),
-                    "variables" to SdkClient.omitIfNull(variables)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "html" to html,
+                        "alias" to SdkClient.omitIfNull(alias),
+                        "from" to SdkClient.omitIfNull(from),
+                        "subject" to SdkClient.omitIfNull(subject),
+                        "reply_to" to SdkClient.omitIfNull(replyTo),
+                        "text" to SdkClient.omitIfNull(text),
+                        "variables" to SdkClient.omitIfNull(variables),
+                    ),
                 operationId = "templatesCreate",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists templates available to the authenticated user. Use `after` or `before` to navigate the results with a
-     * cursor, and `limit` to control the number of templates returned.
+     * Lists templates available to the authenticated user. Use `after` or `before` to navigate the
+     * results with a cursor, and `limit` to control the number of templates returned.
      *
      * @param limit Number of items to return.
      * @param after Return items after this cursor.
@@ -110,18 +115,21 @@ object Templates {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListTemplatesResponseSuccess {
         return templatesListWithRawResponse(clientConfig, limit, after, before, options).data
     }
 
-    /** [templatesList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [templatesList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun templatesListWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListTemplatesResponseSuccess> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -132,20 +140,21 @@ object Templates {
                 "GET",
                 "/templates",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                    ),
                 operationId = "templatesList",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists templates available to the authenticated user. Use `after` or `before` to navigate the results with a
-     * cursor, and `limit` to control the number of templates returned.
+     * Lists templates available to the authenticated user. Use `after` or `before` to navigate the
+     * results with a cursor, and `limit` to control the number of templates returned.
      *
      * @param limit Number of items to return.
      * @param after Return items after this cursor.
@@ -156,7 +165,7 @@ object Templates {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<TemplateListItem> =
         sdkItems(templatesListPages(clientConfig, limit, after, before, options))
 
@@ -166,30 +175,38 @@ object Templates {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListTemplatesResponseSuccess, TemplateListItem>> = sdkPages(after) { position ->
-        val answer = templatesList(clientConfig, limit, position, before, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore == true) found.last().id else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListTemplatesResponseSuccess, TemplateListItem>> =
+        sdkPages(after) { position ->
+            val answer = templatesList(clientConfig, limit, position, before, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore == true) found.last().id else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves a template by its ID or alias. Use the returned details to inspect the template content, variables, and
-     * publication status.
+     * Retrieves a template by its ID or alias. Use the returned details to inspect the template
+     * content, variables, and publication status.
      *
      * @param id The Template ID or alias.
      */
-    suspend fun templatesGet(clientConfig: ClientConfig, id: String, options: RequestOptions? = null): Template {
+    suspend fun templatesGet(
+        clientConfig: ClientConfig,
+        id: String,
+        options: RequestOptions? = null,
+    ): Template {
         return templatesGetWithRawResponse(clientConfig, id, options).data
     }
 
-    /** [templatesGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [templatesGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun templatesGetWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Template> {
         return SdkClient.request<Template>(
             SdkClient.RequestSpec(
@@ -197,20 +214,20 @@ object Templates {
                 "/templates/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
                 operationId = "templatesGet",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates an existing template with the fields you provide. Use the `id` path parameter to select the template and
-     * send only the template properties you want to change.
+     * Updates an existing template with the fields you provide. Use the `id` path parameter to
+     * select the template and send only the template properties you want to change.
      *
      * @param id The Template ID or alias.
      * @param name The name of the template.
      * @param alias The alias of the template.
-     * @param from Sender email address. To include a friendly name, use the format
-     *   "Your Name <sender@domain.com>".
+     * @param from Sender email address. To include a friendly name, use the format "Your Name
+     *   <sender@domain.com>".
      * @param subject Email subject.
      * @param replyTo Reply-to email addresses.
      * @param html The HTML version of the template.
@@ -227,24 +244,28 @@ object Templates {
         html: String? = null,
         text: String? = null,
         variables: List<TemplateVariableInput>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateTemplateResponseSuccess {
         return templatesUpdateWithRawResponse(
-            clientConfig,
-            id,
-            name,
-            alias,
-            from,
-            subject,
-            replyTo,
-            html,
-            text,
-            variables,
-            options
-        ).data
+                clientConfig,
+                id,
+                name,
+                alias,
+                from,
+                subject,
+                replyTo,
+                html,
+                text,
+                variables,
+                options,
+            )
+            .data
     }
 
-    /** [templatesUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [templatesUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun templatesUpdateWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
@@ -256,48 +277,52 @@ object Templates {
         html: String? = null,
         text: String? = null,
         variables: List<TemplateVariableInput>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateTemplateResponseSuccess> {
         return SdkClient.request<UpdateTemplateResponseSuccess>(
             SdkClient.RequestSpec(
                 "PATCH",
                 "/templates/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "alias" to SdkClient.omitIfNull(alias),
-                    "from" to SdkClient.omitIfNull(from),
-                    "subject" to SdkClient.omitIfNull(subject),
-                    "reply_to" to SdkClient.omitIfNull(replyTo),
-                    "html" to SdkClient.omitIfNull(html),
-                    "text" to SdkClient.omitIfNull(text),
-                    "variables" to SdkClient.omitIfNull(variables)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "alias" to SdkClient.omitIfNull(alias),
+                        "from" to SdkClient.omitIfNull(from),
+                        "subject" to SdkClient.omitIfNull(subject),
+                        "reply_to" to SdkClient.omitIfNull(replyTo),
+                        "html" to SdkClient.omitIfNull(html),
+                        "text" to SdkClient.omitIfNull(text),
+                        "variables" to SdkClient.omitIfNull(variables),
+                    ),
                 operationId = "templatesUpdate",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes a template selected by its ID or alias. Use this operation when you want to remove the template; the
-     * response indicates whether it was deleted.
+     * Deletes a template selected by its ID or alias. Use this operation when you want to remove
+     * the template; the response indicates whether it was deleted.
      *
      * @param id The Template ID or alias.
      */
     suspend fun templatesRemove(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RemoveTemplateResponseSuccess {
         return templatesRemoveWithRawResponse(clientConfig, id, options).data
     }
 
-    /** [templatesRemove], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [templatesRemove], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun templatesRemoveWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RemoveTemplateResponseSuccess> {
         return SdkClient.request<RemoveTemplateResponseSuccess>(
             SdkClient.RequestSpec(
@@ -305,30 +330,33 @@ object Templates {
                 "/templates/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
                 operationId = "templatesRemove",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Publishes a template selected by its ID or alias. Use this operation to make the template's current version
-     * published.
+     * Publishes a template selected by its ID or alias. Use this operation to make the template's
+     * current version published.
      *
      * @param id The Template ID or alias.
      */
     suspend fun templatesPublish(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PublishTemplateResponseSuccess {
         return templatesPublishWithRawResponse(clientConfig, id, options).data
     }
 
-    /** [templatesPublish], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [templatesPublish], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun templatesPublishWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PublishTemplateResponseSuccess> {
         return SdkClient.request<PublishTemplateResponseSuccess>(
             SdkClient.RequestSpec(
@@ -336,30 +364,33 @@ object Templates {
                 "/templates/${SdkClient.encodePathSegment(id, name = "id")}/publish",
                 config = clientConfig,
                 operationId = "templatesPublish",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Creates a duplicate of a template selected by its ID or alias. Use this operation when you want a separate
-     * template based on an existing one.
+     * Creates a duplicate of a template selected by its ID or alias. Use this operation when you
+     * want a separate template based on an existing one.
      *
      * @param id The Template ID or alias.
      */
     suspend fun templatesDuplicate(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DuplicateTemplateResponseSuccess {
         return templatesDuplicateWithRawResponse(clientConfig, id, options).data
     }
 
-    /** [templatesDuplicate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [templatesDuplicate], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun templatesDuplicateWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DuplicateTemplateResponseSuccess> {
         return SdkClient.request<DuplicateTemplateResponseSuccess>(
             SdkClient.RequestSpec(
@@ -367,9 +398,8 @@ object Templates {
                 "/templates/${SdkClient.encodePathSegment(id, name = "id")}/duplicate",
                 config = clientConfig,
                 operationId = "templatesDuplicate",
-                options = options
+                options = options,
             )
         )
     }
-
 }

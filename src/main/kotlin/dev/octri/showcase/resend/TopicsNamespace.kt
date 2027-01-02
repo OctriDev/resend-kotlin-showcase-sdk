@@ -16,15 +16,16 @@ import kotlinx.coroutines.flow.Flow
 
 class TopicsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates a topic for organizing contact subscriptions. Supply `name` and `default_subscription`, and optionally
-     * set a description and visibility; visibility defaults to private when omitted.
+     * Creates a topic for organizing contact subscriptions. Supply `name` and
+     * `default_subscription`, and optionally set a description and visibility; visibility defaults
+     * to private when omitted.
      */
     suspend fun create(
         name: String,
         defaultSubscription: CreateTopicOptionsDefaultSubscriptionEnum,
         description: String? = null,
         visibility: CreateTopicOptionsVisibilityEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateTopicResponseSuccess {
         return dev.octri.showcase.resend.methods.Topics.topicsCreate(
             clientConfig,
@@ -32,67 +33,85 @@ class TopicsNamespace(private val clientConfig: ClientConfig) {
             defaultSubscription,
             description,
             visibility,
-            options
+            options,
         )
     }
 
     /**
-     * Lists topics with cursor-based pagination. Use `after` or `before` to navigate results and `limit` to control the
-     * number of topics returned.
+     * Lists topics with cursor-based pagination. Use `after` or `before` to navigate results and
+     * `limit` to control the number of topics returned.
      */
     suspend fun list(
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListTopicsResponseSuccess {
-        return dev.octri.showcase.resend.methods.Topics.topicsList(clientConfig, limit, after, before, options)
+        return dev.octri.showcase.resend.methods.Topics.topicsList(
+            clientConfig,
+            limit,
+            after,
+            before,
+            options,
+        )
     }
 
     /**
-     * Lists topics with cursor-based pagination. Use `after` or `before` to navigate results and `limit` to control the
-     * number of topics returned.
+     * Lists topics with cursor-based pagination. Use `after` or `before` to navigate results and
+     * `limit` to control the number of topics returned.
      */
     fun listPaginated(
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListTopicsResponseSuccessDataItem> {
-        return dev.octri.showcase.resend.methods.Topics.topicsListPaginated(clientConfig, limit, after, before, options)
+        return dev.octri.showcase.resend.methods.Topics.topicsListPaginated(
+            clientConfig,
+            limit,
+            after,
+            before,
+            options,
+        )
     }
 
     /**
-     * Lists topics with cursor-based pagination. Use `after` or `before` to navigate results and `limit` to control the
-     * number of topics returned.
+     * Lists topics with cursor-based pagination. Use `after` or `before` to navigate results and
+     * `limit` to control the number of topics returned.
      */
     fun listPages(
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListTopicsResponseSuccess, ListTopicsResponseSuccessDataItem>> {
-        return dev.octri.showcase.resend.methods.Topics.topicsListPages(clientConfig, limit, after, before, options)
+        return dev.octri.showcase.resend.methods.Topics.topicsListPages(
+            clientConfig,
+            limit,
+            after,
+            before,
+            options,
+        )
     }
 
     /**
-     * Retrieves a topic by its identifier. Use the topic ID to look up its name, subscription default, visibility, and
-     * other details.
+     * Retrieves a topic by its identifier. Use the topic ID to look up its name, subscription
+     * default, visibility, and other details.
      */
     suspend fun get(id: String, options: RequestOptions? = null): GetTopicResponseSuccess {
         return dev.octri.showcase.resend.methods.Topics.topicsGet(clientConfig, id, options)
     }
 
     /**
-     * Updates the name, description, or visibility of an existing topic. Supply only the fields you want to change;
-     * `visibility` must be `public` or `private`.
+     * Updates the name, description, or visibility of an existing topic. Supply only the fields you
+     * want to change; `visibility` must be `public` or `private`.
      */
     suspend fun update(
         id: String,
         name: String? = null,
         description: String? = null,
         visibility: UpdateTopicOptionsVisibilityEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateTopicResponseSuccess {
         return dev.octri.showcase.resend.methods.Topics.topicsUpdate(
             clientConfig,
@@ -100,32 +119,36 @@ class TopicsNamespace(private val clientConfig: ClientConfig) {
             name,
             description,
             visibility,
-            options
+            options,
         )
     }
 
-    /**
-     * Deletes an existing topic. Use the topic ID to select the topic to remove.
-     */
+    /** Deletes an existing topic. Use the topic ID to select the topic to remove. */
     suspend fun remove(id: String, options: RequestOptions? = null): RemoveTopicResponseSuccess {
         return dev.octri.showcase.resend.methods.Topics.topicsRemove(clientConfig, id, options)
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [TopicsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [TopicsNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates a topic for organizing contact subscriptions. Supply `name` and `default_subscription`, and
-         * optionally set a description and visibility; visibility defaults to private when omitted.
+         * Creates a topic for organizing contact subscriptions. Supply `name` and
+         * `default_subscription`, and optionally set a description and visibility; visibility
+         * defaults to private when omitted.
          */
         suspend fun create(
             name: String,
             defaultSubscription: CreateTopicOptionsDefaultSubscriptionEnum,
             description: String? = null,
             visibility: CreateTopicOptionsVisibilityEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CreateTopicResponseSuccess> {
             return dev.octri.showcase.resend.methods.Topics.topicsCreateWithRawResponse(
                 clientConfig,
@@ -133,47 +156,54 @@ class TopicsNamespace(private val clientConfig: ClientConfig) {
                 defaultSubscription,
                 description,
                 visibility,
-                options
+                options,
             )
         }
 
         /**
-         * Lists topics with cursor-based pagination. Use `after` or `before` to navigate results and `limit` to control
-         * the number of topics returned.
+         * Lists topics with cursor-based pagination. Use `after` or `before` to navigate results
+         * and `limit` to control the number of topics returned.
          */
         suspend fun list(
             limit: Long? = null,
             after: String? = null,
             before: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListTopicsResponseSuccess> {
             return dev.octri.showcase.resend.methods.Topics.topicsListWithRawResponse(
                 clientConfig,
                 limit,
                 after,
                 before,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a topic by its identifier. Use the topic ID to look up its name, subscription default, visibility,
-         * and other details.
+         * Retrieves a topic by its identifier. Use the topic ID to look up its name, subscription
+         * default, visibility, and other details.
          */
-        suspend fun get(id: String, options: RequestOptions? = null): SdkResponse<GetTopicResponseSuccess> {
-            return dev.octri.showcase.resend.methods.Topics.topicsGetWithRawResponse(clientConfig, id, options)
+        suspend fun get(
+            id: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<GetTopicResponseSuccess> {
+            return dev.octri.showcase.resend.methods.Topics.topicsGetWithRawResponse(
+                clientConfig,
+                id,
+                options,
+            )
         }
 
         /**
-         * Updates the name, description, or visibility of an existing topic. Supply only the fields you want to change;
-         * `visibility` must be `public` or `private`.
+         * Updates the name, description, or visibility of an existing topic. Supply only the fields
+         * you want to change; `visibility` must be `public` or `private`.
          */
         suspend fun update(
             id: String,
             name: String? = null,
             description: String? = null,
             visibility: UpdateTopicOptionsVisibilityEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<UpdateTopicResponseSuccess> {
             return dev.octri.showcase.resend.methods.Topics.topicsUpdateWithRawResponse(
                 clientConfig,
@@ -181,16 +211,20 @@ class TopicsNamespace(private val clientConfig: ClientConfig) {
                 name,
                 description,
                 visibility,
-                options
+                options,
             )
         }
 
-        /**
-         * Deletes an existing topic. Use the topic ID to select the topic to remove.
-         */
-        suspend fun remove(id: String, options: RequestOptions? = null): SdkResponse<RemoveTopicResponseSuccess> {
-            return dev.octri.showcase.resend.methods.Topics.topicsRemoveWithRawResponse(clientConfig, id, options)
+        /** Deletes an existing topic. Use the topic ID to select the topic to remove. */
+        suspend fun remove(
+            id: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<RemoveTopicResponseSuccess> {
+            return dev.octri.showcase.resend.methods.Topics.topicsRemoveWithRawResponse(
+                clientConfig,
+                id,
+                options,
+            )
         }
-
     }
 }

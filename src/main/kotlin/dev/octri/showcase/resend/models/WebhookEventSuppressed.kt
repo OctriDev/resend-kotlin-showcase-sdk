@@ -8,32 +8,23 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.resend.SdkResource
 
 data class WebhookEventSuppressed(
-    /**
-     * Array of SMTP diagnostic responses from the receiving server, one entry per recipient.
-     */
+    /** Array of SMTP diagnostic responses from the receiving server, one entry per recipient. */
     val diagnosticCode: List<String>,
-    /**
-     * Detailed suppression message describing why the email was suppressed.
-     */
+    /** Detailed suppression message describing why the email was suppressed. */
     val message: String,
-    /**
-     * Reason the address is suppressed.
-     */
+    /** Reason the address is suppressed. */
     val reason: WebhookEventSuppressedReasonEnum,
-    /**
-     * Suppression type.
-     */
-    val type: WebhookEventSuppressedTypeEnum
+    /** Suppression type. */
+    val type: WebhookEventSuppressedTypeEnum,
 ) : SdkResource()
 
-/**
- * Reason the address is suppressed.
- */
-class WebhookEventSuppressedReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookEventSuppressedReasonEnum && value == other.value
+/** Reason the address is suppressed. */
+class WebhookEventSuppressedReasonEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookEventSuppressedReasonEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -42,26 +33,28 @@ class WebhookEventSuppressedReasonEnum private constructor(
         @JvmField val PREVIOUS_COMPLAINT = WebhookEventSuppressedReasonEnum("previous_complaint")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookEventSuppressedReasonEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookEventSuppressedReasonEnum(value)
     }
 }
 
-/**
- * Suppression type.
- */
-class WebhookEventSuppressedTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookEventSuppressedTypeEnum && value == other.value
+/** Suppression type. */
+class WebhookEventSuppressedTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookEventSuppressedTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val SUPPRESSED = WebhookEventSuppressedTypeEnum("Suppressed")
-        @JvmField val ONACCOUNTSUPPRESSIONLIST = WebhookEventSuppressedTypeEnum("OnAccountSuppressionList")
+        @JvmField
+        val ONACCOUNTSUPPRESSIONLIST = WebhookEventSuppressedTypeEnum("OnAccountSuppressionList")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookEventSuppressedTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookEventSuppressedTypeEnum(value)
     }
 }

@@ -9,50 +9,46 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.resend.SdkResource
 
 data class CreateDomainRequest(
-    /**
-     * The name of the domain you want to create.
-     */
+    /** The name of the domain you want to create. */
     val name: String,
     /**
-     * The region where emails will be sent from. Possible values are us-east-1 | eu-west-1 | sa-east-1 | ap-northeast-1
+     * The region where emails will be sent from. Possible values are us-east-1 | eu-west-1 |
+     * sa-east-1 | ap-northeast-1
      */
     val region: CreateDomainRequestRegionEnum? = null,
     /**
-     * For advanced use cases, choose a subdomain for the Return-Path address. Defaults to 'send' (i.e.,
-     * send.yourdomain.tld).
+     * For advanced use cases, choose a subdomain for the Return-Path address. Defaults to 'send'
+     * (i.e., send.yourdomain.tld).
      */
     @JsonProperty("custom_return_path") val customReturnPath: String? = null,
-    /**
-     * Track the open rate of each email.
-     */
+    /** Track the open rate of each email. */
     @JsonProperty("open_tracking") val openTracking: Boolean? = null,
-    /**
-     * Track clicks within the body of each HTML email.
-     */
+    /** Track clicks within the body of each HTML email. */
     @JsonProperty("click_tracking") val clickTracking: Boolean? = null,
     /**
-     * TLS mode. Opportunistic attempts secure connection but falls back to unencrypted. Enforced requires TLS or email
-     * won't be sent.
+     * TLS mode. Opportunistic attempts secure connection but falls back to unencrypted. Enforced
+     * requires TLS or email won't be sent.
      */
     val tls: CreateDomainRequestTlsEnum? = null,
     /**
-     * Configure the domain capabilities for sending and receiving emails. At least one capability must be enabled.
+     * Configure the domain capabilities for sending and receiving emails. At least one capability
+     * must be enabled.
      */
     val capabilities: DomainCapabilities? = null,
-    /**
-     * The subdomain to use for click and open tracking.
-     */
-    @JsonProperty("tracking_subdomain") val trackingSubdomain: String? = null
+    /** The subdomain to use for click and open tracking. */
+    @JsonProperty("tracking_subdomain") val trackingSubdomain: String? = null,
 ) : SdkResource()
 
 /**
- * The region where emails will be sent from. Possible values are us-east-1 | eu-west-1 | sa-east-1 | ap-northeast-1
+ * The region where emails will be sent from. Possible values are us-east-1 | eu-west-1 | sa-east-1
+ * | ap-northeast-1
  */
-class CreateDomainRequestRegionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateDomainRequestRegionEnum && value == other.value
+class CreateDomainRequestRegionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateDomainRequestRegionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -63,19 +59,21 @@ class CreateDomainRequestRegionEnum private constructor(
         @JvmField val AP_NORTHEAST_1 = CreateDomainRequestRegionEnum("ap-northeast-1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDomainRequestRegionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateDomainRequestRegionEnum(value)
     }
 }
 
 /**
- * TLS mode. Opportunistic attempts secure connection but falls back to unencrypted. Enforced requires TLS or email
- * won't be sent.
+ * TLS mode. Opportunistic attempts secure connection but falls back to unencrypted. Enforced
+ * requires TLS or email won't be sent.
  */
-class CreateDomainRequestTlsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateDomainRequestTlsEnum && value == other.value
+class CreateDomainRequestTlsEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateDomainRequestTlsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -84,58 +82,43 @@ class CreateDomainRequestTlsEnum private constructor(
         @JvmField val ENFORCED = CreateDomainRequestTlsEnum("enforced")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDomainRequestTlsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateDomainRequestTlsEnum(value)
     }
 }
 
 data class CreateDomainResponse(
-    /**
-     * The ID of the domain.
-     */
+    /** The ID of the domain. */
     val id: String? = null,
-    /**
-     * The name of the domain.
-     */
+    /** The name of the domain. */
     val name: String? = null,
-    /**
-     * The date and time the domain was created.
-     */
+    /** The date and time the domain was created. */
     @JsonProperty("created_at") val createdAt: String? = null,
-    /**
-     * The status of the domain.
-     */
+    /** The status of the domain. */
     val status: CreateDomainResponseStatusEnum? = null,
     /**
-     * Configure the domain capabilities for sending and receiving emails. At least one capability must be enabled.
+     * Configure the domain capabilities for sending and receiving emails. At least one capability
+     * must be enabled.
      */
     val capabilities: DomainCapabilities? = null,
     val records: List<DomainRecord>? = null,
-    /**
-     * The region where the domain is hosted.
-     */
+    /** The region where the domain is hosted. */
     val region: String? = null,
-    /**
-     * Whether open tracking is enabled for this domain.
-     */
+    /** Whether open tracking is enabled for this domain. */
     @JsonProperty("open_tracking") val openTracking: Boolean? = null,
-    /**
-     * Whether click tracking is enabled for this domain.
-     */
+    /** Whether click tracking is enabled for this domain. */
     @JsonProperty("click_tracking") val clickTracking: Boolean? = null,
-    /**
-     * The subdomain used for click and open tracking.
-     */
-    @JsonProperty("tracking_subdomain") val trackingSubdomain: String? = null
+    /** The subdomain used for click and open tracking. */
+    @JsonProperty("tracking_subdomain") val trackingSubdomain: String? = null,
 ) : SdkResource()
 
-/**
- * The status of the domain.
- */
-class CreateDomainResponseStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateDomainResponseStatusEnum && value == other.value
+/** The status of the domain. */
+class CreateDomainResponseStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateDomainResponseStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -148,6 +131,7 @@ class CreateDomainResponseStatusEnum private constructor(
         @JvmField val PARTIALLY_FAILED = CreateDomainResponseStatusEnum("partially_failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDomainResponseStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateDomainResponseStatusEnum(value)
     }
 }

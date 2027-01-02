@@ -19,8 +19,8 @@ import kotlinx.coroutines.flow.Flow
 object Logs {
 
     /**
-     * Lists logs with cursor-based pagination. Use `after` or `before` to position results relative to a cursor, and
-     * `limit` to control the number of items returned.
+     * Lists logs with cursor-based pagination. Use `after` or `before` to position results relative
+     * to a cursor, and `limit` to control the number of items returned.
      *
      * @param limit Number of items to return.
      * @param after Return items after this cursor.
@@ -31,18 +31,21 @@ object Logs {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListLogsResponse {
         return logsListWithRawResponse(clientConfig, limit, after, before, options).data
     }
 
-    /** [logsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [logsList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun logsListWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListLogsResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -53,20 +56,21 @@ object Logs {
                 "GET",
                 "/logs",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                    ),
                 operationId = "logsList",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists logs with cursor-based pagination. Use `after` or `before` to position results relative to a cursor, and
-     * `limit` to control the number of items returned.
+     * Lists logs with cursor-based pagination. Use `after` or `before` to position results relative
+     * to a cursor, and `limit` to control the number of items returned.
      *
      * @param limit Number of items to return.
      * @param after Return items after this cursor.
@@ -77,9 +81,8 @@ object Logs {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<LogSummary> =
-        sdkItems(logsListPages(clientConfig, limit, after, before, options))
+        options: RequestOptions? = null,
+    ): Flow<LogSummary> = sdkItems(logsListPages(clientConfig, limit, after, before, options))
 
     /** The pages of [logsListPaginated], each with the answer it came in. */
     fun logsListPages(
@@ -87,30 +90,38 @@ object Logs {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListLogsResponse, LogSummary>> = sdkPages(after) { position ->
-        val answer = logsList(clientConfig, limit, position, before, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore == true) found.last().id else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListLogsResponse, LogSummary>> =
+        sdkPages(after) { position ->
+            val answer = logsList(clientConfig, limit, position, before, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore == true) found.last().id else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves a single log record by its identifier. Use the log details to inspect the API endpoint, method,
-     * response status, and request or response bodies recorded for the request.
+     * Retrieves a single log record by its identifier. Use the log details to inspect the API
+     * endpoint, method, response status, and request or response bodies recorded for the request.
      *
      * @param logId The ID of the log.
      */
-    suspend fun logsGet(clientConfig: ClientConfig, logId: String, options: RequestOptions? = null): Log {
+    suspend fun logsGet(
+        clientConfig: ClientConfig,
+        logId: String,
+        options: RequestOptions? = null,
+    ): Log {
         return logsGetWithRawResponse(clientConfig, logId, options).data
     }
 
-    /** [logsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [logsGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun logsGetWithRawResponse(
         clientConfig: ClientConfig,
         logId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Log> {
         Validation.validateUuid("log_id", logId)
 
@@ -120,9 +131,8 @@ object Logs {
                 "/logs/${SdkClient.encodePathSegment(logId, name = "log_id")}",
                 config = clientConfig,
                 operationId = "logsGet",
-                options = options
+                options = options,
             )
         )
     }
-
 }

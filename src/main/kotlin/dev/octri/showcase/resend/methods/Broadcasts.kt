@@ -31,24 +31,23 @@ import kotlinx.coroutines.flow.Flow
 object Broadcasts {
 
     /**
-     * Creates a broadcast with sender, subject, and segment details. Include `from`, `subject`, and `segment_id`;
-     * optionally provide message content, reply addresses, a topic, or sending and scheduling settings.
+     * Creates a broadcast with sender, subject, and segment details. Include `from`, `subject`, and
+     * `segment_id`; optionally provide message content, reply addresses, a topic, or sending and
+     * scheduling settings.
      *
-     * @param segmentId Unique identifier of the segment this broadcast will be sent
-     *   to.
+     * @param segmentId Unique identifier of the segment this broadcast will be sent to.
      * @param from The email address of the sender.
      * @param subject The subject line of the email.
      * @param name Name of the broadcast.
-     * @param audienceId Use `segment_id` instead. Unique identifier of the segment
-     *   this broadcast will be sent to.
+     * @param audienceId Use `segment_id` instead. Unique identifier of the segment this broadcast
+     *   will be sent to.
      * @param replyTo The email addresses to which replies should be sent.
      * @param previewText The preview text of the email.
      * @param html The HTML version of the message.
      * @param text The plain text version of the message.
      * @param topicId The topic ID that the broadcast will be scoped to.
      * @param send Whether to send the broadcast immediately or keep it as a draft.
-     * @param scheduledAt Schedule time to send the broadcast. Can only be used if
-     *   `send` is true.
+     * @param scheduledAt Schedule time to send the broadcast. Can only be used if `send` is true.
      */
     suspend fun broadcastsCreate(
         clientConfig: ClientConfig,
@@ -64,27 +63,31 @@ object Broadcasts {
         topicId: String? = null,
         send: Boolean? = null,
         scheduledAt: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateBroadcastResponseSuccess {
         return broadcastsCreateWithRawResponse(
-            clientConfig,
-            segmentId,
-            from,
-            subject,
-            name,
-            audienceId,
-            replyTo,
-            previewText,
-            html,
-            text,
-            topicId,
-            send,
-            scheduledAt,
-            options
-        ).data
+                clientConfig,
+                segmentId,
+                from,
+                subject,
+                name,
+                audienceId,
+                replyTo,
+                previewText,
+                html,
+                text,
+                topicId,
+                send,
+                scheduledAt,
+                options,
+            )
+            .data
     }
 
-    /** [broadcastsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [broadcastsCreate], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun broadcastsCreateWithRawResponse(
         clientConfig: ClientConfig,
         segmentId: String,
@@ -99,36 +102,37 @@ object Broadcasts {
         topicId: String? = null,
         send: Boolean? = null,
         scheduledAt: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateBroadcastResponseSuccess> {
         return SdkClient.request<CreateBroadcastResponseSuccess>(
             SdkClient.RequestSpec(
                 "POST",
                 "/broadcasts",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "segment_id" to segmentId,
-                    "from" to from,
-                    "subject" to subject,
-                    "name" to SdkClient.omitIfNull(name),
-                    "audience_id" to SdkClient.omitIfNull(audienceId),
-                    "reply_to" to SdkClient.omitIfNull(replyTo),
-                    "preview_text" to SdkClient.omitIfNull(previewText),
-                    "html" to SdkClient.omitIfNull(html),
-                    "text" to SdkClient.omitIfNull(text),
-                    "topic_id" to SdkClient.omitIfNull(topicId),
-                    "send" to SdkClient.omitIfNull(send),
-                    "scheduled_at" to SdkClient.omitIfNull(scheduledAt)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "segment_id" to segmentId,
+                        "from" to from,
+                        "subject" to subject,
+                        "name" to SdkClient.omitIfNull(name),
+                        "audience_id" to SdkClient.omitIfNull(audienceId),
+                        "reply_to" to SdkClient.omitIfNull(replyTo),
+                        "preview_text" to SdkClient.omitIfNull(previewText),
+                        "html" to SdkClient.omitIfNull(html),
+                        "text" to SdkClient.omitIfNull(text),
+                        "topic_id" to SdkClient.omitIfNull(topicId),
+                        "send" to SdkClient.omitIfNull(send),
+                        "scheduled_at" to SdkClient.omitIfNull(scheduledAt),
+                    ),
                 operationId = "broadcastsCreate",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists broadcasts and their delivery or scheduling information. Use `after` or `before` to navigate results by
-     * cursor, and `limit` to control the number of items returned.
+     * Lists broadcasts and their delivery or scheduling information. Use `after` or `before` to
+     * navigate results by cursor, and `limit` to control the number of items returned.
      *
      * @param limit Number of items to return.
      * @param after Return items after this cursor.
@@ -139,18 +143,21 @@ object Broadcasts {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListBroadcastsResponseSuccess {
         return broadcastsListWithRawResponse(clientConfig, limit, after, before, options).data
     }
 
-    /** [broadcastsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [broadcastsList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun broadcastsListWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListBroadcastsResponseSuccess> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -161,20 +168,21 @@ object Broadcasts {
                 "GET",
                 "/broadcasts",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                    ),
                 operationId = "broadcastsList",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists broadcasts and their delivery or scheduling information. Use `after` or `before` to navigate results by
-     * cursor, and `limit` to control the number of items returned.
+     * Lists broadcasts and their delivery or scheduling information. Use `after` or `before` to
+     * navigate results by cursor, and `limit` to control the number of items returned.
      *
      * @param limit Number of items to return.
      * @param after Return items after this cursor.
@@ -185,7 +193,7 @@ object Broadcasts {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListBroadcastsResponseSuccessDataItem> =
         sdkItems(broadcastsListPages(clientConfig, limit, after, before, options))
 
@@ -195,35 +203,38 @@ object Broadcasts {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListBroadcastsResponseSuccess, ListBroadcastsResponseSuccessDataItem>> =
         sdkPages(after) { position ->
-        val answer = broadcastsList(clientConfig, limit, position, before, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore == true) found.last().id else null
-        Triple(answer, found, next)
-    }
+            val answer = broadcastsList(clientConfig, limit, position, before, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore == true) found.last().id else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Deletes an existing broadcast that is in draft status. Use this operation to remove a draft broadcast that you no
-     * longer need.
+     * Deletes an existing broadcast that is in draft status. Use this operation to remove a draft
+     * broadcast that you no longer need.
      *
      * @param id The Broadcast ID.
      */
     suspend fun broadcastsRemove(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RemoveBroadcastResponseSuccess {
         return broadcastsRemoveWithRawResponse(clientConfig, id, options).data
     }
 
-    /** [broadcastsRemove], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [broadcastsRemove], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun broadcastsRemoveWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RemoveBroadcastResponseSuccess> {
         return SdkClient.request<RemoveBroadcastResponseSuccess>(
             SdkClient.RequestSpec(
@@ -231,30 +242,33 @@ object Broadcasts {
                 "/broadcasts/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
                 operationId = "broadcastsRemove",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Retrieves a single broadcast by its identifier. Use this endpoint to inspect the broadcast's audience, sender,
-     * content, and delivery status.
+     * Retrieves a single broadcast by its identifier. Use this endpoint to inspect the broadcast's
+     * audience, sender, content, and delivery status.
      *
      * @param id The Broadcast ID.
      */
     suspend fun broadcastsGet(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetBroadcastResponseSuccess {
         return broadcastsGetWithRawResponse(clientConfig, id, options).data
     }
 
-    /** [broadcastsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [broadcastsGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun broadcastsGetWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetBroadcastResponseSuccess> {
         return SdkClient.request<GetBroadcastResponseSuccess>(
             SdkClient.RequestSpec(
@@ -262,21 +276,21 @@ object Broadcasts {
                 "/broadcasts/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
                 operationId = "broadcastsGet",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates the name, audience, sender, content, or topic of an existing broadcast. Supply only the fields you want
-     * to change; use `segment_id` instead of the deprecated `audience_id` field.
+     * Updates the name, audience, sender, content, or topic of an existing broadcast. Supply only
+     * the fields you want to change; use `segment_id` instead of the deprecated `audience_id`
+     * field.
      *
      * @param id The Broadcast ID.
      * @param name Name of the broadcast.
-     * @param audienceId Use `segment_id` instead. Unique identifier of the audience
-     *   this broadcast will be sent to.
-     * @param segmentId Unique identifier of the segment this broadcast will be sent
-     *   to.
+     * @param audienceId Use `segment_id` instead. Unique identifier of the audience this broadcast
+     *   will be sent to.
+     * @param segmentId Unique identifier of the segment this broadcast will be sent to.
      * @param from The email address of the sender.
      * @param subject The subject line of the email.
      * @param replyTo The email addresses to which replies should be sent.
@@ -298,26 +312,30 @@ object Broadcasts {
         html: String? = null,
         text: String? = null,
         topicId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateBroadcastResponseSuccess {
         return broadcastsUpdateWithRawResponse(
-            clientConfig,
-            id,
-            name,
-            audienceId,
-            segmentId,
-            from,
-            subject,
-            replyTo,
-            previewText,
-            html,
-            text,
-            topicId,
-            options
-        ).data
+                clientConfig,
+                id,
+                name,
+                audienceId,
+                segmentId,
+                from,
+                subject,
+                replyTo,
+                previewText,
+                html,
+                text,
+                topicId,
+                options,
+            )
+            .data
     }
 
-    /** [broadcastsUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [broadcastsUpdate], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun broadcastsUpdateWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
@@ -331,54 +349,58 @@ object Broadcasts {
         html: String? = null,
         text: String? = null,
         topicId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateBroadcastResponseSuccess> {
         return SdkClient.request<UpdateBroadcastResponseSuccess>(
             SdkClient.RequestSpec(
                 "PATCH",
                 "/broadcasts/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "audience_id" to SdkClient.omitIfNull(audienceId),
-                    "segment_id" to SdkClient.omitIfNull(segmentId),
-                    "from" to SdkClient.omitIfNull(from),
-                    "subject" to SdkClient.omitIfNull(subject),
-                    "reply_to" to SdkClient.omitIfNull(replyTo),
-                    "preview_text" to SdkClient.omitIfNull(previewText),
-                    "html" to SdkClient.omitIfNull(html),
-                    "text" to SdkClient.omitIfNull(text),
-                    "topic_id" to SdkClient.omitIfNull(topicId)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "audience_id" to SdkClient.omitIfNull(audienceId),
+                        "segment_id" to SdkClient.omitIfNull(segmentId),
+                        "from" to SdkClient.omitIfNull(from),
+                        "subject" to SdkClient.omitIfNull(subject),
+                        "reply_to" to SdkClient.omitIfNull(replyTo),
+                        "preview_text" to SdkClient.omitIfNull(previewText),
+                        "html" to SdkClient.omitIfNull(html),
+                        "text" to SdkClient.omitIfNull(text),
+                        "topic_id" to SdkClient.omitIfNull(topicId),
+                    ),
                 operationId = "broadcastsUpdate",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Submits a broadcast for sending or schedules it for later delivery. Provide `scheduled_at` in ISO 8601 format
-     * when you want the broadcast sent at a specific time; omit it to send without scheduling.
+     * Submits a broadcast for sending or schedules it for later delivery. Provide `scheduled_at` in
+     * ISO 8601 format when you want the broadcast sent at a specific time; omit it to send without
+     * scheduling.
      *
      * @param id The Broadcast ID.
-     * @param scheduledAt Schedule email to be sent later. The date should be in ISO
-     *   8601 format.
+     * @param scheduledAt Schedule email to be sent later. The date should be in ISO 8601 format.
      */
     suspend fun broadcastsSend(
         clientConfig: ClientConfig,
         id: String,
         scheduledAt: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SendBroadcastResponseSuccess {
         return broadcastsSendWithRawResponse(clientConfig, id, scheduledAt, options).data
     }
 
-    /** [broadcastsSend], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [broadcastsSend], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun broadcastsSendWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         scheduledAt: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SendBroadcastResponseSuccess> {
         return SdkClient.request<SendBroadcastResponseSuccess>(
             SdkClient.RequestSpec(
@@ -387,33 +409,36 @@ object Broadcasts {
                 config = clientConfig,
                 body = SdkClient.bodyMap("scheduled_at" to SdkClient.omitIfNull(scheduledAt)),
                 operationId = "broadcastsSend",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Cancels a queued or scheduled broadcast. Cancelling a queued broadcast stops further delivery, but does not
-     * affect emails that have already been sent.
+     * Cancels a queued or scheduled broadcast. Cancelling a queued broadcast stops further
+     * delivery, but does not affect emails that have already been sent.
      *
-     * Cancels a broadcast that is queued or scheduled. Canceling a queued broadcast stops it mid-send; emails already
-     * sent are not affected, but no further emails will go out.
+     * Cancels a broadcast that is queued or scheduled. Canceling a queued broadcast stops it
+     * mid-send; emails already sent are not affected, but no further emails will go out.
      *
      * @param id The Broadcast ID.
      */
     suspend fun broadcastsCancel(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CancelBroadcastResponseSuccess {
         return broadcastsCancelWithRawResponse(clientConfig, id, options).data
     }
 
-    /** [broadcastsCancel], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [broadcastsCancel], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun broadcastsCancelWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CancelBroadcastResponseSuccess> {
         Validation.validateUuid("id", id)
 
@@ -423,30 +448,34 @@ object Broadcasts {
                 "/broadcasts/${SdkClient.encodePathSegment(id, name = "id")}/cancel",
                 config = clientConfig,
                 operationId = "broadcastsCancel",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Creates a new draft broadcast with the same segment, topic, sender, subject, reply-to, preview text, and content
-     * as the source. The copy is named after the source with " (copy)" appended, truncated to 70 characters.
+     * Creates a new draft broadcast with the same segment, topic, sender, subject, reply-to,
+     * preview text, and content as the source. The copy is named after the source with " (copy)"
+     * appended, truncated to 70 characters.
      *
      * @param id The Broadcast ID.
      */
     suspend fun broadcastsDuplicate(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DuplicateBroadcastResponseSuccess {
         return broadcastsDuplicateWithRawResponse(clientConfig, id, options).data
     }
 
-    /** [broadcastsDuplicate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [broadcastsDuplicate], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun broadcastsDuplicateWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DuplicateBroadcastResponseSuccess> {
         Validation.validateUuid("id", id)
 
@@ -456,22 +485,24 @@ object Broadcasts {
                 "/broadcasts/${SdkClient.encodePathSegment(id, name = "id")}/duplicate",
                 config = clientConfig,
                 operationId = "broadcastsDuplicate",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists recipients of a broadcast filtered by recipient event type, such as opened, clicked, or bounced. Use `type`
-     * to select the event and optionally use `email`, `bounce_type`, or cursor parameters to narrow the results.
+     * Lists recipients of a broadcast filtered by recipient event type, such as opened, clicked, or
+     * bounced. Use `type` to select the event and optionally use `email`, `bounce_type`, or cursor
+     * parameters to narrow the results.
      *
-     * Retrieve the recipients of a broadcast for a given event type, such as who opened, clicked, or bounced.
+     * Retrieve the recipients of a broadcast for a given event type, such as who opened, clicked,
+     * or bounced.
      *
      * @param id The Broadcast ID.
      * @param type The recipient event type to filter by.
      * @param email Filter recipients whose email address contains this value.
-     * @param bounceType Filter bounced recipients by bounce type. Only valid when
-     *   `type` is `bounced`.
+     * @param bounceType Filter bounced recipients by bounce type. Only valid when `type` is
+     *   `bounced`.
      * @param limit Number of items to return.
      * @param after Return items after this cursor.
      * @param before Return items before this cursor.
@@ -485,22 +516,26 @@ object Broadcasts {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListBroadcastRecipientsResponseSuccess {
         return listRecipientsWithRawResponse(
-            clientConfig,
-            id,
-            type,
-            email,
-            bounceType,
-            limit,
-            after,
-            before,
-            options
-        ).data
+                clientConfig,
+                id,
+                type,
+                email,
+                bounceType,
+                limit,
+                after,
+                before,
+                options,
+            )
+            .data
     }
 
-    /** [listRecipients], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listRecipients], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listRecipientsWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
@@ -510,7 +545,7 @@ object Broadcasts {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListBroadcastRecipientsResponseSuccess> {
         Validation.validateUuid("id", id)
 
@@ -523,31 +558,34 @@ object Broadcasts {
                 "GET",
                 "/broadcasts/${SdkClient.encodePathSegment(id, name = "id")}/recipients",
                 config = clientConfig,
-                query = mapOf(
-                    "type" to SdkClient.queryValue(type),
-                    "email" to SdkClient.queryValue(email),
-                    "bounce_type" to SdkClient.queryValue(bounceType),
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before)
-                ),
+                query =
+                    mapOf(
+                        "type" to SdkClient.queryValue(type),
+                        "email" to SdkClient.queryValue(email),
+                        "bounce_type" to SdkClient.queryValue(bounceType),
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                    ),
                 operationId = "listRecipients",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists recipients of a broadcast filtered by recipient event type, such as opened, clicked, or bounced. Use `type`
-     * to select the event and optionally use `email`, `bounce_type`, or cursor parameters to narrow the results.
+     * Lists recipients of a broadcast filtered by recipient event type, such as opened, clicked, or
+     * bounced. Use `type` to select the event and optionally use `email`, `bounce_type`, or cursor
+     * parameters to narrow the results.
      *
-     * Retrieve the recipients of a broadcast for a given event type, such as who opened, clicked, or bounced.
+     * Retrieve the recipients of a broadcast for a given event type, such as who opened, clicked,
+     * or bounced.
      *
      * @param id The Broadcast ID.
      * @param type The recipient event type to filter by.
      * @param email Filter recipients whose email address contains this value.
-     * @param bounceType Filter bounced recipients by bounce type. Only valid when
-     *   `type` is `bounced`.
+     * @param bounceType Filter bounced recipients by bounce type. Only valid when `type` is
+     *   `bounced`.
      * @param limit Number of items to return.
      * @param after Return items after this cursor.
      * @param before Return items before this cursor.
@@ -561,9 +599,21 @@ object Broadcasts {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListBroadcastRecipientsResponseSuccessDataItem> =
-        sdkItems(listRecipientsPages(clientConfig, id, type, email, bounceType, limit, after, before, options))
+        sdkItems(
+            listRecipientsPages(
+                clientConfig,
+                id,
+                type,
+                email,
+                bounceType,
+                limit,
+                after,
+                before,
+                options,
+            )
+        )
 
     /** The pages of [listRecipientsPaginated], each with the answer it came in. */
     fun listRecipientsPages(
@@ -575,19 +625,35 @@ object Broadcasts {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListBroadcastRecipientsResponseSuccess, ListBroadcastRecipientsResponseSuccessDataItem>> =
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            ListBroadcastRecipientsResponseSuccess,
+            ListBroadcastRecipientsResponseSuccessDataItem,
+        >
+    > =
         sdkPages(after) { position ->
-        val answer = listRecipients(clientConfig, id, type, email, bounceType, limit, position, before, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore == true) found.last().id else null
-        Triple(answer, found, next)
-    }
+            val answer =
+                listRecipients(
+                    clientConfig,
+                    id,
+                    type,
+                    email,
+                    bounceType,
+                    limit,
+                    position,
+                    before,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore == true) found.last().id else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Lists the links clicked in a broadcast and their click counts. Use the cursor parameters to retrieve results
-     * before or after a position in the list.
+     * Lists the links clicked in a broadcast and their click counts. Use the cursor parameters to
+     * retrieve results before or after a position in the list.
      *
      * @param id The Broadcast ID.
      * @param limit Number of items to return.
@@ -600,13 +666,22 @@ object Broadcasts {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListBroadcastClickedLinksResponseSuccess {
-        return broadcastsListClickedLinksWithRawResponse(clientConfig, id, limit, after, before, options).data
+        return broadcastsListClickedLinksWithRawResponse(
+                clientConfig,
+                id,
+                limit,
+                after,
+                before,
+                options,
+            )
+            .data
     }
 
     /**
-     * [broadcastsListClickedLinks], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [broadcastsListClickedLinks], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun broadcastsListClickedLinksWithRawResponse(
         clientConfig: ClientConfig,
@@ -614,7 +689,7 @@ object Broadcasts {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListBroadcastClickedLinksResponseSuccess> {
         Validation.validateUuid("id", id)
 
@@ -627,20 +702,21 @@ object Broadcasts {
                 "GET",
                 "/broadcasts/${SdkClient.encodePathSegment(id, name = "id")}/clicked-links",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                    ),
                 operationId = "broadcastsListClickedLinks",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the links clicked in a broadcast and their click counts. Use the cursor parameters to retrieve results
-     * before or after a position in the list.
+     * Lists the links clicked in a broadcast and their click counts. Use the cursor parameters to
+     * retrieve results before or after a position in the list.
      *
      * @param id The Broadcast ID.
      * @param limit Number of items to return.
@@ -653,7 +729,7 @@ object Broadcasts {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListBroadcastClickedLinksResponseSuccessDataItem> =
         sdkItems(broadcastsListClickedLinksPages(clientConfig, id, limit, after, before, options))
 
@@ -664,14 +740,19 @@ object Broadcasts {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListBroadcastClickedLinksResponseSuccess, ListBroadcastClickedLinksResponseSuccessDataItem>> =
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            ListBroadcastClickedLinksResponseSuccess,
+            ListBroadcastClickedLinksResponseSuccessDataItem,
+        >
+    > =
         sdkPages(after) { position ->
-        val answer = broadcastsListClickedLinks(clientConfig, id, limit, position, before, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore == true) found.last().id else null
-        Triple(answer, found, next)
-    }
-
+            val answer =
+                broadcastsListClickedLinks(clientConfig, id, limit, position, before, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore == true) found.last().id else null
+            Triple(answer, found, next)
+        }
 }

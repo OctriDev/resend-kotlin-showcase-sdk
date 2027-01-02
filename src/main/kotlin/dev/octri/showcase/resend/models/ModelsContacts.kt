@@ -9,52 +9,35 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.resend.SdkResource
 
 data class AddContactToSegmentResponseSuccess(
-    /**
-     * The object type.
-     */
+    /** The object type. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * The ID of the contact.
-     */
+    /** The ID of the contact. */
     @JsonProperty("contact_id") val contactId: String? = null,
-    /**
-     * The ID of the segment.
-     */
-    @JsonProperty("segment_id") val segmentId: String? = null
+    /** The ID of the segment. */
+    @JsonProperty("segment_id") val segmentId: String? = null,
 ) : SdkResource()
 
 data class ContactImport(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Unique identifier for the contact import.
-     */
+    /** Unique identifier for the contact import. */
     val id: String? = null,
-    /**
-     * Current status of the contact import.
-     */
+    /** Current status of the contact import. */
     val status: ContactImportStatusEnum? = null,
-    /**
-     * Timestamp indicating when the contact import was created.
-     */
+    /** Timestamp indicating when the contact import was created. */
     @JsonProperty("created_at") val createdAt: String? = null,
-    /**
-     * Timestamp indicating when the contact import completed.
-     */
+    /** Timestamp indicating when the contact import completed. */
     @JsonProperty("completed_at") val completedAt: String? = null,
-    val counts: ContactImportCounts? = null
+    val counts: ContactImportCounts? = null,
 ) : SdkResource()
 
-/**
- * Current status of the contact import.
- */
-class ContactImportStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ContactImportStatusEnum && value == other.value
+/** Current status of the contact import. */
+class ContactImportStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ContactImportStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -65,68 +48,53 @@ class ContactImportStatusEnum private constructor(
         @JvmField val FAILED = ContactImportStatusEnum("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContactImportStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContactImportStatusEnum(value)
     }
 }
 
 data class ContactImportCounts(
-    /**
-     * Total number of rows processed by the import.
-     */
+    /** Total number of rows processed by the import. */
     val total: Long? = null,
-    /**
-     * Number of contacts created by the import.
-     */
+    /** Number of contacts created by the import. */
     val created: Long? = null,
-    /**
-     * Number of contacts updated by the import.
-     */
+    /** Number of contacts updated by the import. */
     val updated: Long? = null,
-    /**
-     * Number of rows skipped by the import.
-     */
+    /** Number of rows skipped by the import. */
     val skipped: Long? = null,
-    /**
-     * Number of rows that failed during the import.
-     */
-    val failed: Long? = null
+    /** Number of rows that failed during the import. */
+    val failed: Long? = null,
 ) : SdkResource()
 
 data class CreateContactImportOptions(
-    /**
-     * CSV file to import. Maximum size is 50MB.
-     */
+    /** CSV file to import. Maximum size is 50MB. */
     val file: ByteArray,
     /**
-     * JSON-encoded object mapping contact fields and custom property keys to CSV column names. Supports `email`,
-     * `first_name`, `last_name`, `unsubscribed`, and `properties`. Custom property mappings can include `type` as
-     * `string`, `number`, or `boolean`; defaults to `string`.
+     * JSON-encoded object mapping contact fields and custom property keys to CSV column names.
+     * Supports `email`, `first_name`, `last_name`, `unsubscribed`, and `properties`. Custom
+     * property mappings can include `type` as `string`, `number`, or `boolean`; defaults to
+     * `string`.
      */
     @JsonProperty("column_map") val columnMap: String? = null,
-    /**
-     * Strategy to use when an imported contact already exists.
-     */
+    /** Strategy to use when an imported contact already exists. */
     @JsonProperty("on_conflict") val onConflict: CreateContactImportOptionsOnConflictEnum? = null,
-    /**
-     * JSON-encoded array of segments to add imported contacts to.
-     */
+    /** JSON-encoded array of segments to add imported contacts to. */
     val segments: String? = null,
     /**
-     * JSON-encoded array of topic subscriptions to apply to imported contacts. Each `subscription` must be `opt_in` or
-     * `opt_out`.
+     * JSON-encoded array of topic subscriptions to apply to imported contacts. Each `subscription`
+     * must be `opt_in` or `opt_out`.
      */
-    val topics: String? = null
+    val topics: String? = null,
 ) : SdkResource()
 
-/**
- * Strategy to use when an imported contact already exists.
- */
-class CreateContactImportOptionsOnConflictEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Strategy to use when an imported contact already exists. */
+class CreateContactImportOptionsOnConflictEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateContactImportOptionsOnConflictEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -135,48 +103,38 @@ class CreateContactImportOptionsOnConflictEnum private constructor(
         @JvmField val SKIP = CreateContactImportOptionsOnConflictEnum("skip")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateContactImportOptionsOnConflictEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateContactImportOptionsOnConflictEnum(value)
     }
 }
 
 data class CreateContactImportResponseSuccess(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Unique identifier for the created contact import.
-     */
-    val id: String? = null
+    /** Unique identifier for the created contact import. */
+    val id: String? = null,
 ) : SdkResource()
 
 data class CreateContactOptionsSegmentsItem(
-    /**
-     * The segment ID
-     */
+    /** The segment ID */
     val id: String? = null
 ) : SdkResource()
 
 data class CreateContactOptionsTopicsItem(
-    /**
-     * The topic ID.
-     */
+    /** The topic ID. */
     val id: String? = null,
-    /**
-     * The subscription status for this topic.
-     */
-    val subscription: CreateContactOptionsTopicsItemSubscriptionEnum? = null
+    /** The subscription status for this topic. */
+    val subscription: CreateContactOptionsTopicsItemSubscriptionEnum? = null,
 ) : SdkResource()
 
-/**
- * The subscription status for this topic.
- */
-class CreateContactOptionsTopicsItemSubscriptionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The subscription status for this topic. */
+class CreateContactOptionsTopicsItemSubscriptionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateContactOptionsTopicsItemSubscriptionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -185,143 +143,92 @@ class CreateContactOptionsTopicsItemSubscriptionEnum private constructor(
         @JvmField val OPT_OUT = CreateContactOptionsTopicsItemSubscriptionEnum("opt_out")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateContactOptionsTopicsItemSubscriptionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateContactOptionsTopicsItemSubscriptionEnum(value)
     }
 }
 
 data class CreateContactOptions(
-    /**
-     * Email address of the contact.
-     */
+    /** Email address of the contact. */
     val email: String,
-    /**
-     * First name of the contact.
-     */
+    /** First name of the contact. */
     @JsonProperty("first_name") val firstName: String? = null,
-    /**
-     * Last name of the contact.
-     */
+    /** Last name of the contact. */
     @JsonProperty("last_name") val lastName: String? = null,
     /**
-     * The Contact's global subscription status. If set to true, the contact will be unsubscribed from all Broadcasts.
+     * The Contact's global subscription status. If set to true, the contact will be unsubscribed
+     * from all Broadcasts.
      */
     val unsubscribed: Boolean? = null,
-    /**
-     * A map of custom property keys and values to create.
-     */
+    /** A map of custom property keys and values to create. */
     val properties: Map<String, Any?>? = null,
-    /**
-     * Array of segment IDs to add the contact to.
-     */
+    /** Array of segment IDs to add the contact to. */
     val segments: List<CreateContactOptionsSegmentsItem>? = null,
-    /**
-     * Array of topic subscriptions for the contact.
-     */
+    /** Array of topic subscriptions for the contact. */
     val topics: List<CreateContactOptionsTopicsItem>? = null,
-    /**
-     * Unique identifier of the audience to which the contact belongs.
-     */
-    @JsonProperty("audience_id") val audienceId: String? = null
+    /** Unique identifier of the audience to which the contact belongs. */
+    @JsonProperty("audience_id") val audienceId: String? = null,
 ) : SdkResource()
 
 data class CreateContactResponseSuccess(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Unique identifier for the created contact.
-     */
-    val id: String? = null
+    /** Unique identifier for the created contact. */
+    val id: String? = null,
 ) : SdkResource()
 
 data class GetContactImportResponseSuccess(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Unique identifier for the contact import.
-     */
+    /** Unique identifier for the contact import. */
     val id: String? = null,
-    /**
-     * Current status of the contact import.
-     */
+    /** Current status of the contact import. */
     val status: ContactImportStatusEnum? = null,
-    /**
-     * Timestamp indicating when the contact import was created.
-     */
+    /** Timestamp indicating when the contact import was created. */
     @JsonProperty("created_at") val createdAt: String? = null,
-    /**
-     * Timestamp indicating when the contact import completed.
-     */
+    /** Timestamp indicating when the contact import completed. */
     @JsonProperty("completed_at") val completedAt: String? = null,
-    val counts: ContactImportCounts? = null
+    val counts: ContactImportCounts? = null,
 ) : SdkResource()
 
 data class GetContactResponseSuccess(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Unique identifier for the contact.
-     */
+    /** Unique identifier for the contact. */
     val id: String? = null,
-    /**
-     * Email address of the contact.
-     */
+    /** Email address of the contact. */
     val email: String? = null,
-    /**
-     * First name of the contact.
-     */
+    /** First name of the contact. */
     @JsonProperty("first_name") val firstName: String? = null,
-    /**
-     * Last name of the contact.
-     */
+    /** Last name of the contact. */
     @JsonProperty("last_name") val lastName: String? = null,
-    /**
-     * Timestamp indicating when the contact was created.
-     */
+    /** Timestamp indicating when the contact was created. */
     @JsonProperty("created_at") val createdAt: String? = null,
-    /**
-     * Indicates if the contact is unsubscribed.
-     */
+    /** Indicates if the contact is unsubscribed. */
     val unsubscribed: Boolean? = null,
-    /**
-     * A map of custom property keys and values.
-     */
-    val properties: Map<String, Any>? = null
+    /** A map of custom property keys and values. */
+    val properties: Map<String, Any>? = null,
 ) : SdkResource()
 
 data class GetContactTopicsResponseSuccessDataItem(
-    /**
-     * Unique identifier for the topic.
-     */
+    /** Unique identifier for the topic. */
     val id: String? = null,
-    /**
-     * Name of the topic.
-     */
+    /** Name of the topic. */
     val name: String? = null,
-    /**
-     * Description of the topic.
-     */
+    /** Description of the topic. */
     val description: String? = null,
-    /**
-     * The subscription status for this topic.
-     */
-    val subscription: GetContactTopicsResponseSuccessDataItemSubscriptionEnum? = null
+    /** The subscription status for this topic. */
+    val subscription: GetContactTopicsResponseSuccessDataItemSubscriptionEnum? = null,
 ) : SdkResource()
 
-/**
- * The subscription status for this topic.
- */
-class GetContactTopicsResponseSuccessDataItemSubscriptionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The subscription status for this topic. */
+class GetContactTopicsResponseSuccessDataItemSubscriptionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetContactTopicsResponseSuccessDataItemSubscriptionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -330,158 +237,106 @@ class GetContactTopicsResponseSuccessDataItemSubscriptionEnum private constructo
         @JvmField val OPT_OUT = GetContactTopicsResponseSuccessDataItemSubscriptionEnum("opt_out")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetContactTopicsResponseSuccessDataItemSubscriptionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetContactTopicsResponseSuccessDataItemSubscriptionEnum(value)
     }
 }
 
 data class GetContactTopicsResponseSuccess(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Indicates if there are more results available.
-     */
+    /** Indicates if there are more results available. */
     @JsonProperty("has_more") val hasMore: Boolean? = null,
-    /**
-     * Array containing topic subscriptions for this contact.
-     */
-    val data: List<GetContactTopicsResponseSuccessDataItem>? = null
+    /** Array containing topic subscriptions for this contact. */
+    val data: List<GetContactTopicsResponseSuccessDataItem>? = null,
 ) : SdkResource()
 
 data class ListContactImportsResponseSuccess(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Indicates if there are more results available.
-     */
+    /** Indicates if there are more results available. */
     @JsonProperty("has_more") val hasMore: Boolean? = null,
-    /**
-     * Array containing contact imports.
-     */
-    val data: List<ContactImport>? = null
+    /** Array containing contact imports. */
+    val data: List<ContactImport>? = null,
 ) : SdkResource()
 
 data class ListContactSegmentsResponseSuccessDataItem(
-    /**
-     * Unique identifier for the segment.
-     */
+    /** Unique identifier for the segment. */
     val id: String? = null,
-    /**
-     * Name of the segment.
-     */
+    /** Name of the segment. */
     val name: String? = null,
-    /**
-     * Timestamp indicating when the contact was added to the segment.
-     */
-    @JsonProperty("created_at") val createdAt: String? = null
+    /** Timestamp indicating when the contact was added to the segment. */
+    @JsonProperty("created_at") val createdAt: String? = null,
 ) : SdkResource()
 
 data class ListContactSegmentsResponseSuccess(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Indicates if there are more results available.
-     */
+    /** Indicates if there are more results available. */
     @JsonProperty("has_more") val hasMore: Boolean? = null,
-    /**
-     * Array containing segment information for this contact.
-     */
-    val data: List<ListContactSegmentsResponseSuccessDataItem>? = null
+    /** Array containing segment information for this contact. */
+    val data: List<ListContactSegmentsResponseSuccessDataItem>? = null,
 ) : SdkResource()
 
 data class RemoveContactFromSegmentResponseSuccess(
-    /**
-     * The object type.
-     */
+    /** The object type. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * The ID of the contact.
-     */
+    /** The ID of the contact. */
     @JsonProperty("contact_id") val contactId: String? = null,
-    /**
-     * The ID of the segment.
-     */
+    /** The ID of the segment. */
     @JsonProperty("segment_id") val segmentId: String? = null,
-    /**
-     * Indicates whether the contact was successfully removed from the segment.
-     */
-    val deleted: Boolean? = null
+    /** Indicates whether the contact was successfully removed from the segment. */
+    val deleted: Boolean? = null,
 ) : SdkResource()
 
 data class RemoveContactResponseSuccess(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Unique identifier for the removed contact.
-     */
+    /** Unique identifier for the removed contact. */
     val id: String? = null,
-    /**
-     * Indicates whether the contact was successfully deleted.
-     */
-    val deleted: Boolean? = null
+    /** Indicates whether the contact was successfully deleted. */
+    val deleted: Boolean? = null,
 ) : SdkResource()
 
 data class UpdateContactOptions(
-    /**
-     * Email address of the contact.
-     */
+    /** Email address of the contact. */
     val email: String? = null,
-    /**
-     * First name of the contact.
-     */
+    /** First name of the contact. */
     @JsonProperty("first_name") val firstName: String? = null,
-    /**
-     * Last name of the contact.
-     */
+    /** Last name of the contact. */
     @JsonProperty("last_name") val lastName: String? = null,
     /**
-     * The Contact's global subscription status. If set to true, the contact will be unsubscribed from all Broadcasts.
+     * The Contact's global subscription status. If set to true, the contact will be unsubscribed
+     * from all Broadcasts.
      */
     val unsubscribed: Boolean? = null,
-    /**
-     * A map of custom property keys and values to update.
-     */
-    val properties: Map<String, Any?>? = null
+    /** A map of custom property keys and values to update. */
+    val properties: Map<String, Any?>? = null,
 ) : SdkResource()
 
 data class UpdateContactResponseSuccess(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Unique identifier for the updated contact.
-     */
-    val id: String? = null
+    /** Unique identifier for the updated contact. */
+    val id: String? = null,
 ) : SdkResource()
 
 data class UpdateContactTopicsOptionsTopicsItem(
-    /**
-     * The ID of the topic.
-     */
+    /** The ID of the topic. */
     val id: String? = null,
-    /**
-     * The subscription status (opt_in or opt_out).
-     */
-    val subscription: UpdateContactTopicsOptionsTopicsItemSubscriptionEnum? = null
+    /** The subscription status (opt_in or opt_out). */
+    val subscription: UpdateContactTopicsOptionsTopicsItemSubscriptionEnum? = null,
 ) : SdkResource()
 
-/**
- * The subscription status (opt_in or opt_out).
- */
-class UpdateContactTopicsOptionsTopicsItemSubscriptionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The subscription status (opt_in or opt_out). */
+class UpdateContactTopicsOptionsTopicsItemSubscriptionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateContactTopicsOptionsTopicsItemSubscriptionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -490,57 +345,51 @@ class UpdateContactTopicsOptionsTopicsItemSubscriptionEnum private constructor(
         @JvmField val OPT_OUT = UpdateContactTopicsOptionsTopicsItemSubscriptionEnum("opt_out")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateContactTopicsOptionsTopicsItemSubscriptionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateContactTopicsOptionsTopicsItemSubscriptionEnum(value)
     }
 }
 
-data class UpdateContactTopicsOptions(
-    val topics: List<UpdateContactTopicsOptionsTopicsItem>
-) : SdkResource()
+data class UpdateContactTopicsOptions(val topics: List<UpdateContactTopicsOptionsTopicsItem>) :
+    SdkResource()
 
 data class UpdateContactTopicsResponseSuccessTopicsItem(
-    /**
-     * The ID of the topic.
-     */
+    /** The ID of the topic. */
     val id: String? = null,
-    /**
-     * The subscription status.
-     */
-    val subscription: UpdateContactTopicsResponseSuccessTopicsItemSubscriptionEnum? = null
+    /** The subscription status. */
+    val subscription: UpdateContactTopicsResponseSuccessTopicsItemSubscriptionEnum? = null,
 ) : SdkResource()
 
-/**
- * The subscription status.
- */
-class UpdateContactTopicsResponseSuccessTopicsItemSubscriptionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The subscription status. */
+class UpdateContactTopicsResponseSuccessTopicsItemSubscriptionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateContactTopicsResponseSuccessTopicsItemSubscriptionEnum && value == other.value
+        other is UpdateContactTopicsResponseSuccessTopicsItemSubscriptionEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val OPT_IN = UpdateContactTopicsResponseSuccessTopicsItemSubscriptionEnum("opt_in")
-        @JvmField val OPT_OUT = UpdateContactTopicsResponseSuccessTopicsItemSubscriptionEnum("opt_out")
+        @JvmField
+        val OPT_IN = UpdateContactTopicsResponseSuccessTopicsItemSubscriptionEnum("opt_in")
+        @JvmField
+        val OPT_OUT = UpdateContactTopicsResponseSuccessTopicsItemSubscriptionEnum("opt_out")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateContactTopicsResponseSuccessTopicsItemSubscriptionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UpdateContactTopicsResponseSuccessTopicsItemSubscriptionEnum(value)
     }
 }
 
 data class UpdateContactTopicsResponseSuccess(
-    /**
-     * The object type.
-     */
+    /** The object type. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * The ID of the contact.
-     */
+    /** The ID of the contact. */
     @JsonProperty("contact_id") val contactId: String? = null,
-    /**
-     * Array of updated topic subscriptions.
-     */
-    val topics: List<UpdateContactTopicsResponseSuccessTopicsItem>? = null
+    /** Array of updated topic subscriptions. */
+    val topics: List<UpdateContactTopicsResponseSuccessTopicsItem>? = null,
 ) : SdkResource()

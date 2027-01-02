@@ -290,7 +290,9 @@ private val EVENT_READERS: Map<String, (JsonNode) -> WebhookEvent> =
             },
         "email.delivered" to
             {
-                WebhookEvent.EmailDelivered(SdkClient.mapper.treeToValue(it, EmailDeliveredEvent::class.java))
+                WebhookEvent.EmailDelivered(
+                    SdkClient.mapper.treeToValue(it, EmailDeliveredEvent::class.java)
+                )
             },
         "email.delivery_delayed" to
             {
@@ -300,47 +302,69 @@ private val EVENT_READERS: Map<String, (JsonNode) -> WebhookEvent> =
             },
         "email.bounced" to
             {
-                WebhookEvent.EmailBounced(SdkClient.mapper.treeToValue(it, EmailBouncedEvent::class.java))
+                WebhookEvent.EmailBounced(
+                    SdkClient.mapper.treeToValue(it, EmailBouncedEvent::class.java)
+                )
             },
         "email.complained" to
             {
-                WebhookEvent.EmailComplained(SdkClient.mapper.treeToValue(it, EmailComplainedEvent::class.java))
+                WebhookEvent.EmailComplained(
+                    SdkClient.mapper.treeToValue(it, EmailComplainedEvent::class.java)
+                )
             },
         "email.opened" to
             {
-                WebhookEvent.EmailOpened(SdkClient.mapper.treeToValue(it, EmailOpenedEvent::class.java))
+                WebhookEvent.EmailOpened(
+                    SdkClient.mapper.treeToValue(it, EmailOpenedEvent::class.java)
+                )
             },
         "email.clicked" to
             {
-                WebhookEvent.EmailClicked(SdkClient.mapper.treeToValue(it, EmailClickedEvent::class.java))
+                WebhookEvent.EmailClicked(
+                    SdkClient.mapper.treeToValue(it, EmailClickedEvent::class.java)
+                )
             },
         "email.failed" to
             {
-                WebhookEvent.EmailFailed(SdkClient.mapper.treeToValue(it, EmailFailedEvent::class.java))
+                WebhookEvent.EmailFailed(
+                    SdkClient.mapper.treeToValue(it, EmailFailedEvent::class.java)
+                )
             },
         "email.scheduled" to
             {
-                WebhookEvent.EmailScheduled(SdkClient.mapper.treeToValue(it, EmailScheduledEvent::class.java))
+                WebhookEvent.EmailScheduled(
+                    SdkClient.mapper.treeToValue(it, EmailScheduledEvent::class.java)
+                )
             },
         "email.suppressed" to
             {
-                WebhookEvent.EmailSuppressed(SdkClient.mapper.treeToValue(it, EmailSuppressedEvent::class.java))
+                WebhookEvent.EmailSuppressed(
+                    SdkClient.mapper.treeToValue(it, EmailSuppressedEvent::class.java)
+                )
             },
         "email.received" to
             {
-                WebhookEvent.EmailReceived(SdkClient.mapper.treeToValue(it, EmailReceivedEvent::class.java))
+                WebhookEvent.EmailReceived(
+                    SdkClient.mapper.treeToValue(it, EmailReceivedEvent::class.java)
+                )
             },
         "contact.created" to
             {
-                WebhookEvent.ContactCreated(SdkClient.mapper.treeToValue(it, ContactCreatedEvent::class.java))
+                WebhookEvent.ContactCreated(
+                    SdkClient.mapper.treeToValue(it, ContactCreatedEvent::class.java)
+                )
             },
         "contact.updated" to
             {
-                WebhookEvent.ContactUpdated(SdkClient.mapper.treeToValue(it, ContactUpdatedEvent::class.java))
+                WebhookEvent.ContactUpdated(
+                    SdkClient.mapper.treeToValue(it, ContactUpdatedEvent::class.java)
+                )
             },
         "contact.deleted" to
             {
-                WebhookEvent.ContactDeleted(SdkClient.mapper.treeToValue(it, ContactDeletedEvent::class.java))
+                WebhookEvent.ContactDeleted(
+                    SdkClient.mapper.treeToValue(it, ContactDeletedEvent::class.java)
+                )
             },
         "contact.topics.updated" to
             {
@@ -350,59 +374,87 @@ private val EVENT_READERS: Map<String, (JsonNode) -> WebhookEvent> =
             },
         "domain.created" to
             {
-                WebhookEvent.DomainCreated(SdkClient.mapper.treeToValue(it, DomainCreatedEvent::class.java))
+                WebhookEvent.DomainCreated(
+                    SdkClient.mapper.treeToValue(it, DomainCreatedEvent::class.java)
+                )
             },
         "domain.updated" to
             {
-                WebhookEvent.DomainUpdated(SdkClient.mapper.treeToValue(it, DomainUpdatedEvent::class.java))
+                WebhookEvent.DomainUpdated(
+                    SdkClient.mapper.treeToValue(it, DomainUpdatedEvent::class.java)
+                )
             },
         "domain.deleted" to
             {
-                WebhookEvent.DomainDeleted(SdkClient.mapper.treeToValue(it, DomainDeletedEvent::class.java))
+                WebhookEvent.DomainDeleted(
+                    SdkClient.mapper.treeToValue(it, DomainDeletedEvent::class.java)
+                )
             },
         "suppression.added" to
             {
-                WebhookEvent.SuppressionAdded(SdkClient.mapper.treeToValue(it, SuppressionAddedEvent::class.java))
+                WebhookEvent.SuppressionAdded(
+                    SdkClient.mapper.treeToValue(it, SuppressionAddedEvent::class.java)
+                )
             },
         "suppression.removed" to
             {
-                WebhookEvent.SuppressionRemoved(SdkClient.mapper.treeToValue(it, SuppressionRemovedEvent::class.java))
+                WebhookEvent.SuppressionRemoved(
+                    SdkClient.mapper.treeToValue(it, SuppressionRemovedEvent::class.java)
+                )
             },
         "topic.created" to
             {
-                WebhookEvent.TopicCreated(SdkClient.mapper.treeToValue(it, TopicCreatedEvent::class.java))
+                WebhookEvent.TopicCreated(
+                    SdkClient.mapper.treeToValue(it, TopicCreatedEvent::class.java)
+                )
             },
         "topic.updated" to
             {
-                WebhookEvent.TopicUpdated(SdkClient.mapper.treeToValue(it, TopicUpdatedEvent::class.java))
+                WebhookEvent.TopicUpdated(
+                    SdkClient.mapper.treeToValue(it, TopicUpdatedEvent::class.java)
+                )
             },
         "topic.deleted" to
             {
-                WebhookEvent.TopicDeleted(SdkClient.mapper.treeToValue(it, TopicDeletedEvent::class.java))
+                WebhookEvent.TopicDeleted(
+                    SdkClient.mapper.treeToValue(it, TopicDeletedEvent::class.java)
+                )
             },
         "inbox.created" to
             {
-                WebhookEvent.InboxCreated(SdkClient.mapper.treeToValue(it, InboxCreatedEvent::class.java))
+                WebhookEvent.InboxCreated(
+                    SdkClient.mapper.treeToValue(it, InboxCreatedEvent::class.java)
+                )
             },
         "inbox.updated" to
             {
-                WebhookEvent.InboxUpdated(SdkClient.mapper.treeToValue(it, InboxUpdatedEvent::class.java))
+                WebhookEvent.InboxUpdated(
+                    SdkClient.mapper.treeToValue(it, InboxUpdatedEvent::class.java)
+                )
             },
         "inbox.deleted" to
             {
-                WebhookEvent.InboxDeleted(SdkClient.mapper.treeToValue(it, InboxDeletedEvent::class.java))
+                WebhookEvent.InboxDeleted(
+                    SdkClient.mapper.treeToValue(it, InboxDeletedEvent::class.java)
+                )
             },
         "inbox.thread.created" to
             {
-                WebhookEvent.InboxThreadCreated(SdkClient.mapper.treeToValue(it, InboxThreadCreatedEvent::class.java))
+                WebhookEvent.InboxThreadCreated(
+                    SdkClient.mapper.treeToValue(it, InboxThreadCreatedEvent::class.java)
+                )
             },
         "inbox.email.received" to
             {
-                WebhookEvent.InboxEmailReceived(SdkClient.mapper.treeToValue(it, InboxEmailReceivedEvent::class.java))
+                WebhookEvent.InboxEmailReceived(
+                    SdkClient.mapper.treeToValue(it, InboxEmailReceivedEvent::class.java)
+                )
             },
         "inbox.email.sent" to
             {
-                WebhookEvent.InboxEmailSent(SdkClient.mapper.treeToValue(it, InboxEmailSentEvent::class.java))
+                WebhookEvent.InboxEmailSent(
+                    SdkClient.mapper.treeToValue(it, InboxEmailSentEvent::class.java)
+                )
             },
         "inbox.thread.folder.updated" to
             {
@@ -412,7 +464,9 @@ private val EVENT_READERS: Map<String, (JsonNode) -> WebhookEvent> =
             },
         "inbox.thread.assigned" to
             {
-                WebhookEvent.InboxThreadAssigned(SdkClient.mapper.treeToValue(it, InboxThreadAssignedEvent::class.java))
+                WebhookEvent.InboxThreadAssigned(
+                    SdkClient.mapper.treeToValue(it, InboxThreadAssignedEvent::class.java)
+                )
             },
         "inbox.thread.unassigned" to
             {
@@ -428,19 +482,27 @@ private val EVENT_READERS: Map<String, (JsonNode) -> WebhookEvent> =
             },
         "inbox.draft.created" to
             {
-                WebhookEvent.InboxDraftCreated(SdkClient.mapper.treeToValue(it, InboxDraftCreatedEvent::class.java))
+                WebhookEvent.InboxDraftCreated(
+                    SdkClient.mapper.treeToValue(it, InboxDraftCreatedEvent::class.java)
+                )
             },
         "inbox.draft.updated" to
             {
-                WebhookEvent.InboxDraftUpdated(SdkClient.mapper.treeToValue(it, InboxDraftUpdatedEvent::class.java))
+                WebhookEvent.InboxDraftUpdated(
+                    SdkClient.mapper.treeToValue(it, InboxDraftUpdatedEvent::class.java)
+                )
             },
         "inbox.draft.sent" to
             {
-                WebhookEvent.InboxDraftSent(SdkClient.mapper.treeToValue(it, InboxDraftSentEvent::class.java))
+                WebhookEvent.InboxDraftSent(
+                    SdkClient.mapper.treeToValue(it, InboxDraftSentEvent::class.java)
+                )
             },
         "inbox.draft.deleted" to
             {
-                WebhookEvent.InboxDraftDeleted(SdkClient.mapper.treeToValue(it, InboxDraftDeletedEvent::class.java))
+                WebhookEvent.InboxDraftDeleted(
+                    SdkClient.mapper.treeToValue(it, InboxDraftDeletedEvent::class.java)
+                )
             },
     )
 

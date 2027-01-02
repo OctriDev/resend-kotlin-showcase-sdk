@@ -14,27 +14,30 @@ import dev.octri.showcase.resend.models.UpdateInboxAgentResponseSuccess
 
 internal object InboxesGetAgentOperation {
     /**
-     * Retrieves the agent settings for an inbox. An inbox without a configured agent has null `instructions` and `tone`
-     * values and an empty `enabled_actions` array.
+     * Retrieves the agent settings for an inbox. An inbox without a configured agent has null
+     * `instructions` and `tone` values and an empty `enabled_actions` array.
      *
-     * Returns the agent settings of the inbox. An inbox without a configured agent returns empty settings:
-     * `instructions` and `tone` are null and `enabled_actions` is an empty array.
+     * Returns the agent settings of the inbox. An inbox without a configured agent returns empty
+     * settings: `instructions` and `tone` are null and `enabled_actions` is an empty array.
      *
      * @param inboxId The Inbox ID. An email address is not accepted.
      */
     suspend fun inboxesGetAgent(
         clientConfig: ClientConfig,
         inboxId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): InboxAgent {
         return inboxesGetAgentWithRawResponse(clientConfig, inboxId, options).data
     }
 
-    /** [inboxesGetAgent], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [inboxesGetAgent], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun inboxesGetAgentWithRawResponse(
         clientConfig: ClientConfig,
         inboxId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<InboxAgent> {
         Validation.validateUuid("inbox_id", inboxId)
 
@@ -44,7 +47,7 @@ internal object InboxesGetAgentOperation {
                 "/inboxes/${SdkClient.encodePathSegment(inboxId, name = "inbox_id")}/agent",
                 config = clientConfig,
                 operationId = "inboxesGetAgent",
-                options = options
+                options = options,
             )
         )
     }
@@ -52,19 +55,20 @@ internal object InboxesGetAgentOperation {
 
 internal object InboxesUpdateAgentOperation {
     /**
-     * Updates the agent settings for an inbox, creating an agent if one is not configured. Provide at least one of
-     * `instructions`, `tone`, or `enabled_actions`; omitted fields keep their current values.
+     * Updates the agent settings for an inbox, creating an agent if one is not configured. Provide
+     * at least one of `instructions`, `tone`, or `enabled_actions`; omitted fields keep their
+     * current values.
      *
-     * Updates the agent settings of the inbox. The agent is created when the inbox has none. Omitted fields keep their
-     * current value.
+     * Updates the agent settings of the inbox. The agent is created when the inbox has none.
+     * Omitted fields keep their current value.
      *
      * @param inboxId The Inbox ID. An email address is not accepted.
-     * @param instructions Instructions the agent follows when it handles the threads
-     *   of the inbox. Max 4000 characters. Leading and trailing whitespace is trimmed,
-     *   and the trimmed value must not be empty. Send null to clear the instructions.
+     * @param instructions Instructions the agent follows when it handles the threads of the inbox.
+     *   Max 4000 characters. Leading and trailing whitespace is trimmed, and the trimmed value must
+     *   not be empty. Send null to clear the instructions.
      * @param tone The tone the agent writes in. Send null to clear the tone.
-     * @param enabledActions The actions the agent can take. Replaces the whole set.
-     *   Duplicates are removed. Send an empty array to disable all actions.
+     * @param enabledActions The actions the agent can take. Replaces the whole set. Duplicates are
+     *   removed. Send an empty array to disable all actions.
      */
     suspend fun inboxesUpdateAgent(
         clientConfig: ClientConfig,
@@ -72,31 +76,39 @@ internal object InboxesUpdateAgentOperation {
         instructions: String? = null,
         tone: String? = null,
         enabledActions: List<UpdateInboxAgentOptionsEnabledActionsItemEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateInboxAgentResponseSuccess {
         return inboxesUpdateAgentWithRawResponse(
-            clientConfig,
-            inboxId,
-            instructions,
-            tone,
-            enabledActions,
-            options
-        ).data
+                clientConfig,
+                inboxId,
+                instructions,
+                tone,
+                enabledActions,
+                options,
+            )
+            .data
     }
 
-    /** [inboxesUpdateAgent], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [inboxesUpdateAgent], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun inboxesUpdateAgentWithRawResponse(
         clientConfig: ClientConfig,
         inboxId: String,
         instructions: String? = null,
         tone: String? = null,
         enabledActions: List<UpdateInboxAgentOptionsEnabledActionsItemEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateInboxAgentResponseSuccess> {
         Validation.validateUuid("inbox_id", inboxId)
 
         if (instructions != null) {
-            Validation.validateLength("instructions", instructions, Validation.LengthOpts(min = 1, max = 4000))
+            Validation.validateLength(
+                "instructions",
+                instructions,
+                Validation.LengthOpts(min = 1, max = 4000),
+            )
         }
 
         return SdkClient.request<UpdateInboxAgentResponseSuccess>(
@@ -104,13 +116,14 @@ internal object InboxesUpdateAgentOperation {
                 "PATCH",
                 "/inboxes/${SdkClient.encodePathSegment(inboxId, name = "inbox_id")}/agent",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "instructions" to SdkClient.omitIfNull(instructions),
-                    "tone" to SdkClient.omitIfNull(tone),
-                    "enabled_actions" to SdkClient.omitIfNull(enabledActions)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "instructions" to SdkClient.omitIfNull(instructions),
+                        "tone" to SdkClient.omitIfNull(tone),
+                        "enabled_actions" to SdkClient.omitIfNull(enabledActions),
+                    ),
                 operationId = "inboxesUpdateAgent",
-                options = options
+                options = options,
             )
         )
     }

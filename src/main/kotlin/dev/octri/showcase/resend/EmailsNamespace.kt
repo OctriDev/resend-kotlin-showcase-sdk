@@ -24,8 +24,9 @@ import kotlinx.coroutines.flow.Flow
 
 class EmailsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Sends an email to one or more recipients. Supply `from`, `to`, and `subject`; use either message content in
-     * `html` or `text`, or a published `template`. A successful response includes the sent email's identifier.
+     * Sends an email to one or more recipients. Supply `from`, `to`, and `subject`; use either
+     * message content in `html` or `text`, or a published `template`. A successful response
+     * includes the sent email's identifier.
      */
     suspend fun send(
         from: String,
@@ -43,7 +44,7 @@ class EmailsNamespace(private val clientConfig: ClientConfig) {
         attachments: List<Attachment>? = null,
         tags: List<Tag>? = null,
         topicId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SendEmailResponse {
         return dev.octri.showcase.resend.methods.Emails.emailsSend(
             clientConfig,
@@ -62,103 +63,138 @@ class EmailsNamespace(private val clientConfig: ClientConfig) {
             attachments,
             tags,
             topicId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists emails with cursor-based pagination. Use `limit` to control the number of results and `after` or `before`
-     * to choose a pagination cursor.
+     * Lists emails with cursor-based pagination. Use `limit` to control the number of results and
+     * `after` or `before` to choose a pagination cursor.
      */
     suspend fun list(
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListEmailsResponse {
-        return dev.octri.showcase.resend.methods.Emails.emailsList(clientConfig, limit, after, before, options)
+        return dev.octri.showcase.resend.methods.Emails.emailsList(
+            clientConfig,
+            limit,
+            after,
+            before,
+            options,
+        )
     }
 
     /**
-     * Lists emails with cursor-based pagination. Use `limit` to control the number of results and `after` or `before`
-     * to choose a pagination cursor.
+     * Lists emails with cursor-based pagination. Use `limit` to control the number of results and
+     * `after` or `before` to choose a pagination cursor.
      */
     fun listPaginated(
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Email> {
-        return dev.octri.showcase.resend.methods.Emails.emailsListPaginated(clientConfig, limit, after, before, options)
+        return dev.octri.showcase.resend.methods.Emails.emailsListPaginated(
+            clientConfig,
+            limit,
+            after,
+            before,
+            options,
+        )
     }
 
     /**
-     * Lists emails with cursor-based pagination. Use `limit` to control the number of results and `after` or `before`
-     * to choose a pagination cursor.
+     * Lists emails with cursor-based pagination. Use `limit` to control the number of results and
+     * `after` or `before` to choose a pagination cursor.
      */
     fun listPages(
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListEmailsResponse, Email>> {
-        return dev.octri.showcase.resend.methods.Emails.emailsListPages(clientConfig, limit, after, before, options)
+        return dev.octri.showcase.resend.methods.Emails.emailsListPages(
+            clientConfig,
+            limit,
+            after,
+            before,
+            options,
+        )
     }
 
     /**
-     * Retrieves a single email by its identifier. Use `email_id` to select the email whose message details and latest
-     * delivery event you want to inspect.
+     * Retrieves a single email by its identifier. Use `email_id` to select the email whose message
+     * details and latest delivery event you want to inspect.
      */
     suspend fun get(emailId: String, options: RequestOptions? = null): Email {
         return dev.octri.showcase.resend.methods.Emails.emailsGet(clientConfig, emailId, options)
     }
 
     /**
-     * Updates the scheduled send time for a single email. Use `email_id` to identify the email whose schedule you want
-     * to change; the response contains its scheduled time.
+     * Updates the scheduled send time for a single email. Use `email_id` to identify the email
+     * whose schedule you want to change; the response contains its scheduled time.
      */
     suspend fun update(emailId: String, options: RequestOptions? = null): UpdateEmailOptions {
         return dev.octri.showcase.resend.methods.Emails.emailsUpdate(clientConfig, emailId, options)
     }
 
     /**
-     * Cancels the scheduled send of an email. Use `email_id` to identify the email whose scheduled delivery you want to
-     * cancel; the response includes the email's current details and latest event.
+     * Cancels the scheduled send of an email. Use `email_id` to identify the email whose scheduled
+     * delivery you want to cancel; the response includes the email's current details and latest
+     * event.
      */
     suspend fun cancel(emailId: String, options: RequestOptions? = null): Email {
         return dev.octri.showcase.resend.methods.Emails.emailsCancel(clientConfig, emailId, options)
     }
 
     /**
-     * Creates a shareable link for a sent or received email. Use `email_id` to select the email and optionally set
-     * `expires_in` to a duration of up to 48 hours; the default is 48 hours.
+     * Creates a shareable link for a sent or received email. Use `email_id` to select the email and
+     * optionally set `expires_in` to a duration of up to 48 hours; the default is 48 hours.
      */
-    suspend fun share(emailId: String, expiresIn: String? = null, options: RequestOptions? = null): ShareEmailResponse {
-        return dev.octri.showcase.resend.methods.Emails.emailsShare(clientConfig, emailId, expiresIn, options)
+    suspend fun share(
+        emailId: String,
+        expiresIn: String? = null,
+        options: RequestOptions? = null,
+    ): ShareEmailResponse {
+        return dev.octri.showcase.resend.methods.Emails.emailsShare(
+            clientConfig,
+            emailId,
+            expiresIn,
+            options,
+        )
     }
 
     /**
-     * Submits a batch of email messages for sending, with up to 100 emails in the batch. Each message requires `from`,
-     * `to`, and `subject`; the response includes an ID for each submitted email.
+     * Submits a batch of email messages for sending, with up to 100 emails in the batch. Each
+     * message requires `from`, `to`, and `subject`; the response includes an ID for each submitted
+     * email.
      */
     suspend fun sendBatch(
         idempotencyKey: String? = null,
         body: List<SendEmailRequest>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateBatchEmailsResponse {
-        return dev.octri.showcase.resend.methods.Emails.emailsSendBatch(clientConfig, idempotencyKey, body, options)
+        return dev.octri.showcase.resend.methods.Emails.emailsSendBatch(
+            clientConfig,
+            idempotencyKey,
+            body,
+            options,
+        )
     }
 
     /**
-     * Lists the attachments for a sent email. Use `email_id` to select the email and `after` or `before` to paginate
-     * through its attachments; these cursor parameters cannot be used together.
+     * Lists the attachments for a sent email. Use `email_id` to select the email and `after` or
+     * `before` to paginate through its attachments; these cursor parameters cannot be used
+     * together.
      */
     suspend fun listAttachments(
         emailId: String,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListAttachmentsResponse {
         return dev.octri.showcase.resend.methods.Emails.emailsListAttachments(
             clientConfig,
@@ -166,20 +202,21 @@ class EmailsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the attachments for a sent email. Use `email_id` to select the email and `after` or `before` to paginate
-     * through its attachments; these cursor parameters cannot be used together.
+     * Lists the attachments for a sent email. Use `email_id` to select the email and `after` or
+     * `before` to paginate through its attachments; these cursor parameters cannot be used
+     * together.
      */
     fun listAttachmentsPaginated(
         emailId: String,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListAttachmentsResponseDataItem> {
         return dev.octri.showcase.resend.methods.Emails.emailsListAttachmentsPaginated(
             clientConfig,
@@ -187,20 +224,21 @@ class EmailsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the attachments for a sent email. Use `email_id` to select the email and `after` or `before` to paginate
-     * through its attachments; these cursor parameters cannot be used together.
+     * Lists the attachments for a sent email. Use `email_id` to select the email and `after` or
+     * `before` to paginate through its attachments; these cursor parameters cannot be used
+     * together.
      */
     fun listAttachmentsPages(
         emailId: String,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListAttachmentsResponse, ListAttachmentsResponseDataItem>> {
         return dev.octri.showcase.resend.methods.Emails.emailsListAttachmentsPages(
             clientConfig,
@@ -208,30 +246,32 @@ class EmailsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a single attachment for a sent email. Use `email_id` and `attachment_id` to identify the email and
-     * attachment; the response includes a signed download URL and its expiration time.
+     * Retrieves a single attachment for a sent email. Use `email_id` and `attachment_id` to
+     * identify the email and attachment; the response includes a signed download URL and its
+     * expiration time.
      */
     suspend fun getAttachment(
         emailId: String,
         attachmentId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RetrievedAttachment {
         return dev.octri.showcase.resend.methods.Emails.emailsGetAttachment(
             clientConfig,
             emailId,
             attachmentId,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves account-level email metrics for a date range, optionally broken down by dimensions. Use `metrics` and
-     * `dimensions` to choose the returned measures and breakdowns, and use the ID filters to restrict the data.
+     * Retrieves account-level email metrics for a date range, optionally broken down by dimensions.
+     * Use `metrics` and `dimensions` to choose the returned measures and breakdowns, and use the ID
+     * filters to restrict the data.
      */
     suspend fun getMetrics(
         startDate: String? = null,
@@ -243,7 +283,7 @@ class EmailsNamespace(private val clientConfig: ClientConfig) {
         domainId: List<String>? = null,
         emailId: List<String>? = null,
         broadcastId: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetEmailsMetricsResponse {
         return dev.octri.showcase.resend.methods.Emails.getMetrics(
             clientConfig,
@@ -256,18 +296,24 @@ class EmailsNamespace(private val clientConfig: ClientConfig) {
             domainId,
             emailId,
             broadcastId,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [EmailsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [EmailsNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Sends an email to one or more recipients. Supply `from`, `to`, and `subject`; use either message content in
-         * `html` or `text`, or a published `template`. A successful response includes the sent email's identifier.
+         * Sends an email to one or more recipients. Supply `from`, `to`, and `subject`; use either
+         * message content in `html` or `text`, or a published `template`. A successful response
+         * includes the sent email's identifier.
          */
         suspend fun send(
             from: String,
@@ -285,7 +331,7 @@ class EmailsNamespace(private val clientConfig: ClientConfig) {
             attachments: List<Attachment>? = null,
             tags: List<Tag>? = null,
             topicId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SendEmailResponse> {
             return dev.octri.showcase.resend.methods.Emails.emailsSendWithRawResponse(
                 clientConfig,
@@ -304,97 +350,115 @@ class EmailsNamespace(private val clientConfig: ClientConfig) {
                 attachments,
                 tags,
                 topicId,
-                options
+                options,
             )
         }
 
         /**
-         * Lists emails with cursor-based pagination. Use `limit` to control the number of results and `after` or
-         * `before` to choose a pagination cursor.
+         * Lists emails with cursor-based pagination. Use `limit` to control the number of results
+         * and `after` or `before` to choose a pagination cursor.
          */
         suspend fun list(
             limit: Long? = null,
             after: String? = null,
             before: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListEmailsResponse> {
             return dev.octri.showcase.resend.methods.Emails.emailsListWithRawResponse(
                 clientConfig,
                 limit,
                 after,
                 before,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a single email by its identifier. Use `email_id` to select the email whose message details and
-         * latest delivery event you want to inspect.
+         * Retrieves a single email by its identifier. Use `email_id` to select the email whose
+         * message details and latest delivery event you want to inspect.
          */
         suspend fun get(emailId: String, options: RequestOptions? = null): SdkResponse<Email> {
-            return dev.octri.showcase.resend.methods.Emails.emailsGetWithRawResponse(clientConfig, emailId, options)
+            return dev.octri.showcase.resend.methods.Emails.emailsGetWithRawResponse(
+                clientConfig,
+                emailId,
+                options,
+            )
         }
 
         /**
-         * Updates the scheduled send time for a single email. Use `email_id` to identify the email whose schedule you
-         * want to change; the response contains its scheduled time.
+         * Updates the scheduled send time for a single email. Use `email_id` to identify the email
+         * whose schedule you want to change; the response contains its scheduled time.
          */
-        suspend fun update(emailId: String, options: RequestOptions? = null): SdkResponse<UpdateEmailOptions> {
-            return dev.octri.showcase.resend.methods.Emails.emailsUpdateWithRawResponse(clientConfig, emailId, options)
+        suspend fun update(
+            emailId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<UpdateEmailOptions> {
+            return dev.octri.showcase.resend.methods.Emails.emailsUpdateWithRawResponse(
+                clientConfig,
+                emailId,
+                options,
+            )
         }
 
         /**
-         * Cancels the scheduled send of an email. Use `email_id` to identify the email whose scheduled delivery you
-         * want to cancel; the response includes the email's current details and latest event.
+         * Cancels the scheduled send of an email. Use `email_id` to identify the email whose
+         * scheduled delivery you want to cancel; the response includes the email's current details
+         * and latest event.
          */
         suspend fun cancel(emailId: String, options: RequestOptions? = null): SdkResponse<Email> {
-            return dev.octri.showcase.resend.methods.Emails.emailsCancelWithRawResponse(clientConfig, emailId, options)
+            return dev.octri.showcase.resend.methods.Emails.emailsCancelWithRawResponse(
+                clientConfig,
+                emailId,
+                options,
+            )
         }
 
         /**
-         * Creates a shareable link for a sent or received email. Use `email_id` to select the email and optionally set
-         * `expires_in` to a duration of up to 48 hours; the default is 48 hours.
+         * Creates a shareable link for a sent or received email. Use `email_id` to select the email
+         * and optionally set `expires_in` to a duration of up to 48 hours; the default is 48 hours.
          */
         suspend fun share(
             emailId: String,
             expiresIn: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ShareEmailResponse> {
             return dev.octri.showcase.resend.methods.Emails.emailsShareWithRawResponse(
                 clientConfig,
                 emailId,
                 expiresIn,
-                options
+                options,
             )
         }
 
         /**
-         * Submits a batch of email messages for sending, with up to 100 emails in the batch. Each message requires
-         * `from`, `to`, and `subject`; the response includes an ID for each submitted email.
+         * Submits a batch of email messages for sending, with up to 100 emails in the batch. Each
+         * message requires `from`, `to`, and `subject`; the response includes an ID for each
+         * submitted email.
          */
         suspend fun sendBatch(
             idempotencyKey: String? = null,
             body: List<SendEmailRequest>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CreateBatchEmailsResponse> {
             return dev.octri.showcase.resend.methods.Emails.emailsSendBatchWithRawResponse(
                 clientConfig,
                 idempotencyKey,
                 body,
-                options
+                options,
             )
         }
 
         /**
-         * Lists the attachments for a sent email. Use `email_id` to select the email and `after` or `before` to
-         * paginate through its attachments; these cursor parameters cannot be used together.
+         * Lists the attachments for a sent email. Use `email_id` to select the email and `after` or
+         * `before` to paginate through its attachments; these cursor parameters cannot be used
+         * together.
          */
         suspend fun listAttachments(
             emailId: String,
             limit: Long? = null,
             after: String? = null,
             before: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListAttachmentsResponse> {
             return dev.octri.showcase.resend.methods.Emails.emailsListAttachmentsWithRawResponse(
                 clientConfig,
@@ -402,30 +466,32 @@ class EmailsNamespace(private val clientConfig: ClientConfig) {
                 limit,
                 after,
                 before,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a single attachment for a sent email. Use `email_id` and `attachment_id` to identify the email and
-         * attachment; the response includes a signed download URL and its expiration time.
+         * Retrieves a single attachment for a sent email. Use `email_id` and `attachment_id` to
+         * identify the email and attachment; the response includes a signed download URL and its
+         * expiration time.
          */
         suspend fun getAttachment(
             emailId: String,
             attachmentId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RetrievedAttachment> {
             return dev.octri.showcase.resend.methods.Emails.emailsGetAttachmentWithRawResponse(
                 clientConfig,
                 emailId,
                 attachmentId,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves account-level email metrics for a date range, optionally broken down by dimensions. Use `metrics`
-         * and `dimensions` to choose the returned measures and breakdowns, and use the ID filters to restrict the data.
+         * Retrieves account-level email metrics for a date range, optionally broken down by
+         * dimensions. Use `metrics` and `dimensions` to choose the returned measures and
+         * breakdowns, and use the ID filters to restrict the data.
          */
         suspend fun getMetrics(
             startDate: String? = null,
@@ -437,7 +503,7 @@ class EmailsNamespace(private val clientConfig: ClientConfig) {
             domainId: List<String>? = null,
             emailId: List<String>? = null,
             broadcastId: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GetEmailsMetricsResponse> {
             return dev.octri.showcase.resend.methods.Emails.getMetricsWithRawResponse(
                 clientConfig,
@@ -450,9 +516,8 @@ class EmailsNamespace(private val clientConfig: ClientConfig) {
                 domainId,
                 emailId,
                 broadcastId,
-                options
+                options,
             )
         }
-
     }
 }

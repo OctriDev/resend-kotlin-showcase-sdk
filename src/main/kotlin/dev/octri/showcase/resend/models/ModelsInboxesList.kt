@@ -9,100 +9,62 @@ import dev.octri.showcase.resend.SdkResource
 import java.time.OffsetDateTime
 
 data class ListInboxDraftsResponseSuccess(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String,
-    /**
-     * Indicates if there are more results available.
-     */
+    /** Indicates if there are more results available. */
     @JsonProperty("has_more") val hasMore: Boolean,
-    /**
-     * The unsent drafts on this page, most recently updated first.
-     */
-    val data: List<InboxDraftListItem>
+    /** The unsent drafts on this page, most recently updated first. */
+    val data: List<InboxDraftListItem>,
 ) : SdkResource()
 
 data class ListInboxesResponseSuccessDataItem(
-    /**
-     * The ID of the inbox.
-     */
+    /** The ID of the inbox. */
     val id: String,
-    /**
-     * Internal name for the inbox. Recipients do not see it.
-     */
+    /** Internal name for the inbox. Recipients do not see it. */
     @get:JsonInclude val name: String?,
-    /**
-     * The address of the inbox.
-     */
+    /** The address of the inbox. */
     @JsonProperty("email_address") val emailAddress: String,
-    /**
-     * The name recipients see when mail is sent from this inbox. `null` when not set.
-     */
+    /** The name recipients see when mail is sent from this inbox. `null` when not set. */
     @get:JsonInclude @JsonProperty("from_name") val fromName: String?,
-    /**
-     * The number of unread threads in the Inbox folder.
-     */
+    /** The number of unread threads in the Inbox folder. */
     val unread: Long,
     /**
-     * ISO 8601 timestamp of the newest received email in the Inbox folder. `null` when the folder has no received
-     * email.
+     * ISO 8601 timestamp of the newest received email in the Inbox folder. `null` when the folder
+     * has no received email.
      */
-    @get:JsonInclude @JsonProperty("last_received") val lastReceived: OffsetDateTime?
+    @get:JsonInclude @JsonProperty("last_received") val lastReceived: OffsetDateTime?,
 ) : SdkResource()
 
 data class ListInboxesResponseSuccess(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String,
-    /**
-     * Indicates if there are more results available.
-     */
+    /** Indicates if there are more results available. */
     @JsonProperty("has_more") val hasMore: Boolean,
-    /**
-     * Array containing inbox information.
-     */
-    val data: List<ListInboxesResponseSuccessDataItem>
+    /** Array containing inbox information. */
+    val data: List<ListInboxesResponseSuccessDataItem>,
 ) : SdkResource()
 
 data class ListInboxLabelsResponseSuccess(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String,
-    /**
-     * The labels on the inbox, oldest first.
-     */
-    val data: List<InboxLabel>
+    /** The labels on the inbox, oldest first. */
+    val data: List<InboxLabel>,
 ) : SdkResource()
 
 data class ListInboxThreadEmailsResponseSuccess(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String,
-    /**
-     * Indicates if there are more results available.
-     */
+    /** Indicates if there are more results available. */
     @JsonProperty("has_more") val hasMore: Boolean,
-    /**
-     * The messages of the thread on this page, oldest first.
-     */
-    val data: List<InboxThreadEmail>
+    /** The messages of the thread on this page, oldest first. */
+    val data: List<InboxThreadEmail>,
 ) : SdkResource()
 
 data class ListInboxThreadsResponseSuccess(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String,
-    /**
-     * Indicates if there are more results available.
-     */
+    /** Indicates if there are more results available. */
     @JsonProperty("has_more") val hasMore: Boolean,
-    /**
-     * The matching threads, most recently active first.
-     */
-    val data: List<InboxThread>
+    /** The matching threads, most recently active first. */
+    val data: List<InboxThread>,
 ) : SdkResource()

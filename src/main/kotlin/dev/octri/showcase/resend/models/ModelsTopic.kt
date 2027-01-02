@@ -11,20 +11,14 @@ import dev.octri.showcase.resend.SdkResource
 import java.time.OffsetDateTime
 
 data class TopicCreatedEvent(
-    /**
-     * The event type.
-     */
+    /** The event type. */
     val type: TopicCreatedEventTypeEnum,
-    /**
-     * Timestamp when the event was emitted.
-     */
+    /** Timestamp when the event was emitted. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    val data: TopicEventData
+    val data: TopicEventData,
 ) : SdkResource()
 
-/**
- * The event type.
- */
+/** The event type. */
 enum class TopicCreatedEventTypeEnum(@JsonValue val value: String) {
     TOPIC_CREATED("topic.created");
 
@@ -33,26 +27,21 @@ enum class TopicCreatedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class TopicDeletedEvent(
-    /**
-     * The event type.
-     */
+    /** The event type. */
     val type: TopicDeletedEventTypeEnum,
-    /**
-     * Timestamp when the event was emitted.
-     */
+    /** Timestamp when the event was emitted. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    val data: TopicEventData
+    val data: TopicEventData,
 ) : SdkResource()
 
-/**
- * The event type.
- */
+/** The event type. */
 enum class TopicDeletedEventTypeEnum(@JsonValue val value: String) {
     TOPIC_DELETED("topic.deleted");
 
@@ -61,50 +50,37 @@ enum class TopicDeletedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class TopicEventData(
-    /**
-     * Unique identifier for the topic.
-     */
+    /** Unique identifier for the topic. */
     val id: String,
-    /**
-     * The name of the topic.
-     */
+    /** The name of the topic. */
     val name: String,
-    /**
-     * A description of the topic.
-     */
+    /** A description of the topic. */
     @get:JsonInclude val description: String?,
-    /**
-     * The default subscription status for the topic.
-     */
-    @JsonProperty("default_subscription") val defaultSubscription: TopicEventDataDefaultSubscriptionEnum,
-    /**
-     * Whether the topic has been deleted.
-     */
+    /** The default subscription status for the topic. */
+    @JsonProperty("default_subscription")
+    val defaultSubscription: TopicEventDataDefaultSubscriptionEnum,
+    /** Whether the topic has been deleted. */
     val deleted: Boolean,
-    /**
-     * Timestamp when the topic was created.
-     */
+    /** Timestamp when the topic was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * Timestamp when the topic was last updated.
-     */
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime
+    /** Timestamp when the topic was last updated. */
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
 ) : SdkResource()
 
-/**
- * The default subscription status for the topic.
- */
-class TopicEventDataDefaultSubscriptionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TopicEventDataDefaultSubscriptionEnum && value == other.value
+/** The default subscription status for the topic. */
+class TopicEventDataDefaultSubscriptionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TopicEventDataDefaultSubscriptionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -113,25 +89,20 @@ class TopicEventDataDefaultSubscriptionEnum private constructor(
         @JvmField val OPT_OUT = TopicEventDataDefaultSubscriptionEnum("opt_out")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TopicEventDataDefaultSubscriptionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TopicEventDataDefaultSubscriptionEnum(value)
     }
 }
 
 data class TopicUpdatedEvent(
-    /**
-     * The event type.
-     */
+    /** The event type. */
     val type: TopicUpdatedEventTypeEnum,
-    /**
-     * Timestamp when the event was emitted.
-     */
+    /** Timestamp when the event was emitted. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    val data: TopicEventData
+    val data: TopicEventData,
 ) : SdkResource()
 
-/**
- * The event type.
- */
+/** The event type. */
 enum class TopicUpdatedEventTypeEnum(@JsonValue val value: String) {
     TOPIC_UPDATED("topic.updated");
 
@@ -140,7 +111,8 @@ enum class TopicUpdatedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

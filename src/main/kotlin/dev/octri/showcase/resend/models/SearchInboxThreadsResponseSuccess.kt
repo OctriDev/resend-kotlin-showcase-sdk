@@ -7,16 +7,10 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.resend.SdkResource
 
 data class SearchInboxThreadsResponseSuccess(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String,
-    /**
-     * Indicates if there are more results available.
-     */
+    /** Indicates if there are more results available. */
     @JsonProperty("has_more") val hasMore: Boolean,
-    /**
-     * The matching threads, most recently active first.
-     */
-    val data: List<InboxThreadSearchResult>
+    /** The matching threads, most recently active first. */
+    val data: List<InboxThreadSearchResult>,
 ) : SdkResource()

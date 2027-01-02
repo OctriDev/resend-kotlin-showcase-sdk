@@ -9,48 +9,31 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.resend.SdkResource
 
 data class Automation(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * The ID of the automation.
-     */
+    /** The ID of the automation. */
     val id: String? = null,
-    /**
-     * The name of the automation.
-     */
+    /** The name of the automation. */
     val name: String? = null,
-    /**
-     * The current status of the automation.
-     */
+    /** The current status of the automation. */
     val status: AutomationStatusEnum? = null,
-    /**
-     * The date and time the automation was created.
-     */
+    /** The date and time the automation was created. */
     @JsonProperty("created_at") val createdAt: String? = null,
-    /**
-     * The date and time the automation was last updated.
-     */
+    /** The date and time the automation was last updated. */
     @JsonProperty("updated_at") val updatedAt: String? = null,
-    /**
-     * The steps in the active version of the automation.
-     */
+    /** The steps in the active version of the automation. */
     val steps: List<AutomationStepResponse>? = null,
-    /**
-     * The connections between steps in the active version of the automation.
-     */
-    val connections: List<AutomationConnection>? = null
+    /** The connections between steps in the active version of the automation. */
+    val connections: List<AutomationConnection>? = null,
 ) : SdkResource()
 
-/**
- * The current status of the automation.
- */
-class AutomationStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AutomationStatusEnum && value == other.value
+/** The current status of the automation. */
+class AutomationStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AutomationStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -59,36 +42,28 @@ class AutomationStatusEnum private constructor(
         @JvmField val DISABLED = AutomationStatusEnum("disabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AutomationStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AutomationStatusEnum(value)
     }
 }
 
-/**
- * A connection between two steps in the automation graph.
- */
+/** A connection between two steps in the automation graph. */
 data class AutomationConnection(
-    /**
-     * The `key` of the source step.
-     */
+    /** The `key` of the source step. */
     val from: String,
-    /**
-     * The `key` of the target step.
-     */
+    /** The `key` of the target step. */
     val to: String,
-    /**
-     * The type of connection. Defaults to `default`.
-     */
-    val type: AutomationConnectionTypeEnum? = null
+    /** The type of connection. Defaults to `default`. */
+    val type: AutomationConnectionTypeEnum? = null,
 ) : SdkResource()
 
-/**
- * The type of connection. Defaults to `default`.
- */
-class AutomationConnectionTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AutomationConnectionTypeEnum && value == other.value
+/** The type of connection. Defaults to `default`. */
+class AutomationConnectionTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AutomationConnectionTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -100,41 +75,31 @@ class AutomationConnectionTypeEnum private constructor(
         @JvmField val EVENT_RECEIVED = AutomationConnectionTypeEnum("event_received")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AutomationConnectionTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AutomationConnectionTypeEnum(value)
     }
 }
 
 data class AutomationListItem(
-    /**
-     * The ID of the automation.
-     */
+    /** The ID of the automation. */
     val id: String? = null,
-    /**
-     * The name of the automation.
-     */
+    /** The name of the automation. */
     val name: String? = null,
-    /**
-     * The current status of the automation.
-     */
+    /** The current status of the automation. */
     val status: AutomationListItemStatusEnum? = null,
-    /**
-     * The date and time the automation was created.
-     */
+    /** The date and time the automation was created. */
     @JsonProperty("created_at") val createdAt: String? = null,
-    /**
-     * The date and time the automation was last updated.
-     */
-    @JsonProperty("updated_at") val updatedAt: String? = null
+    /** The date and time the automation was last updated. */
+    @JsonProperty("updated_at") val updatedAt: String? = null,
 ) : SdkResource()
 
-/**
- * The current status of the automation.
- */
-class AutomationListItemStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AutomationListItemStatusEnum && value == other.value
+/** The current status of the automation. */
+class AutomationListItemStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AutomationListItemStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -143,49 +108,35 @@ class AutomationListItemStatusEnum private constructor(
         @JvmField val DISABLED = AutomationListItemStatusEnum("disabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AutomationListItemStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AutomationListItemStatusEnum(value)
     }
 }
 
 data class AutomationRun(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * The ID of the automation run.
-     */
+    /** The ID of the automation run. */
     val id: String? = null,
-    /**
-     * The current status of the automation run.
-     */
+    /** The current status of the automation run. */
     val status: AutomationRunStatusEnum? = null,
-    /**
-     * The date and time the run started.
-     */
+    /** The date and time the run started. */
     @JsonProperty("started_at") val startedAt: String? = null,
-    /**
-     * The date and time the run completed.
-     */
+    /** The date and time the run completed. */
     @JsonProperty("completed_at") val completedAt: String? = null,
-    /**
-     * The date and time the run was created.
-     */
+    /** The date and time the run was created. */
     @JsonProperty("created_at") val createdAt: String? = null,
-    /**
-     * The steps executed in this run, sorted in graph order.
-     */
-    val steps: List<AutomationRunStep>? = null
+    /** The steps executed in this run, sorted in graph order. */
+    val steps: List<AutomationRunStep>? = null,
 ) : SdkResource()
 
-/**
- * The current status of the automation run.
- */
-class AutomationRunStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AutomationRunStatusEnum && value == other.value
+/** The current status of the automation run. */
+class AutomationRunStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AutomationRunStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -196,41 +147,31 @@ class AutomationRunStatusEnum private constructor(
         @JvmField val CANCELLED = AutomationRunStatusEnum("cancelled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AutomationRunStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AutomationRunStatusEnum(value)
     }
 }
 
 data class AutomationRunListItem(
-    /**
-     * The ID of the automation run.
-     */
+    /** The ID of the automation run. */
     val id: String? = null,
-    /**
-     * The current status of the automation run.
-     */
+    /** The current status of the automation run. */
     val status: AutomationRunListItemStatusEnum? = null,
-    /**
-     * The date and time the run started.
-     */
+    /** The date and time the run started. */
     @JsonProperty("started_at") val startedAt: String? = null,
-    /**
-     * The date and time the run completed.
-     */
+    /** The date and time the run completed. */
     @JsonProperty("completed_at") val completedAt: String? = null,
-    /**
-     * The date and time the run was created.
-     */
-    @JsonProperty("created_at") val createdAt: String? = null
+    /** The date and time the run was created. */
+    @JsonProperty("created_at") val createdAt: String? = null,
 ) : SdkResource()
 
-/**
- * The current status of the automation run.
- */
-class AutomationRunListItemStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AutomationRunListItemStatusEnum && value == other.value
+/** The current status of the automation run. */
+class AutomationRunListItemStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AutomationRunListItemStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -241,56 +182,38 @@ class AutomationRunListItemStatusEnum private constructor(
         @JvmField val CANCELLED = AutomationRunListItemStatusEnum("cancelled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AutomationRunListItemStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AutomationRunListItemStatusEnum(value)
     }
 }
 
-/**
- * A step execution within an automation run.
- */
+/** A step execution within an automation run. */
 data class AutomationRunStep(
-    /**
-     * The key of the automation step.
-     */
+    /** The key of the automation step. */
     val key: String? = null,
-    /**
-     * The type of automation step.
-     */
+    /** The type of automation step. */
     val type: AutomationRunStepTypeEnum? = null,
-    /**
-     * The execution status of this step.
-     */
+    /** The execution status of this step. */
     val status: String? = null,
-    /**
-     * The date and time the step started executing.
-     */
+    /** The date and time the step started executing. */
     @JsonProperty("started_at") val startedAt: String? = null,
-    /**
-     * The date and time the step completed executing.
-     */
+    /** The date and time the step completed executing. */
     @JsonProperty("completed_at") val completedAt: String? = null,
-    /**
-     * The output produced by the step, if any.
-     */
+    /** The output produced by the step, if any. */
     val output: Map<String, Any>? = null,
-    /**
-     * The error produced by the step, if any.
-     */
+    /** The error produced by the step, if any. */
     val error: Map<String, Any>? = null,
-    /**
-     * The date and time the step record was created.
-     */
-    @JsonProperty("created_at") val createdAt: String? = null
+    /** The date and time the step record was created. */
+    @JsonProperty("created_at") val createdAt: String? = null,
 ) : SdkResource()
 
-/**
- * The type of automation step.
- */
-class AutomationRunStepTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AutomationRunStepTypeEnum && value == other.value
+/** The type of automation step. */
+class AutomationRunStepTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AutomationRunStepTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -305,40 +228,35 @@ class AutomationRunStepTypeEnum private constructor(
         @JvmField val ADD_TO_SEGMENT = AutomationRunStepTypeEnum("add_to_segment")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AutomationRunStepTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AutomationRunStepTypeEnum(value)
     }
 }
 
-/**
- * A step in an automation workflow. The `config` object varies based on the step `type`.
- */
+/** A step in an automation workflow. The `config` object varies based on the step `type`. */
 data class AutomationStep(
-    /**
-     * A unique key for this step within the automation graph.
-     */
+    /** A unique key for this step within the automation graph. */
     val key: String,
-    /**
-     * The type of automation step.
-     */
+    /** The type of automation step. */
     val type: AutomationStepTypeEnum,
     /**
-     * Configuration for the step. Shape depends on `type`: - **trigger**: `{ event_name: string }` - **send_email**: `{
-     * template: { id: string, variables?: object }, subject?: string, from?: string, reply_to?: string }` - **delay**:
-     * `{ duration: string }` — a human-readable duration (e.g. `"30 minutes"`) - **wait_for_event**: `{ event_name:
-     * string, timeout?: string, filter_rule?: object }` — `timeout` is a human-readable duration (e.g. `"1 hour"`) -
+     * Configuration for the step. Shape depends on `type`: - **trigger**: `{ event_name: string
+     * }` - **send_email**: `{ template: { id: string, variables?: object }, subject?: string,
+     * from?: string, reply_to?: string }` - **delay**: `{ duration: string }` — a human-readable
+     * duration (e.g. `"30 minutes"`) - **wait_for_event**: `{ event_name: string, timeout?: string,
+     * filter_rule?: object }` — `timeout` is a human-readable duration (e.g. `"1 hour"`) -
      * **condition**: A rule tree with…
      */
-    val config: Map<String, Any>
+    val config: Map<String, Any>,
 ) : SdkResource()
 
-/**
- * The type of automation step.
- */
-class AutomationStepTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AutomationStepTypeEnum && value == other.value
+/** The type of automation step. */
+class AutomationStepTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AutomationStepTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -353,38 +271,33 @@ class AutomationStepTypeEnum private constructor(
         @JvmField val ADD_TO_SEGMENT = AutomationStepTypeEnum("add_to_segment")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AutomationStepTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AutomationStepTypeEnum(value)
     }
 }
 
-/**
- * A step as returned when retrieving an automation.
- */
+/** A step as returned when retrieving an automation. */
 data class AutomationStepResponse(
-    /**
-     * The unique key of this step within the automation graph.
-     */
+    /** The unique key of this step within the automation graph. */
     val key: String? = null,
-    /**
-     * The type of automation step.
-     */
+    /** The type of automation step. */
     val type: AutomationStepResponseTypeEnum? = null,
     /**
-     * Configuration for the step. Shape depends on `type`. For `delay` steps, config contains `{ duration: string }`
-     * with a human-readable duration (e.g. `"30 minutes"`). For `wait_for_event` steps, config contains `{ event_name:
-     * string, timeout?: string, filter_rule?: object }` where `timeout` is a human-readable duration.
+     * Configuration for the step. Shape depends on `type`. For `delay` steps, config contains `{
+     * duration: string }` with a human-readable duration (e.g. `"30 minutes"`). For
+     * `wait_for_event` steps, config contains `{ event_name: string, timeout?: string,
+     * filter_rule?: object }` where `timeout` is a human-readable duration.
      */
-    val config: Map<String, Any>? = null
+    val config: Map<String, Any>? = null,
 ) : SdkResource()
 
-/**
- * The type of automation step.
- */
-class AutomationStepResponseTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AutomationStepResponseTypeEnum && value == other.value
+/** The type of automation step. */
+class AutomationStepResponseTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AutomationStepResponseTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -399,37 +312,29 @@ class AutomationStepResponseTypeEnum private constructor(
         @JvmField val ADD_TO_SEGMENT = AutomationStepResponseTypeEnum("add_to_segment")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AutomationStepResponseTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AutomationStepResponseTypeEnum(value)
     }
 }
 
 data class CreateAutomationRequest(
-    /**
-     * The name of the automation.
-     */
+    /** The name of the automation. */
     val name: String,
-    /**
-     * The steps that compose the automation workflow. Must include at least one `trigger` step.
-     */
+    /** The steps that compose the automation workflow. Must include at least one `trigger` step. */
     val steps: List<AutomationStep>,
-    /**
-     * The connections between steps in the automation graph.
-     */
+    /** The connections between steps in the automation graph. */
     val connections: List<AutomationConnection>,
-    /**
-     * The initial status of the automation. Defaults to `disabled`.
-     */
-    val status: CreateAutomationRequestStatusEnum? = null
+    /** The initial status of the automation. Defaults to `disabled`. */
+    val status: CreateAutomationRequestStatusEnum? = null,
 ) : SdkResource()
 
-/**
- * The initial status of the automation. Defaults to `disabled`.
- */
-class CreateAutomationRequestStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateAutomationRequestStatusEnum && value == other.value
+/** The initial status of the automation. Defaults to `disabled`. */
+class CreateAutomationRequestStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateAutomationRequestStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -438,108 +343,79 @@ class CreateAutomationRequestStatusEnum private constructor(
         @JvmField val DISABLED = CreateAutomationRequestStatusEnum("disabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateAutomationRequestStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateAutomationRequestStatusEnum(value)
     }
 }
 
 data class CreateAutomationResponse(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * The ID of the created automation.
-     */
-    val id: String? = null
+    /** The ID of the created automation. */
+    val id: String? = null,
 ) : SdkResource()
 
 data class DeleteAutomationResponse(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * The ID of the deleted automation.
-     */
+    /** The ID of the deleted automation. */
     val id: String? = null,
-    /**
-     * Indicates whether the automation was successfully deleted.
-     */
-    val deleted: Boolean? = null
+    /** Indicates whether the automation was successfully deleted. */
+    val deleted: Boolean? = null,
 ) : SdkResource()
 
 data class DuplicateAutomationResponse(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * The ID of the duplicated automation.
-     */
-    val id: String? = null
+    /** The ID of the duplicated automation. */
+    val id: String? = null,
 ) : SdkResource()
 
 data class ListAutomationRunsResponse(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Indicates if there are more results available.
-     */
+    /** Indicates if there are more results available. */
     @JsonProperty("has_more") val hasMore: Boolean? = null,
-    /**
-     * Array of automation runs.
-     */
-    val data: List<AutomationRunListItem>? = null
+    /** Array of automation runs. */
+    val data: List<AutomationRunListItem>? = null,
 ) : SdkResource()
 
 data class ListAutomationsResponse(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Indicates if there are more results available.
-     */
+    /** Indicates if there are more results available. */
     @JsonProperty("has_more") val hasMore: Boolean? = null,
-    /**
-     * Array of automations.
-     */
-    val data: List<AutomationListItem>? = null
+    /** Array of automations. */
+    val data: List<AutomationListItem>? = null,
 ) : SdkResource()
 
 /**
- * At least one of `name`, `status`, or `steps` and `connections` must be provided. When updating the workflow graph,
- * both `steps` and `connections` must be provided together.
+ * At least one of `name`, `status`, or `steps` and `connections` must be provided. When updating
+ * the workflow graph, both `steps` and `connections` must be provided together.
  */
 data class PatchAutomationRequest(
-    /**
-     * The name of the automation.
-     */
+    /** The name of the automation. */
     val name: String? = null,
-    /**
-     * The status of the automation.
-     */
+    /** The status of the automation. */
     val status: PatchAutomationRequestStatusEnum? = null,
     /**
      * The steps that compose the automation workflow. Must be provided together with `connections`.
      */
     val steps: List<AutomationStep>? = null,
     /**
-     * The connections between steps in the automation graph. Must be provided together with `steps`.
+     * The connections between steps in the automation graph. Must be provided together with
+     * `steps`.
      */
-    val connections: List<AutomationConnection>? = null
+    val connections: List<AutomationConnection>? = null,
 ) : SdkResource()
 
-/**
- * The status of the automation.
- */
-class PatchAutomationRequestStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PatchAutomationRequestStatusEnum && value == other.value
+/** The status of the automation. */
+class PatchAutomationRequestStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PatchAutomationRequestStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -548,32 +424,23 @@ class PatchAutomationRequestStatusEnum private constructor(
         @JvmField val DISABLED = PatchAutomationRequestStatusEnum("disabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PatchAutomationRequestStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PatchAutomationRequestStatusEnum(value)
     }
 }
 
 data class PatchAutomationResponse(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * The ID of the updated automation.
-     */
-    val id: String? = null
+    /** The ID of the updated automation. */
+    val id: String? = null,
 ) : SdkResource()
 
 data class StopAutomationResponse(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * The ID of the stopped automation.
-     */
+    /** The ID of the stopped automation. */
     val id: String? = null,
-    /**
-     * The status of the automation after stopping.
-     */
-    val status: String? = null
+    /** The status of the automation after stopping. */
+    val status: String? = null,
 ) : SdkResource()

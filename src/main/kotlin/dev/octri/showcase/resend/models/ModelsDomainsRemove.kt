@@ -7,16 +7,10 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.resend.SdkResource
 
 data class DeleteDomainResponse(
-    /**
-     * The type of object.
-     */
+    /** The type of object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * The ID of the domain.
-     */
+    /** The ID of the domain. */
     val id: String? = null,
-    /**
-     * Indicates whether the domain was deleted successfully.
-     */
-    val deleted: Boolean? = null
+    /** Indicates whether the domain was deleted successfully. */
+    val deleted: Boolean? = null,
 ) : SdkResource()

@@ -7,121 +7,73 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.resend.SdkResource
 
 data class CreateSegmentOptions(
-    /**
-     * The name of the segment.
-     */
+    /** The name of the segment. */
     val name: String,
-    /**
-     * The ID of the audience this segment belongs to.
-     */
+    /** The ID of the audience this segment belongs to. */
     @JsonProperty("audience_id") val audienceId: String? = null,
-    /**
-     * Filter conditions for the segment.
-     */
-    val filter: Map<String, Any>? = null
+    /** Filter conditions for the segment. */
+    val filter: Map<String, Any>? = null,
 ) : SdkResource()
 
 data class CreateSegmentResponseSuccess(
-    /**
-     * The ID of the segment.
-     */
+    /** The ID of the segment. */
     val id: String? = null,
-    /**
-     * The object type of the response.
-     */
-    @JsonProperty("object") val `object`: String? = null
+    /** The object type of the response. */
+    @JsonProperty("object") val `object`: String? = null,
 ) : SdkResource()
 
 data class GetSegmentResponseSuccess(
-    /**
-     * The ID of the segment.
-     */
+    /** The ID of the segment. */
     val id: String? = null,
-    /**
-     * The object type.
-     */
+    /** The object type. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * The name of the segment.
-     */
+    /** The name of the segment. */
     val name: String? = null,
-    /**
-     * The ID of the audience this segment belongs to.
-     */
+    /** The ID of the audience this segment belongs to. */
     @JsonProperty("audience_id") val audienceId: String? = null,
-    /**
-     * Filter conditions for the segment.
-     */
+    /** Filter conditions for the segment. */
     val filter: Map<String, Any>? = null,
-    /**
-     * Timestamp indicating when the segment was created.
-     */
-    @JsonProperty("created_at") val createdAt: String? = null
+    /** Timestamp indicating when the segment was created. */
+    @JsonProperty("created_at") val createdAt: String? = null,
 ) : SdkResource()
 
 data class ListSegmentsResponseSuccessDataItem(
-    /**
-     * Unique identifier for the segment.
-     */
+    /** Unique identifier for the segment. */
     val id: String? = null,
-    /**
-     * Name of the segment.
-     */
+    /** Name of the segment. */
     val name: String? = null,
-    /**
-     * The ID of the audience this segment belongs to.
-     */
+    /** The ID of the audience this segment belongs to. */
     @JsonProperty("audience_id") val audienceId: String? = null,
-    /**
-     * Timestamp indicating when the segment was created.
-     */
-    @JsonProperty("created_at") val createdAt: String? = null
+    /** Timestamp indicating when the segment was created. */
+    @JsonProperty("created_at") val createdAt: String? = null,
 ) : SdkResource()
 
 data class ListSegmentsResponseSuccess(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Indicates if there are more results available.
-     */
+    /** Indicates if there are more results available. */
     @JsonProperty("has_more") val hasMore: Boolean? = null,
-    /**
-     * Array containing segment information.
-     */
-    val data: List<ListSegmentsResponseSuccessDataItem>? = null
+    /** Array containing segment information. */
+    val data: List<ListSegmentsResponseSuccessDataItem>? = null,
 ) : SdkResource()
 
 data class RemoveSegmentResponseSuccess(
-    /**
-     * The ID of the segment.
-     */
+    /** The ID of the segment. */
     val id: String? = null,
-    /**
-     * The object type.
-     */
+    /** The object type. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Indicates whether the segment was successfully deleted.
-     */
-    val deleted: Boolean? = null
+    /** Indicates whether the segment was successfully deleted. */
+    val deleted: Boolean? = null,
 ) : SdkResource()
 
 data class UpdateSegmentOptions(
-    /**
-     * The name of the segment.
-     */
+    /** The name of the segment. */
     val name: String
 ) : SdkResource()
 
 data class UpdateSegmentResponseSuccess(
-    /**
-     * The ID of the segment.
-     */
+    /** The ID of the segment. */
     val id: String? = null,
-    /**
-     * The object type.
-     */
-    @JsonProperty("object") val `object`: String? = null
+    /** The object type. */
+    @JsonProperty("object") val `object`: String? = null,
 ) : SdkResource()

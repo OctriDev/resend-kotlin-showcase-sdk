@@ -9,45 +9,34 @@ import dev.octri.showcase.resend.SdkResource
 
 data class WebhookDomainRecord(
     /**
-     * The purpose of the DNS record (SPF and DKIM for sending; Receiving MX for inbound emails; Tracking and
-     * TrackingCAA for click and open tracking).
+     * The purpose of the DNS record (SPF and DKIM for sending; Receiving MX for inbound emails;
+     * Tracking and TrackingCAA for click and open tracking).
      */
     val record: WebhookDomainRecordRecordEnum,
-    /**
-     * DNS record name or subdomain.
-     */
+    /** DNS record name or subdomain. */
     val name: String,
-    /**
-     * DNS record value to be set.
-     */
+    /** DNS record value to be set. */
     val value: String,
-    /**
-     * DNS record type.
-     */
+    /** DNS record type. */
     val type: WebhookDomainRecordTypeEnum,
-    /**
-     * Time to live for the DNS record (e.g., `Auto`, `60`).
-     */
+    /** Time to live for the DNS record (e.g., `Auto`, `60`). */
     val ttl: String,
-    /**
-     * Verification status of this specific record.
-     */
+    /** Verification status of this specific record. */
     val status: WebhookDomainRecordStatusEnum,
-    /**
-     * Priority value (only applicable for MX records).
-     */
-    val priority: Long? = null
+    /** Priority value (only applicable for MX records). */
+    val priority: Long? = null,
 ) : SdkResource()
 
 /**
- * The purpose of the DNS record (SPF and DKIM for sending; Receiving MX for inbound emails; Tracking and TrackingCAA
- * for click and open tracking).
+ * The purpose of the DNS record (SPF and DKIM for sending; Receiving MX for inbound emails;
+ * Tracking and TrackingCAA for click and open tracking).
  */
-class WebhookDomainRecordRecordEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookDomainRecordRecordEnum && value == other.value
+class WebhookDomainRecordRecordEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookDomainRecordRecordEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -59,18 +48,18 @@ class WebhookDomainRecordRecordEnum private constructor(
         @JvmField val TRACKINGCAA = WebhookDomainRecordRecordEnum("TrackingCAA")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookDomainRecordRecordEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookDomainRecordRecordEnum(value)
     }
 }
 
-/**
- * DNS record type.
- */
-class WebhookDomainRecordTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookDomainRecordTypeEnum && value == other.value
+/** DNS record type. */
+class WebhookDomainRecordTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookDomainRecordTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -81,18 +70,18 @@ class WebhookDomainRecordTypeEnum private constructor(
         @JvmField val CAA = WebhookDomainRecordTypeEnum("CAA")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookDomainRecordTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookDomainRecordTypeEnum(value)
     }
 }
 
-/**
- * Verification status of this specific record.
- */
-class WebhookDomainRecordStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookDomainRecordStatusEnum && value == other.value
+/** Verification status of this specific record. */
+class WebhookDomainRecordStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookDomainRecordStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -104,6 +93,7 @@ class WebhookDomainRecordStatusEnum private constructor(
         @JvmField val NOT_STARTED = WebhookDomainRecordStatusEnum("not_started")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookDomainRecordStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookDomainRecordStatusEnum(value)
     }
 }

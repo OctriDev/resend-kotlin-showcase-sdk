@@ -10,222 +10,155 @@ import dev.octri.showcase.resend.SdkResource
 import java.time.OffsetDateTime
 
 data class GetReceivedEmailResponseAttachmentsItem(
-    /**
-     * The ID of the attachment.
-     */
+    /** The ID of the attachment. */
     val id: String? = null,
-    /**
-     * The filename of the attachment.
-     */
+    /** The filename of the attachment. */
     val filename: String? = null,
-    /**
-     * The MIME type of the attachment.
-     */
+    /** The MIME type of the attachment. */
     @JsonProperty("content_type") val contentType: String? = null,
-    /**
-     * The content ID for inline attachments.
-     */
+    /** The content ID for inline attachments. */
     @JsonProperty("content_id") val contentId: String? = null,
-    /**
-     * How the attachment should be displayed.
-     */
+    /** How the attachment should be displayed. */
     @JsonProperty("content_disposition")
     val contentDisposition: GetReceivedEmailResponseAttachmentsItemContentDispositionEnum? = null,
-    /**
-     * Size of the attachment in bytes.
-     */
-    val size: Long? = null
+    /** Size of the attachment in bytes. */
+    val size: Long? = null,
 ) : SdkResource()
 
-/**
- * How the attachment should be displayed.
- */
-class GetReceivedEmailResponseAttachmentsItemContentDispositionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** How the attachment should be displayed. */
+class GetReceivedEmailResponseAttachmentsItemContentDispositionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetReceivedEmailResponseAttachmentsItemContentDispositionEnum && value == other.value
+        other is GetReceivedEmailResponseAttachmentsItemContentDispositionEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val INLINE = GetReceivedEmailResponseAttachmentsItemContentDispositionEnum("inline")
-        @JvmField val ATTACHMENT = GetReceivedEmailResponseAttachmentsItemContentDispositionEnum("attachment")
+        @JvmField
+        val INLINE = GetReceivedEmailResponseAttachmentsItemContentDispositionEnum("inline")
+        @JvmField
+        val ATTACHMENT = GetReceivedEmailResponseAttachmentsItemContentDispositionEnum("attachment")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetReceivedEmailResponseAttachmentsItemContentDispositionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetReceivedEmailResponseAttachmentsItemContentDispositionEnum(value)
     }
 }
 
 data class GetReceivedEmailResponse(
-    /**
-     * The type of object.
-     */
+    /** The type of object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * The ID of the received email.
-     */
+    /** The ID of the received email. */
     val id: String? = null,
-    /**
-     * The recipient email addresses.
-     */
+    /** The recipient email addresses. */
     val to: List<String>? = null,
-    /**
-     * The sender email address.
-     */
+    /** The sender email address. */
     val from: String? = null,
-    /**
-     * The email subject.
-     */
+    /** The email subject. */
     val subject: String? = null,
-    /**
-     * The unique message ID from the email headers.
-     */
+    /** The unique message ID from the email headers. */
     @JsonProperty("message_id") val messageId: String? = null,
-    /**
-     * The BCC recipients.
-     */
+    /** The BCC recipients. */
     val bcc: List<String>? = null,
-    /**
-     * The CC recipients.
-     */
+    /** The CC recipients. */
     val cc: List<String>? = null,
-    /**
-     * The reply-to addresses.
-     */
+    /** The reply-to addresses. */
     @JsonProperty("reply_to") val replyTo: List<String>? = null,
     /**
-     * The recipient addresses the email was forwarded for, taken from the `for` clause of the message's `Received`
-     * headers.
+     * The recipient addresses the email was forwarded for, taken from the `for` clause of the
+     * message's `Received` headers.
      */
     @JsonProperty("received_for") val receivedFor: List<String>? = null,
-    /**
-     * The HTML content of the email.
-     */
+    /** The HTML content of the email. */
     val html: String? = null,
-    /**
-     * The plain text content of the email.
-     */
+    /** The plain text content of the email. */
     val text: String? = null,
-    /**
-     * The email headers.
-     */
+    /** The email headers. */
     val headers: Map<String, Any>? = null,
-    /**
-     * Timestamp when the email was received.
-     */
+    /** Timestamp when the email was received. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * Array of attachments.
-     */
-    val attachments: List<GetReceivedEmailResponseAttachmentsItem>? = null
+    /** Array of attachments. */
+    val attachments: List<GetReceivedEmailResponseAttachmentsItem>? = null,
 ) : SdkResource()
 
 data class ListReceivedEmailsResponseDataItemAttachmentsItem(
-    /**
-     * The ID of the attachment.
-     */
+    /** The ID of the attachment. */
     val id: String? = null,
-    /**
-     * The filename of the attachment.
-     */
+    /** The filename of the attachment. */
     val filename: String? = null,
-    /**
-     * The MIME type of the attachment.
-     */
+    /** The MIME type of the attachment. */
     @JsonProperty("content_type") val contentType: String? = null,
-    /**
-     * The content ID for inline attachments.
-     */
+    /** The content ID for inline attachments. */
     @JsonProperty("content_id") val contentId: String? = null,
-    /**
-     * How the attachment should be displayed.
-     */
+    /** How the attachment should be displayed. */
     @JsonProperty("content_disposition")
-    val contentDisposition: ListReceivedEmailsResponseDataItemAttachmentsItemContentDispositionEnum? = null,
-    /**
-     * Size of the attachment in bytes.
-     */
-    val size: Long? = null
+    val contentDisposition:
+        ListReceivedEmailsResponseDataItemAttachmentsItemContentDispositionEnum? =
+        null,
+    /** Size of the attachment in bytes. */
+    val size: Long? = null,
 ) : SdkResource()
 
-/**
- * How the attachment should be displayed.
- */
-class ListReceivedEmailsResponseDataItemAttachmentsItemContentDispositionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** How the attachment should be displayed. */
+class ListReceivedEmailsResponseDataItemAttachmentsItemContentDispositionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListReceivedEmailsResponseDataItemAttachmentsItemContentDispositionEnum && value == other.value
+        other is ListReceivedEmailsResponseDataItemAttachmentsItemContentDispositionEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val INLINE = ListReceivedEmailsResponseDataItemAttachmentsItemContentDispositionEnum("inline")
-        @JvmField val ATTACHMENT = ListReceivedEmailsResponseDataItemAttachmentsItemContentDispositionEnum("attachment")
+        @JvmField
+        val INLINE =
+            ListReceivedEmailsResponseDataItemAttachmentsItemContentDispositionEnum("inline")
+        @JvmField
+        val ATTACHMENT =
+            ListReceivedEmailsResponseDataItemAttachmentsItemContentDispositionEnum("attachment")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListReceivedEmailsResponseDataItemAttachmentsItemContentDispositionEnum(value)
+        fun fromValue(value: String) =
+            ListReceivedEmailsResponseDataItemAttachmentsItemContentDispositionEnum(value)
     }
 }
 
 data class ListReceivedEmailsResponseDataItem(
-    /**
-     * The ID of the received email.
-     */
+    /** The ID of the received email. */
     val id: String? = null,
-    /**
-     * The recipient email addresses.
-     */
+    /** The recipient email addresses. */
     val to: List<String>? = null,
-    /**
-     * The sender email address.
-     */
+    /** The sender email address. */
     val from: String? = null,
-    /**
-     * The email subject.
-     */
+    /** The email subject. */
     val subject: String? = null,
-    /**
-     * The unique message ID from the email headers.
-     */
+    /** The unique message ID from the email headers. */
     @JsonProperty("message_id") val messageId: String? = null,
-    /**
-     * The BCC recipients.
-     */
+    /** The BCC recipients. */
     val bcc: List<String>? = null,
-    /**
-     * The CC recipients.
-     */
+    /** The CC recipients. */
     val cc: List<String>? = null,
-    /**
-     * The reply-to addresses.
-     */
+    /** The reply-to addresses. */
     @JsonProperty("reply_to") val replyTo: List<String>? = null,
-    /**
-     * Timestamp when the email was received.
-     */
+    /** Timestamp when the email was received. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * Array of attachments for this email.
-     */
-    val attachments: List<ListReceivedEmailsResponseDataItemAttachmentsItem>? = null
+    /** Array of attachments for this email. */
+    val attachments: List<ListReceivedEmailsResponseDataItemAttachmentsItem>? = null,
 ) : SdkResource()
 
 data class ListReceivedEmailsResponse(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Indicates if there are more results available.
-     */
+    /** Indicates if there are more results available. */
     @JsonProperty("has_more") val hasMore: Boolean? = null,
-    /**
-     * Array containing received email information.
-     */
-    val data: List<ListReceivedEmailsResponseDataItem>? = null
+    /** Array containing received email information. */
+    val data: List<ListReceivedEmailsResponseDataItem>? = null,
 ) : SdkResource()

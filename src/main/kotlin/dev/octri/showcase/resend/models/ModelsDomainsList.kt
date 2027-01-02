@@ -9,48 +9,34 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.resend.SdkResource
 
 data class ListDomainsItem(
-    /**
-     * The ID of the domain.
-     */
+    /** The ID of the domain. */
     val id: String? = null,
-    /**
-     * The name of the domain.
-     */
+    /** The name of the domain. */
     val name: String? = null,
-    /**
-     * The status of the domain.
-     */
+    /** The status of the domain. */
     val status: ListDomainsItemStatusEnum? = null,
-    /**
-     * The date and time the domain was created.
-     */
+    /** The date and time the domain was created. */
     @JsonProperty("created_at") val createdAt: String? = null,
-    /**
-     * The region where the domain is hosted.
-     */
+    /** The region where the domain is hosted. */
     val region: String? = null,
-    /**
-     * Whether open tracking is enabled for this domain.
-     */
+    /** Whether open tracking is enabled for this domain. */
     @JsonProperty("open_tracking") val openTracking: Boolean? = null,
-    /**
-     * Whether click tracking is enabled for this domain.
-     */
+    /** Whether click tracking is enabled for this domain. */
     @JsonProperty("click_tracking") val clickTracking: Boolean? = null,
     /**
-     * Configure the domain capabilities for sending and receiving emails. At least one capability must be enabled.
+     * Configure the domain capabilities for sending and receiving emails. At least one capability
+     * must be enabled.
      */
-    val capabilities: DomainCapabilities? = null
+    val capabilities: DomainCapabilities? = null,
 ) : SdkResource()
 
-/**
- * The status of the domain.
- */
-class ListDomainsItemStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ListDomainsItemStatusEnum && value == other.value
+/** The status of the domain. */
+class ListDomainsItemStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ListDomainsItemStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -63,18 +49,15 @@ class ListDomainsItemStatusEnum private constructor(
         @JvmField val PARTIALLY_FAILED = ListDomainsItemStatusEnum("partially_failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListDomainsItemStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListDomainsItemStatusEnum(value)
     }
 }
 
 data class ListDomainsResponse(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Indicates if there are more results available.
-     */
+    /** Indicates if there are more results available. */
     @JsonProperty("has_more") val hasMore: Boolean? = null,
-    val data: List<ListDomainsItem>? = null
+    val data: List<ListDomainsItem>? = null,
 ) : SdkResource()

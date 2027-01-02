@@ -23,16 +23,16 @@ import kotlinx.coroutines.flow.Flow
 
 class AutomationsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates an automation workflow from its name, steps, and connections. Supply at least one step, including a
-     * `trigger` step, and configure each step with its key, type, and configuration. A 201 response returns the new
-     * automation's identifier.
+     * Creates an automation workflow from its name, steps, and connections. Supply at least one
+     * step, including a `trigger` step, and configure each step with its key, type, and
+     * configuration. A 201 response returns the new automation's identifier.
      */
     suspend fun create(
         name: String,
         steps: List<AutomationStep>,
         connections: List<AutomationConnection>,
         status: CreateAutomationRequestStatusEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateAutomationResponse {
         return dev.octri.showcase.resend.methods.Automations.automationsCreate(
             clientConfig,
@@ -40,20 +40,21 @@ class AutomationsNamespace(private val clientConfig: ClientConfig) {
             steps,
             connections,
             status,
-            options
+            options,
         )
     }
 
     /**
-     * Lists automations, with optional filtering by status and cursor-based pagination. Use `status` to select enabled
-     * or disabled automations, and use `after` or `before` to navigate results.
+     * Lists automations, with optional filtering by status and cursor-based pagination. Use
+     * `status` to select enabled or disabled automations, and use `after` or `before` to navigate
+     * results.
      */
     suspend fun list(
         status: AutomationsListStatus? = null,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListAutomationsResponse {
         return dev.octri.showcase.resend.methods.Automations.automationsList(
             clientConfig,
@@ -61,20 +62,21 @@ class AutomationsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists automations, with optional filtering by status and cursor-based pagination. Use `status` to select enabled
-     * or disabled automations, and use `after` or `before` to navigate results.
+     * Lists automations, with optional filtering by status and cursor-based pagination. Use
+     * `status` to select enabled or disabled automations, and use `after` or `before` to navigate
+     * results.
      */
     fun listPaginated(
         status: AutomationsListStatus? = null,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AutomationListItem> {
         return dev.octri.showcase.resend.methods.Automations.automationsListPaginated(
             clientConfig,
@@ -82,20 +84,21 @@ class AutomationsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists automations, with optional filtering by status and cursor-based pagination. Use `status` to select enabled
-     * or disabled automations, and use `after` or `before` to navigate results.
+     * Lists automations, with optional filtering by status and cursor-based pagination. Use
+     * `status` to select enabled or disabled automations, and use `after` or `before` to navigate
+     * results.
      */
     fun listPages(
         status: AutomationsListStatus? = null,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListAutomationsResponse, AutomationListItem>> {
         return dev.octri.showcase.resend.methods.Automations.automationsListPages(
             clientConfig,
@@ -103,22 +106,26 @@ class AutomationsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a single automation and its active workflow version. Use the automation details to inspect its status,
-     * timestamps, steps, and connections.
+     * Retrieves a single automation and its active workflow version. Use the automation details to
+     * inspect its status, timestamps, steps, and connections.
      */
     suspend fun get(automationId: String, options: RequestOptions? = null): Automation {
-        return dev.octri.showcase.resend.methods.Automations.automationsGet(clientConfig, automationId, options)
+        return dev.octri.showcase.resend.methods.Automations.automationsGet(
+            clientConfig,
+            automationId,
+            options,
+        )
     }
 
     /**
-     * Updates an automation's name, status, or workflow graph. Supply at least one of `name`, `status`, or both `steps`
-     * and `connections`; workflow graph updates require both arrays together. Provide between 1 and 150 steps when
-     * updating the graph.
+     * Updates an automation's name, status, or workflow graph. Supply at least one of `name`,
+     * `status`, or both `steps` and `connections`; workflow graph updates require both arrays
+     * together. Provide between 1 and 150 steps when updating the graph.
      */
     suspend fun update(
         automationId: String,
@@ -126,7 +133,7 @@ class AutomationsNamespace(private val clientConfig: ClientConfig) {
         status: PatchAutomationRequestStatusEnum? = null,
         steps: List<AutomationStep>? = null,
         connections: List<AutomationConnection>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PatchAutomationResponse {
         return dev.octri.showcase.resend.methods.Automations.automationsUpdate(
             clientConfig,
@@ -135,37 +142,60 @@ class AutomationsNamespace(private val clientConfig: ClientConfig) {
             status,
             steps,
             connections,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes an automation by its identifier. Use this operation to remove an automation you no longer need; the
-     * response indicates whether deletion succeeded.
+     * Deletes an automation by its identifier. Use this operation to remove an automation you no
+     * longer need; the response indicates whether deletion succeeded.
      */
-    suspend fun remove(automationId: String, options: RequestOptions? = null): DeleteAutomationResponse {
-        return dev.octri.showcase.resend.methods.Automations.automationsRemove(clientConfig, automationId, options)
+    suspend fun remove(
+        automationId: String,
+        options: RequestOptions? = null,
+    ): DeleteAutomationResponse {
+        return dev.octri.showcase.resend.methods.Automations.automationsRemove(
+            clientConfig,
+            automationId,
+            options,
+        )
     }
 
     /**
-     * Duplicates an existing automation to create a separate automation. Supply the source automation's identifier to
-     * create the duplicate, then use the returned identifier to access it.
+     * Duplicates an existing automation to create a separate automation. Supply the source
+     * automation's identifier to create the duplicate, then use the returned identifier to access
+     * it.
      */
-    suspend fun duplicate(automationId: String, options: RequestOptions? = null): DuplicateAutomationResponse {
-        return dev.octri.showcase.resend.methods.Automations.automationsDuplicate(clientConfig, automationId, options)
+    suspend fun duplicate(
+        automationId: String,
+        options: RequestOptions? = null,
+    ): DuplicateAutomationResponse {
+        return dev.octri.showcase.resend.methods.Automations.automationsDuplicate(
+            clientConfig,
+            automationId,
+            options,
+        )
     }
 
     /**
-     * Stops an automation by its identifier. Use this operation when you want the automation to stop running; the
-     * response includes its status after stopping.
+     * Stops an automation by its identifier. Use this operation when you want the automation to
+     * stop running; the response includes its status after stopping.
      */
-    suspend fun stop(automationId: String, options: RequestOptions? = null): StopAutomationResponse {
-        return dev.octri.showcase.resend.methods.Automations.automationsStop(clientConfig, automationId, options)
+    suspend fun stop(
+        automationId: String,
+        options: RequestOptions? = null,
+    ): StopAutomationResponse {
+        return dev.octri.showcase.resend.methods.Automations.automationsStop(
+            clientConfig,
+            automationId,
+            options,
+        )
     }
 
     /**
-     * Lists runs for a specific automation, with optional filtering by run status and cursor-based pagination. Use
-     * `status` to filter by run state, and use `after` or `before` to navigate the results.
+     * Lists runs for a specific automation, with optional filtering by run status and cursor-based
+     * pagination. Use `status` to filter by run state, and use `after` or `before` to navigate the
+     * results.
      */
     suspend fun listRuns(
         automationId: String,
@@ -173,7 +203,7 @@ class AutomationsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListAutomationRunsResponse {
         return dev.octri.showcase.resend.methods.Automations.automationsListRuns(
             clientConfig,
@@ -182,13 +212,14 @@ class AutomationsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists runs for a specific automation, with optional filtering by run status and cursor-based pagination. Use
-     * `status` to filter by run state, and use `after` or `before` to navigate the results.
+     * Lists runs for a specific automation, with optional filtering by run status and cursor-based
+     * pagination. Use `status` to filter by run state, and use `after` or `before` to navigate the
+     * results.
      */
     fun listRunsPaginated(
         automationId: String,
@@ -196,7 +227,7 @@ class AutomationsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AutomationRunListItem> {
         return dev.octri.showcase.resend.methods.Automations.automationsListRunsPaginated(
             clientConfig,
@@ -205,13 +236,14 @@ class AutomationsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists runs for a specific automation, with optional filtering by run status and cursor-based pagination. Use
-     * `status` to filter by run state, and use `after` or `before` to navigate the results.
+     * Lists runs for a specific automation, with optional filtering by run status and cursor-based
+     * pagination. Use `status` to filter by run state, and use `after` or `before` to navigate the
+     * results.
      */
     fun listRunsPages(
         automationId: String,
@@ -219,7 +251,7 @@ class AutomationsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListAutomationRunsResponse, AutomationRunListItem>> {
         return dev.octri.showcase.resend.methods.Automations.automationsListRunsPages(
             clientConfig,
@@ -228,39 +260,49 @@ class AutomationsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a single run for a specific automation. Use the run details to inspect its status, timestamps, and step
-     * executions, which are returned in workflow graph order.
+     * Retrieves a single run for a specific automation. Use the run details to inspect its status,
+     * timestamps, and step executions, which are returned in workflow graph order.
      */
-    suspend fun getRun(automationId: String, runId: String, options: RequestOptions? = null): AutomationRun {
+    suspend fun getRun(
+        automationId: String,
+        runId: String,
+        options: RequestOptions? = null,
+    ): AutomationRun {
         return dev.octri.showcase.resend.methods.Automations.automationsGetRun(
             clientConfig,
             automationId,
             runId,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [AutomationsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [AutomationsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates an automation workflow from its name, steps, and connections. Supply at least one step, including a
-         * `trigger` step, and configure each step with its key, type, and configuration. A 201 response returns the new
-         * automation's identifier.
+         * Creates an automation workflow from its name, steps, and connections. Supply at least one
+         * step, including a `trigger` step, and configure each step with its key, type, and
+         * configuration. A 201 response returns the new automation's identifier.
          */
         suspend fun create(
             name: String,
             steps: List<AutomationStep>,
             connections: List<AutomationConnection>,
             status: CreateAutomationRequestStatusEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CreateAutomationResponse> {
             return dev.octri.showcase.resend.methods.Automations.automationsCreateWithRawResponse(
                 clientConfig,
@@ -268,20 +310,21 @@ class AutomationsNamespace(private val clientConfig: ClientConfig) {
                 steps,
                 connections,
                 status,
-                options
+                options,
             )
         }
 
         /**
-         * Lists automations, with optional filtering by status and cursor-based pagination. Use `status` to select
-         * enabled or disabled automations, and use `after` or `before` to navigate results.
+         * Lists automations, with optional filtering by status and cursor-based pagination. Use
+         * `status` to select enabled or disabled automations, and use `after` or `before` to
+         * navigate results.
          */
         suspend fun list(
             status: AutomationsListStatus? = null,
             limit: Long? = null,
             after: String? = null,
             before: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListAutomationsResponse> {
             return dev.octri.showcase.resend.methods.Automations.automationsListWithRawResponse(
                 clientConfig,
@@ -289,26 +332,29 @@ class AutomationsNamespace(private val clientConfig: ClientConfig) {
                 limit,
                 after,
                 before,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a single automation and its active workflow version. Use the automation details to inspect its
-         * status, timestamps, steps, and connections.
+         * Retrieves a single automation and its active workflow version. Use the automation details
+         * to inspect its status, timestamps, steps, and connections.
          */
-        suspend fun get(automationId: String, options: RequestOptions? = null): SdkResponse<Automation> {
+        suspend fun get(
+            automationId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Automation> {
             return dev.octri.showcase.resend.methods.Automations.automationsGetWithRawResponse(
                 clientConfig,
                 automationId,
-                options
+                options,
             )
         }
 
         /**
-         * Updates an automation's name, status, or workflow graph. Supply at least one of `name`, `status`, or both
-         * `steps` and `connections`; workflow graph updates require both arrays together. Provide between 1 and 150
-         * steps when updating the graph.
+         * Updates an automation's name, status, or workflow graph. Supply at least one of `name`,
+         * `status`, or both `steps` and `connections`; workflow graph updates require both arrays
+         * together. Provide between 1 and 150 steps when updating the graph.
          */
         suspend fun update(
             automationId: String,
@@ -316,7 +362,7 @@ class AutomationsNamespace(private val clientConfig: ClientConfig) {
             status: PatchAutomationRequestStatusEnum? = null,
             steps: List<AutomationStep>? = null,
             connections: List<AutomationConnection>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PatchAutomationResponse> {
             return dev.octri.showcase.resend.methods.Automations.automationsUpdateWithRawResponse(
                 clientConfig,
@@ -325,55 +371,61 @@ class AutomationsNamespace(private val clientConfig: ClientConfig) {
                 status,
                 steps,
                 connections,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes an automation by its identifier. Use this operation to remove an automation you no longer need; the
-         * response indicates whether deletion succeeded.
+         * Deletes an automation by its identifier. Use this operation to remove an automation you
+         * no longer need; the response indicates whether deletion succeeded.
          */
         suspend fun remove(
             automationId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DeleteAutomationResponse> {
             return dev.octri.showcase.resend.methods.Automations.automationsRemoveWithRawResponse(
                 clientConfig,
                 automationId,
-                options
+                options,
             )
         }
 
         /**
-         * Duplicates an existing automation to create a separate automation. Supply the source automation's identifier
-         * to create the duplicate, then use the returned identifier to access it.
+         * Duplicates an existing automation to create a separate automation. Supply the source
+         * automation's identifier to create the duplicate, then use the returned identifier to
+         * access it.
          */
         suspend fun duplicate(
             automationId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DuplicateAutomationResponse> {
-            return dev.octri.showcase.resend.methods.Automations.automationsDuplicateWithRawResponse(
-                clientConfig,
-                automationId,
-                options
-            )
+            return dev.octri.showcase.resend.methods.Automations
+                .automationsDuplicateWithRawResponse(
+                    clientConfig,
+                    automationId,
+                    options,
+                )
         }
 
         /**
-         * Stops an automation by its identifier. Use this operation when you want the automation to stop running; the
-         * response includes its status after stopping.
+         * Stops an automation by its identifier. Use this operation when you want the automation to
+         * stop running; the response includes its status after stopping.
          */
-        suspend fun stop(automationId: String, options: RequestOptions? = null): SdkResponse<StopAutomationResponse> {
+        suspend fun stop(
+            automationId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<StopAutomationResponse> {
             return dev.octri.showcase.resend.methods.Automations.automationsStopWithRawResponse(
                 clientConfig,
                 automationId,
-                options
+                options,
             )
         }
 
         /**
-         * Lists runs for a specific automation, with optional filtering by run status and cursor-based pagination. Use
-         * `status` to filter by run state, and use `after` or `before` to navigate the results.
+         * Lists runs for a specific automation, with optional filtering by run status and
+         * cursor-based pagination. Use `status` to filter by run state, and use `after` or `before`
+         * to navigate the results.
          */
         suspend fun listRuns(
             automationId: String,
@@ -381,7 +433,7 @@ class AutomationsNamespace(private val clientConfig: ClientConfig) {
             limit: Long? = null,
             after: String? = null,
             before: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListAutomationRunsResponse> {
             return dev.octri.showcase.resend.methods.Automations.automationsListRunsWithRawResponse(
                 clientConfig,
@@ -390,26 +442,25 @@ class AutomationsNamespace(private val clientConfig: ClientConfig) {
                 limit,
                 after,
                 before,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a single run for a specific automation. Use the run details to inspect its status, timestamps, and
-         * step executions, which are returned in workflow graph order.
+         * Retrieves a single run for a specific automation. Use the run details to inspect its
+         * status, timestamps, and step executions, which are returned in workflow graph order.
          */
         suspend fun getRun(
             automationId: String,
             runId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AutomationRun> {
             return dev.octri.showcase.resend.methods.Automations.automationsGetRunWithRawResponse(
                 clientConfig,
                 automationId,
                 runId,
-                options
+                options,
             )
         }
-
     }
 }

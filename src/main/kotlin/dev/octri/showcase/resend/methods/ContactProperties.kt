@@ -25,54 +25,63 @@ import kotlinx.coroutines.flow.Flow
 object ContactProperties {
 
     /**
-     * Creates a custom property that you can use to store contact data. Supply `key` and `type`; use `fallback_value`
-     * to provide a default that matches the selected type.
+     * Creates a custom property that you can use to store contact data. Supply `key` and `type`;
+     * use `fallback_value` to provide a default that matches the selected type.
      *
-     * @param key The property key. Max length is 50 characters. Only alphanumeric
-     *   characters and underscores are allowed.
+     * @param key The property key. Max length is 50 characters. Only alphanumeric characters and
+     *   underscores are allowed.
      * @param type The property type.
-     * @param fallbackValue The default value to use when the property is not set for
-     *   a contact. Must match the type specified in the type field.
+     * @param fallbackValue The default value to use when the property is not set for a contact.
+     *   Must match the type specified in the type field.
      */
     suspend fun contactPropertiesCreate(
         clientConfig: ClientConfig,
         key: String,
         type: CreateContactPropertyOptionsTypeEnum,
         fallbackValue: CreateContactPropertyOptionsFallbackValue? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateContactPropertyResponseSuccess {
-        return contactPropertiesCreateWithRawResponse(clientConfig, key, type, fallbackValue, options).data
+        return contactPropertiesCreateWithRawResponse(
+                clientConfig,
+                key,
+                type,
+                fallbackValue,
+                options,
+            )
+            .data
     }
 
     /**
-     * [contactPropertiesCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [contactPropertiesCreate], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun contactPropertiesCreateWithRawResponse(
         clientConfig: ClientConfig,
         key: String,
         type: CreateContactPropertyOptionsTypeEnum,
         fallbackValue: CreateContactPropertyOptionsFallbackValue? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateContactPropertyResponseSuccess> {
         return SdkClient.request<CreateContactPropertyResponseSuccess>(
             SdkClient.RequestSpec(
                 "POST",
                 "/contact-properties",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "key" to key,
-                    "type" to type,
-                    "fallback_value" to SdkClient.omitIfNull(fallbackValue)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "key" to key,
+                        "type" to type,
+                        "fallback_value" to SdkClient.omitIfNull(fallbackValue),
+                    ),
                 operationId = "contactPropertiesCreate",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists contact properties with cursor-based pagination. Use `after` or `before` to navigate results and `limit` to
-     * control the number of properties returned.
+     * Lists contact properties with cursor-based pagination. Use `after` or `before` to navigate
+     * results and `limit` to control the number of properties returned.
      *
      * @param limit Number of items to return.
      * @param after Return items after this cursor.
@@ -83,18 +92,22 @@ object ContactProperties {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListContactPropertiesResponseSuccess {
-        return contactPropertiesListWithRawResponse(clientConfig, limit, after, before, options).data
+        return contactPropertiesListWithRawResponse(clientConfig, limit, after, before, options)
+            .data
     }
 
-    /** [contactPropertiesList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [contactPropertiesList], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun contactPropertiesListWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListContactPropertiesResponseSuccess> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -105,20 +118,21 @@ object ContactProperties {
                 "GET",
                 "/contact-properties",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                    ),
                 operationId = "contactPropertiesList",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists contact properties with cursor-based pagination. Use `after` or `before` to navigate results and `limit` to
-     * control the number of properties returned.
+     * Lists contact properties with cursor-based pagination. Use `after` or `before` to navigate
+     * results and `limit` to control the number of properties returned.
      *
      * @param limit Number of items to return.
      * @param after Return items after this cursor.
@@ -129,7 +143,7 @@ object ContactProperties {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListContactPropertiesResponseSuccessDataItem> =
         sdkItems(contactPropertiesListPages(clientConfig, limit, after, before, options))
 
@@ -139,35 +153,40 @@ object ContactProperties {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListContactPropertiesResponseSuccess, ListContactPropertiesResponseSuccessDataItem>> =
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<ListContactPropertiesResponseSuccess, ListContactPropertiesResponseSuccessDataItem>
+    > =
         sdkPages(after) { position ->
-        val answer = contactPropertiesList(clientConfig, limit, position, before, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore == true) found.last().id else null
-        Triple(answer, found, next)
-    }
+            val answer = contactPropertiesList(clientConfig, limit, position, before, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore == true) found.last().id else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves a contact property by its identifier. Use the property ID to inspect its key, type, fallback value, and
-     * creation timestamp.
+     * Retrieves a contact property by its identifier. Use the property ID to inspect its key, type,
+     * fallback value, and creation timestamp.
      *
      * @param id The Contact Property ID.
      */
     suspend fun contactPropertiesGet(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetContactPropertyResponseSuccess {
         return contactPropertiesGetWithRawResponse(clientConfig, id, options).data
     }
 
-    /** [contactPropertiesGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [contactPropertiesGet], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun contactPropertiesGetWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetContactPropertyResponseSuccess> {
         return SdkClient.request<GetContactPropertyResponseSuccess>(
             SdkClient.RequestSpec(
@@ -175,36 +194,38 @@ object ContactProperties {
                 "/contact-properties/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
                 operationId = "contactPropertiesGet",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates the fallback value for an existing contact property. Supply a `fallback_value` that matches the
-     * property’s type to change the default used when the property is unset for a contact.
+     * Updates the fallback value for an existing contact property. Supply a `fallback_value` that
+     * matches the property’s type to change the default used when the property is unset for a
+     * contact.
      *
      * @param id The Contact Property ID.
-     * @param fallbackValue The default value to use when the property is not set for
-     *   a contact. Must match the type of the property.
+     * @param fallbackValue The default value to use when the property is not set for a contact.
+     *   Must match the type of the property.
      */
     suspend fun contactPropertiesUpdate(
         clientConfig: ClientConfig,
         id: String,
         fallbackValue: UpdateContactPropertyOptionsFallbackValue? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateContactPropertyResponseSuccess {
         return contactPropertiesUpdateWithRawResponse(clientConfig, id, fallbackValue, options).data
     }
 
     /**
-     * [contactPropertiesUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [contactPropertiesUpdate], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun contactPropertiesUpdateWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         fallbackValue: UpdateContactPropertyOptionsFallbackValue? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateContactPropertyResponseSuccess> {
         return SdkClient.request<UpdateContactPropertyResponseSuccess>(
             SdkClient.RequestSpec(
@@ -213,31 +234,33 @@ object ContactProperties {
                 config = clientConfig,
                 body = SdkClient.bodyMap("fallback_value" to SdkClient.omitIfNull(fallbackValue)),
                 operationId = "contactPropertiesUpdate",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes an existing contact property. Use the property ID to select the property you want to remove.
+     * Deletes an existing contact property. Use the property ID to select the property you want to
+     * remove.
      *
      * @param id The Contact Property ID.
      */
     suspend fun contactPropertiesRemove(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RemoveContactPropertyResponseSuccess {
         return contactPropertiesRemoveWithRawResponse(clientConfig, id, options).data
     }
 
     /**
-     * [contactPropertiesRemove], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [contactPropertiesRemove], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun contactPropertiesRemoveWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RemoveContactPropertyResponseSuccess> {
         return SdkClient.request<RemoveContactPropertyResponseSuccess>(
             SdkClient.RequestSpec(
@@ -245,9 +268,8 @@ object ContactProperties {
                 "/contact-properties/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
                 operationId = "contactPropertiesRemove",
-                options = options
+                options = options,
             )
         )
     }
-
 }

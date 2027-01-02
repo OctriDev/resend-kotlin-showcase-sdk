@@ -13,158 +13,191 @@ import kotlinx.coroutines.flow.Flow
 
 class ApiKeysNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates a new API key. Supply a `name` and choose whether the key has full access or is restricted to sending
-     * emails; a sending-only key can be limited to a specific domain. The response includes the key token, so store it
-     * securely when you create the key.
+     * Creates a new API key. Supply a `name` and choose whether the key has full access or is
+     * restricted to sending emails; a sending-only key can be limited to a specific domain. The
+     * response includes the key token, so store it securely when you create the key.
      */
     suspend fun create(
         name: String,
         permission: CreateApiKeyRequestPermissionEnum? = null,
         domainId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateApiKeyResponse {
         return dev.octri.showcase.resend.methods.ApiKeys.apiKeysCreate(
             clientConfig,
             name,
             permission,
             domainId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists API keys available to the authenticated user. Use `after` or `before` to navigate the results with a
-     * cursor, and `limit` to control the number of items returned.
+     * Lists API keys available to the authenticated user. Use `after` or `before` to navigate the
+     * results with a cursor, and `limit` to control the number of items returned.
      */
     suspend fun list(
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListApiKeysResponse {
-        return dev.octri.showcase.resend.methods.ApiKeys.apiKeysList(clientConfig, limit, after, before, options)
+        return dev.octri.showcase.resend.methods.ApiKeys.apiKeysList(
+            clientConfig,
+            limit,
+            after,
+            before,
+            options,
+        )
     }
 
     /**
-     * Lists API keys available to the authenticated user. Use `after` or `before` to navigate the results with a
-     * cursor, and `limit` to control the number of items returned.
+     * Lists API keys available to the authenticated user. Use `after` or `before` to navigate the
+     * results with a cursor, and `limit` to control the number of items returned.
      */
     fun listPaginated(
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiKey> {
         return dev.octri.showcase.resend.methods.ApiKeys.apiKeysListPaginated(
             clientConfig,
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists API keys available to the authenticated user. Use `after` or `before` to navigate the results with a
-     * cursor, and `limit` to control the number of items returned.
+     * Lists API keys available to the authenticated user. Use `after` or `before` to navigate the
+     * results with a cursor, and `limit` to control the number of items returned.
      */
     fun listPages(
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListApiKeysResponse, ApiKey>> {
-        return dev.octri.showcase.resend.methods.ApiKeys.apiKeysListPages(clientConfig, limit, after, before, options)
+        return dev.octri.showcase.resend.methods.ApiKeys.apiKeysListPages(
+            clientConfig,
+            limit,
+            after,
+            before,
+            options,
+        )
     }
 
     /**
-     * Updates the name of an existing API key. Supply the new `name` in the request body and the key's ID in the path.
-     * The response identifies the updated API key.
+     * Updates the name of an existing API key. Supply the new `name` in the request body and the
+     * key's ID in the path. The response identifies the updated API key.
      */
-    suspend fun update(apiKeyId: String, name: String, options: RequestOptions? = null): UpdateApiKeyResponse {
-        return dev.octri.showcase.resend.methods.ApiKeys.apiKeysUpdate(clientConfig, apiKeyId, name, options)
+    suspend fun update(
+        apiKeyId: String,
+        name: String,
+        options: RequestOptions? = null,
+    ): UpdateApiKeyResponse {
+        return dev.octri.showcase.resend.methods.ApiKeys.apiKeysUpdate(
+            clientConfig,
+            apiKeyId,
+            name,
+            options,
+        )
     }
 
     /**
-     * Deletes an existing API key. Supply the key's ID to identify the API key to remove. The response indicates
-     * whether the key was deleted.
+     * Deletes an existing API key. Supply the key's ID to identify the API key to remove. The
+     * response indicates whether the key was deleted.
      */
     suspend fun remove(apiKeyId: String, options: RequestOptions? = null): DeleteApiKeyResponse {
-        return dev.octri.showcase.resend.methods.ApiKeys.apiKeysRemove(clientConfig, apiKeyId, options)
+        return dev.octri.showcase.resend.methods.ApiKeys.apiKeysRemove(
+            clientConfig,
+            apiKeyId,
+            options,
+        )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ApiKeysNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ApiKeysNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates a new API key. Supply a `name` and choose whether the key has full access or is restricted to sending
-         * emails; a sending-only key can be limited to a specific domain. The response includes the key token, so store
-         * it securely when you create the key.
+         * Creates a new API key. Supply a `name` and choose whether the key has full access or is
+         * restricted to sending emails; a sending-only key can be limited to a specific domain. The
+         * response includes the key token, so store it securely when you create the key.
          */
         suspend fun create(
             name: String,
             permission: CreateApiKeyRequestPermissionEnum? = null,
             domainId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CreateApiKeyResponse> {
             return dev.octri.showcase.resend.methods.ApiKeys.apiKeysCreateWithRawResponse(
                 clientConfig,
                 name,
                 permission,
                 domainId,
-                options
+                options,
             )
         }
 
         /**
-         * Lists API keys available to the authenticated user. Use `after` or `before` to navigate the results with a
-         * cursor, and `limit` to control the number of items returned.
+         * Lists API keys available to the authenticated user. Use `after` or `before` to navigate
+         * the results with a cursor, and `limit` to control the number of items returned.
          */
         suspend fun list(
             limit: Long? = null,
             after: String? = null,
             before: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListApiKeysResponse> {
             return dev.octri.showcase.resend.methods.ApiKeys.apiKeysListWithRawResponse(
                 clientConfig,
                 limit,
                 after,
                 before,
-                options
+                options,
             )
         }
 
         /**
-         * Updates the name of an existing API key. Supply the new `name` in the request body and the key's ID in the
-         * path. The response identifies the updated API key.
+         * Updates the name of an existing API key. Supply the new `name` in the request body and
+         * the key's ID in the path. The response identifies the updated API key.
          */
         suspend fun update(
             apiKeyId: String,
             name: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<UpdateApiKeyResponse> {
             return dev.octri.showcase.resend.methods.ApiKeys.apiKeysUpdateWithRawResponse(
                 clientConfig,
                 apiKeyId,
                 name,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes an existing API key. Supply the key's ID to identify the API key to remove. The response indicates
-         * whether the key was deleted.
+         * Deletes an existing API key. Supply the key's ID to identify the API key to remove. The
+         * response indicates whether the key was deleted.
          */
-        suspend fun remove(apiKeyId: String, options: RequestOptions? = null): SdkResponse<DeleteApiKeyResponse> {
+        suspend fun remove(
+            apiKeyId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<DeleteApiKeyResponse> {
             return dev.octri.showcase.resend.methods.ApiKeys.apiKeysRemoveWithRawResponse(
                 clientConfig,
                 apiKeyId,
-                options
+                options,
             )
         }
-
     }
 }

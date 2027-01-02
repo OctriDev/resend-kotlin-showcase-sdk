@@ -22,54 +22,58 @@ import kotlinx.coroutines.flow.Flow
 object ApiKeys {
 
     /**
-     * Creates a new API key. Supply a `name` and choose whether the key has full access or is restricted to sending
-     * emails; a sending-only key can be limited to a specific domain. The response includes the key token, so store it
-     * securely when you create the key.
+     * Creates a new API key. Supply a `name` and choose whether the key has full access or is
+     * restricted to sending emails; a sending-only key can be limited to a specific domain. The
+     * response includes the key token, so store it securely when you create the key.
      *
      * @param name The API key name.
-     * @param permission The API key can have full access to Resend’s API or be only
-     *   restricted to send emails. * full_access - Can create, delete, get, and update
-     *   any resource. * sending_access - Can only send emails.
-     * @param domainId Restrict an API key to send emails only from a specific
-     *   domain. Only used when the permission is sending_access.
+     * @param permission The API key can have full access to Resend’s API or be only restricted to
+     *   send emails. * full_access - Can create, delete, get, and update any resource. *
+     *   sending_access - Can only send emails.
+     * @param domainId Restrict an API key to send emails only from a specific domain. Only used
+     *   when the permission is sending_access.
      */
     suspend fun apiKeysCreate(
         clientConfig: ClientConfig,
         name: String,
         permission: CreateApiKeyRequestPermissionEnum? = null,
         domainId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateApiKeyResponse {
         return apiKeysCreateWithRawResponse(clientConfig, name, permission, domainId, options).data
     }
 
-    /** [apiKeysCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [apiKeysCreate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun apiKeysCreateWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
         permission: CreateApiKeyRequestPermissionEnum? = null,
         domainId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateApiKeyResponse> {
         return SdkClient.request<CreateApiKeyResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/api-keys",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "permission" to SdkClient.omitIfNull(permission),
-                    "domain_id" to SdkClient.omitIfNull(domainId)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "permission" to SdkClient.omitIfNull(permission),
+                        "domain_id" to SdkClient.omitIfNull(domainId),
+                    ),
                 operationId = "apiKeysCreate",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists API keys available to the authenticated user. Use `after` or `before` to navigate the results with a
-     * cursor, and `limit` to control the number of items returned.
+     * Lists API keys available to the authenticated user. Use `after` or `before` to navigate the
+     * results with a cursor, and `limit` to control the number of items returned.
      *
      * @param limit Number of items to return.
      * @param after Return items after this cursor.
@@ -80,18 +84,21 @@ object ApiKeys {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListApiKeysResponse {
         return apiKeysListWithRawResponse(clientConfig, limit, after, before, options).data
     }
 
-    /** [apiKeysList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [apiKeysList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun apiKeysListWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListApiKeysResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -102,20 +109,21 @@ object ApiKeys {
                 "GET",
                 "/api-keys",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                    ),
                 operationId = "apiKeysList",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists API keys available to the authenticated user. Use `after` or `before` to navigate the results with a
-     * cursor, and `limit` to control the number of items returned.
+     * Lists API keys available to the authenticated user. Use `after` or `before` to navigate the
+     * results with a cursor, and `limit` to control the number of items returned.
      *
      * @param limit Number of items to return.
      * @param after Return items after this cursor.
@@ -126,9 +134,8 @@ object ApiKeys {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<ApiKey> =
-        sdkItems(apiKeysListPages(clientConfig, limit, after, before, options))
+        options: RequestOptions? = null,
+    ): Flow<ApiKey> = sdkItems(apiKeysListPages(clientConfig, limit, after, before, options))
 
     /** The pages of [apiKeysListPaginated], each with the answer it came in. */
     fun apiKeysListPages(
@@ -136,18 +143,19 @@ object ApiKeys {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListApiKeysResponse, ApiKey>> = sdkPages(after) { position ->
-        val answer = apiKeysList(clientConfig, limit, position, before, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore == true) found.last().id else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListApiKeysResponse, ApiKey>> =
+        sdkPages(after) { position ->
+            val answer = apiKeysList(clientConfig, limit, position, before, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore == true) found.last().id else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Updates the name of an existing API key. Supply the new `name` in the request body and the key's ID in the path.
-     * The response identifies the updated API key.
+     * Updates the name of an existing API key. Supply the new `name` in the request body and the
+     * key's ID in the path. The response identifies the updated API key.
      *
      * @param apiKeyId The API key ID.
      * @param name The API key name.
@@ -156,17 +164,20 @@ object ApiKeys {
         clientConfig: ClientConfig,
         apiKeyId: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateApiKeyResponse {
         return apiKeysUpdateWithRawResponse(clientConfig, apiKeyId, name, options).data
     }
 
-    /** [apiKeysUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [apiKeysUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun apiKeysUpdateWithRawResponse(
         clientConfig: ClientConfig,
         apiKeyId: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateApiKeyResponse> {
         return SdkClient.request<UpdateApiKeyResponse>(
             SdkClient.RequestSpec(
@@ -175,30 +186,33 @@ object ApiKeys {
                 config = clientConfig,
                 body = SdkClient.bodyMap("name" to name),
                 operationId = "apiKeysUpdate",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes an existing API key. Supply the key's ID to identify the API key to remove. The response indicates
-     * whether the key was deleted.
+     * Deletes an existing API key. Supply the key's ID to identify the API key to remove. The
+     * response indicates whether the key was deleted.
      *
      * @param apiKeyId The API key ID.
      */
     suspend fun apiKeysRemove(
         clientConfig: ClientConfig,
         apiKeyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteApiKeyResponse {
         return apiKeysRemoveWithRawResponse(clientConfig, apiKeyId, options).data
     }
 
-    /** [apiKeysRemove], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [apiKeysRemove], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun apiKeysRemoveWithRawResponse(
         clientConfig: ClientConfig,
         apiKeyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteApiKeyResponse> {
         return SdkClient.request<DeleteApiKeyResponse>(
             SdkClient.RequestSpec(
@@ -206,9 +220,8 @@ object ApiKeys {
                 "/api-keys/${SdkClient.encodePathSegment(apiKeyId, name = "api_key_id")}",
                 config = clientConfig,
                 operationId = "apiKeysRemove",
-                options = options
+                options = options,
             )
         )
     }
-
 }

@@ -10,23 +10,15 @@ import dev.octri.showcase.resend.SdkResource
 import java.time.OffsetDateTime
 
 data class InboxCreatedEvent(
-    /**
-     * The event type.
-     */
+    /** The event type. */
     val type: InboxCreatedEventTypeEnum,
-    /**
-     * Timestamp when the event was emitted.
-     */
+    /** Timestamp when the event was emitted. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * The data of an `inbox.created` or `inbox.updated` event.
-     */
-    val data: InboxEventData
+    /** The data of an `inbox.created` or `inbox.updated` event. */
+    val data: InboxEventData,
 ) : SdkResource()
 
-/**
- * The event type.
- */
+/** The event type. */
 enum class InboxCreatedEventTypeEnum(@JsonValue val value: String) {
     INBOX_CREATED("inbox.created");
 
@@ -35,29 +27,22 @@ enum class InboxCreatedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class InboxUpdatedEvent(
-    /**
-     * The event type.
-     */
+    /** The event type. */
     val type: InboxUpdatedEventTypeEnum,
-    /**
-     * Timestamp when the event was emitted.
-     */
+    /** Timestamp when the event was emitted. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * The data of an `inbox.created` or `inbox.updated` event.
-     */
-    val data: InboxEventData
+    /** The data of an `inbox.created` or `inbox.updated` event. */
+    val data: InboxEventData,
 ) : SdkResource()
 
-/**
- * The event type.
- */
+/** The event type. */
 enum class InboxUpdatedEventTypeEnum(@JsonValue val value: String) {
     INBOX_UPDATED("inbox.updated");
 
@@ -66,7 +51,8 @@ enum class InboxUpdatedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

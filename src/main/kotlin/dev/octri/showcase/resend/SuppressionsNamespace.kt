@@ -15,23 +15,30 @@ import kotlinx.coroutines.flow.Flow
 
 class SuppressionsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates a suppression for an email address. Supply the required `email` value to add that address to the
-     * suppression list.
+     * Creates a suppression for an email address. Supply the required `email` value to add that
+     * address to the suppression list.
      */
-    suspend fun add(email: String, options: RequestOptions? = null): CreateSuppressionResponseSuccess {
-        return dev.octri.showcase.resend.methods.Suppressions.suppressionsAdd(clientConfig, email, options)
+    suspend fun add(
+        email: String,
+        options: RequestOptions? = null,
+    ): CreateSuppressionResponseSuccess {
+        return dev.octri.showcase.resend.methods.Suppressions.suppressionsAdd(
+            clientConfig,
+            email,
+            options,
+        )
     }
 
     /**
-     * Lists suppressions, with an optional filter for their origin. Use `after` or `before` to navigate results and
-     * `limit` to control the number of suppressions returned per request.
+     * Lists suppressions, with an optional filter for their origin. Use `after` or `before` to
+     * navigate results and `limit` to control the number of suppressions returned per request.
      */
     suspend fun list(
         origin: SuppressionsListOrigin? = null,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListSuppressionsResponseSuccess {
         return dev.octri.showcase.resend.methods.Suppressions.suppressionsList(
             clientConfig,
@@ -39,20 +46,20 @@ class SuppressionsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists suppressions, with an optional filter for their origin. Use `after` or `before` to navigate results and
-     * `limit` to control the number of suppressions returned per request.
+     * Lists suppressions, with an optional filter for their origin. Use `after` or `before` to
+     * navigate results and `limit` to control the number of suppressions returned per request.
      */
     fun listPaginated(
         origin: SuppressionsListOrigin? = null,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListSuppressionsResponseSuccessDataItem> {
         return dev.octri.showcase.resend.methods.Suppressions.suppressionsListPaginated(
             clientConfig,
@@ -60,20 +67,20 @@ class SuppressionsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists suppressions, with an optional filter for their origin. Use `after` or `before` to navigate results and
-     * `limit` to control the number of suppressions returned per request.
+     * Lists suppressions, with an optional filter for their origin. Use `after` or `before` to
+     * navigate results and `limit` to control the number of suppressions returned per request.
      */
     fun listPages(
         origin: SuppressionsListOrigin? = null,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListSuppressionsResponseSuccess, ListSuppressionsResponseSuccessDataItem>> {
         return dev.octri.showcase.resend.methods.Suppressions.suppressionsListPages(
             clientConfig,
@@ -81,78 +88,109 @@ class SuppressionsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Adds multiple email addresses to the suppression list in one request. Supply an `emails` array containing between
-     * 1 and 100 addresses.
+     * Adds multiple email addresses to the suppression list in one request. Supply an `emails`
+     * array containing between 1 and 100 addresses.
      */
-    suspend fun batchAdd(emails: List<String>, options: RequestOptions? = null): BatchAddSuppressionsResponseSuccess {
-        return dev.octri.showcase.resend.methods.Suppressions.suppressionsBatchAdd(clientConfig, emails, options)
+    suspend fun batchAdd(
+        emails: List<String>,
+        options: RequestOptions? = null,
+    ): BatchAddSuppressionsResponseSuccess {
+        return dev.octri.showcase.resend.methods.Suppressions.suppressionsBatchAdd(
+            clientConfig,
+            emails,
+            options,
+        )
     }
 
     /**
-     * Removes multiple suppressions from the suppression list in one request. Provide either an `emails` array or an
-     * `ids` array, but not both, with between 1 and 100 values in the selected array.
+     * Removes multiple suppressions from the suppression list in one request. Provide either an
+     * `emails` array or an `ids` array, but not both, with between 1 and 100 values in the selected
+     * array.
      */
     suspend fun batchRemove(
         emails: List<String>? = null,
         ids: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BatchRemoveSuppressionsResponseSuccess {
         return dev.octri.showcase.resend.methods.Suppressions.suppressionsBatchRemove(
             clientConfig,
             emails,
             ids,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a single suppression by its identifier or email address. Use `suppression` to look up the matching
-     * suppression record.
+     * Retrieves a single suppression by its identifier or email address. Use `suppression` to look
+     * up the matching suppression record.
      */
-    suspend fun get(suppression: String, options: RequestOptions? = null): GetSuppressionResponseSuccess {
-        return dev.octri.showcase.resend.methods.Suppressions.suppressionsGet(clientConfig, suppression, options)
+    suspend fun get(
+        suppression: String,
+        options: RequestOptions? = null,
+    ): GetSuppressionResponseSuccess {
+        return dev.octri.showcase.resend.methods.Suppressions.suppressionsGet(
+            clientConfig,
+            suppression,
+            options,
+        )
     }
 
     /**
-     * Deletes a single suppression by its identifier or email address. Use `suppression` to select the suppression to
-     * remove.
+     * Deletes a single suppression by its identifier or email address. Use `suppression` to select
+     * the suppression to remove.
      */
-    suspend fun remove(suppression: String, options: RequestOptions? = null): RemoveSuppressionResponseSuccess {
-        return dev.octri.showcase.resend.methods.Suppressions.suppressionsRemove(clientConfig, suppression, options)
+    suspend fun remove(
+        suppression: String,
+        options: RequestOptions? = null,
+    ): RemoveSuppressionResponseSuccess {
+        return dev.octri.showcase.resend.methods.Suppressions.suppressionsRemove(
+            clientConfig,
+            suppression,
+            options,
+        )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [SuppressionsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [SuppressionsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates a suppression for an email address. Supply the required `email` value to add that address to the
-         * suppression list.
+         * Creates a suppression for an email address. Supply the required `email` value to add that
+         * address to the suppression list.
          */
-        suspend fun add(email: String, options: RequestOptions? = null): SdkResponse<CreateSuppressionResponseSuccess> {
+        suspend fun add(
+            email: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<CreateSuppressionResponseSuccess> {
             return dev.octri.showcase.resend.methods.Suppressions.suppressionsAddWithRawResponse(
                 clientConfig,
                 email,
-                options
+                options,
             )
         }
 
         /**
-         * Lists suppressions, with an optional filter for their origin. Use `after` or `before` to navigate results and
-         * `limit` to control the number of suppressions returned per request.
+         * Lists suppressions, with an optional filter for their origin. Use `after` or `before` to
+         * navigate results and `limit` to control the number of suppressions returned per request.
          */
         suspend fun list(
             origin: SuppressionsListOrigin? = null,
             limit: Long? = null,
             after: String? = null,
             before: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListSuppressionsResponseSuccess> {
             return dev.octri.showcase.resend.methods.Suppressions.suppressionsListWithRawResponse(
                 clientConfig,
@@ -160,71 +198,73 @@ class SuppressionsNamespace(private val clientConfig: ClientConfig) {
                 limit,
                 after,
                 before,
-                options
+                options,
             )
         }
 
         /**
-         * Adds multiple email addresses to the suppression list in one request. Supply an `emails` array containing
-         * between 1 and 100 addresses.
+         * Adds multiple email addresses to the suppression list in one request. Supply an `emails`
+         * array containing between 1 and 100 addresses.
          */
         suspend fun batchAdd(
             emails: List<String>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BatchAddSuppressionsResponseSuccess> {
-            return dev.octri.showcase.resend.methods.Suppressions.suppressionsBatchAddWithRawResponse(
-                clientConfig,
-                emails,
-                options
-            )
+            return dev.octri.showcase.resend.methods.Suppressions
+                .suppressionsBatchAddWithRawResponse(
+                    clientConfig,
+                    emails,
+                    options,
+                )
         }
 
         /**
-         * Removes multiple suppressions from the suppression list in one request. Provide either an `emails` array or
-         * an `ids` array, but not both, with between 1 and 100 values in the selected array.
+         * Removes multiple suppressions from the suppression list in one request. Provide either an
+         * `emails` array or an `ids` array, but not both, with between 1 and 100 values in the
+         * selected array.
          */
         suspend fun batchRemove(
             emails: List<String>? = null,
             ids: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BatchRemoveSuppressionsResponseSuccess> {
-            return dev.octri.showcase.resend.methods.Suppressions.suppressionsBatchRemoveWithRawResponse(
-                clientConfig,
-                emails,
-                ids,
-                options
-            )
+            return dev.octri.showcase.resend.methods.Suppressions
+                .suppressionsBatchRemoveWithRawResponse(
+                    clientConfig,
+                    emails,
+                    ids,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a single suppression by its identifier or email address. Use `suppression` to look up the matching
-         * suppression record.
+         * Retrieves a single suppression by its identifier or email address. Use `suppression` to
+         * look up the matching suppression record.
          */
         suspend fun get(
             suppression: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GetSuppressionResponseSuccess> {
             return dev.octri.showcase.resend.methods.Suppressions.suppressionsGetWithRawResponse(
                 clientConfig,
                 suppression,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a single suppression by its identifier or email address. Use `suppression` to select the suppression
-         * to remove.
+         * Deletes a single suppression by its identifier or email address. Use `suppression` to
+         * select the suppression to remove.
          */
         suspend fun remove(
             suppression: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RemoveSuppressionResponseSuccess> {
             return dev.octri.showcase.resend.methods.Suppressions.suppressionsRemoveWithRawResponse(
                 clientConfig,
                 suppression,
-                options
+                options,
             )
         }
-
     }
 }

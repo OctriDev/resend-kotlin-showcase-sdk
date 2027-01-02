@@ -10,20 +10,14 @@ import dev.octri.showcase.resend.SdkResource
 import java.time.OffsetDateTime
 
 data class DomainCreatedEvent(
-    /**
-     * The event type.
-     */
+    /** The event type. */
     val type: DomainCreatedEventTypeEnum,
-    /**
-     * Timestamp when the event was emitted.
-     */
+    /** Timestamp when the event was emitted. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    val data: DomainEventData
+    val data: DomainEventData,
 ) : SdkResource()
 
-/**
- * The event type.
- */
+/** The event type. */
 enum class DomainCreatedEventTypeEnum(@JsonValue val value: String) {
     DOMAIN_CREATED("domain.created");
 
@@ -32,26 +26,21 @@ enum class DomainCreatedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class DomainDeletedEvent(
-    /**
-     * The event type.
-     */
+    /** The event type. */
     val type: DomainDeletedEventTypeEnum,
-    /**
-     * Timestamp when the event was emitted.
-     */
+    /** Timestamp when the event was emitted. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    val data: DomainEventData
+    val data: DomainEventData,
 ) : SdkResource()
 
-/**
- * The event type.
- */
+/** The event type. */
 enum class DomainDeletedEventTypeEnum(@JsonValue val value: String) {
     DOMAIN_DELETED("domain.deleted");
 
@@ -60,46 +49,34 @@ enum class DomainDeletedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class DomainEventData(
-    /**
-     * Unique identifier for the domain.
-     */
+    /** Unique identifier for the domain. */
     val id: String,
-    /**
-     * The domain name (e.g., `example.com`).
-     */
+    /** The domain name (e.g., `example.com`). */
     val name: String,
-    /**
-     * Aggregated verification status of the domain.
-     */
+    /** Aggregated verification status of the domain. */
     val status: DomainEventDataStatusEnum,
-    /**
-     * Timestamp when the domain was created.
-     */
+    /** Timestamp when the domain was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * AWS region where the domain is configured.
-     */
+    /** AWS region where the domain is configured. */
     val region: DomainEventDataRegionEnum,
-    /**
-     * DNS records required for domain verification.
-     */
-    val records: List<WebhookDomainRecord>
+    /** DNS records required for domain verification. */
+    val records: List<WebhookDomainRecord>,
 ) : SdkResource()
 
-/**
- * Aggregated verification status of the domain.
- */
-class DomainEventDataStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DomainEventDataStatusEnum && value == other.value
+/** Aggregated verification status of the domain. */
+class DomainEventDataStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DomainEventDataStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -112,18 +89,18 @@ class DomainEventDataStatusEnum private constructor(
         @JvmField val NOT_STARTED = DomainEventDataStatusEnum("not_started")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DomainEventDataStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DomainEventDataStatusEnum(value)
     }
 }
 
-/**
- * AWS region where the domain is configured.
- */
-class DomainEventDataRegionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DomainEventDataRegionEnum && value == other.value
+/** AWS region where the domain is configured. */
+class DomainEventDataRegionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DomainEventDataRegionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -134,25 +111,20 @@ class DomainEventDataRegionEnum private constructor(
         @JvmField val AP_NORTHEAST_1 = DomainEventDataRegionEnum("ap-northeast-1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DomainEventDataRegionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DomainEventDataRegionEnum(value)
     }
 }
 
 data class DomainUpdatedEvent(
-    /**
-     * The event type.
-     */
+    /** The event type. */
     val type: DomainUpdatedEventTypeEnum,
-    /**
-     * Timestamp when the event was emitted.
-     */
+    /** Timestamp when the event was emitted. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    val data: DomainEventData
+    val data: DomainEventData,
 ) : SdkResource()
 
-/**
- * The event type.
- */
+/** The event type. */
 enum class DomainUpdatedEventTypeEnum(@JsonValue val value: String) {
     DOMAIN_UPDATED("domain.updated");
 
@@ -161,7 +133,8 @@ enum class DomainUpdatedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

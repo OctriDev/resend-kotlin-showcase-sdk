@@ -9,57 +9,38 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.resend.SdkResource
 
 data class Domain(
-    /**
-     * The type of object.
-     */
+    /** The type of object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * The ID of the domain.
-     */
+    /** The ID of the domain. */
     val id: String? = null,
-    /**
-     * The name of the domain.
-     */
+    /** The name of the domain. */
     val name: String? = null,
-    /**
-     * The status of the domain.
-     */
+    /** The status of the domain. */
     val status: DomainStatusEnum? = null,
-    /**
-     * The date and time the domain was created.
-     */
+    /** The date and time the domain was created. */
     @JsonProperty("created_at") val createdAt: String? = null,
-    /**
-     * The region where the domain is hosted.
-     */
+    /** The region where the domain is hosted. */
     val region: String? = null,
-    /**
-     * Whether open tracking is enabled for this domain.
-     */
+    /** Whether open tracking is enabled for this domain. */
     @JsonProperty("open_tracking") val openTracking: Boolean? = null,
-    /**
-     * Whether click tracking is enabled for this domain.
-     */
+    /** Whether click tracking is enabled for this domain. */
     @JsonProperty("click_tracking") val clickTracking: Boolean? = null,
-    /**
-     * The subdomain used for click and open tracking.
-     */
+    /** The subdomain used for click and open tracking. */
     @JsonProperty("tracking_subdomain") val trackingSubdomain: String? = null,
     /**
-     * Configure the domain capabilities for sending and receiving emails. At least one capability must be enabled.
+     * Configure the domain capabilities for sending and receiving emails. At least one capability
+     * must be enabled.
      */
     val capabilities: DomainCapabilities? = null,
-    val records: List<DomainRecord>? = null
+    val records: List<DomainRecord>? = null,
 ) : SdkResource()
 
-/**
- * The status of the domain.
- */
-class DomainStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The status of the domain. */
+class DomainStatusEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is DomainStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -72,6 +53,7 @@ class DomainStatusEnum private constructor(
         @JvmField val PARTIALLY_FAILED = DomainStatusEnum("partially_failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DomainStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DomainStatusEnum(value)
     }
 }

@@ -26,8 +26,9 @@ import kotlinx.coroutines.flow.Flow
 
 class ContactsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates a contact with an email address and optional profile, subscription, and grouping details. Include
-     * `email`; you can also set custom `properties`, add `segments`, or configure `topics`.
+     * Creates a contact with an email address and optional profile, subscription, and grouping
+     * details. Include `email`; you can also set custom `properties`, add `segments`, or configure
+     * `topics`.
      */
     suspend fun create(
         email: String,
@@ -35,10 +36,13 @@ class ContactsNamespace(private val clientConfig: ClientConfig) {
         lastName: String? = null,
         unsubscribed: Boolean? = null,
         properties: Map<String, Any?>? = null,
-        segments: List<dev.octri.showcase.resend.methods.Contacts.CreateContactOptionsSegmentsItem>? = null,
-        topics: List<dev.octri.showcase.resend.methods.Contacts.CreateContactOptionsTopicsItem>? = null,
+        segments:
+            List<dev.octri.showcase.resend.methods.Contacts.CreateContactOptionsSegmentsItem>? =
+            null,
+        topics: List<dev.octri.showcase.resend.methods.Contacts.CreateContactOptionsTopicsItem>? =
+            null,
         audienceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateContactResponseSuccess {
         return dev.octri.showcase.resend.methods.Contacts.contactsCreate(
             clientConfig,
@@ -50,58 +54,70 @@ class ContactsNamespace(private val clientConfig: ClientConfig) {
             segments,
             topics,
             audienceId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists contacts, with each result including contact information. Use `after` or `before` to navigate results by
-     * cursor, and `limit` to control the number of items returned.
+     * Lists contacts, with each result including contact information. Use `after` or `before` to
+     * navigate results by cursor, and `limit` to control the number of items returned.
      */
     suspend fun list(
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListContactsResponseSuccess {
-        return dev.octri.showcase.resend.methods.Contacts.contactsList(clientConfig, limit, after, before, options)
+        return dev.octri.showcase.resend.methods.Contacts.contactsList(
+            clientConfig,
+            limit,
+            after,
+            before,
+            options,
+        )
     }
 
     /**
-     * Lists contacts, with each result including contact information. Use `after` or `before` to navigate results by
-     * cursor, and `limit` to control the number of items returned.
+     * Lists contacts, with each result including contact information. Use `after` or `before` to
+     * navigate results by cursor, and `limit` to control the number of items returned.
      */
     fun listPaginated(
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListContactsResponseSuccessDataItem> {
         return dev.octri.showcase.resend.methods.Contacts.contactsListPaginated(
             clientConfig,
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists contacts, with each result including contact information. Use `after` or `before` to navigate results by
-     * cursor, and `limit` to control the number of items returned.
+     * Lists contacts, with each result including contact information. Use `after` or `before` to
+     * navigate results by cursor, and `limit` to control the number of items returned.
      */
     fun listPages(
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListContactsResponseSuccess, ListContactsResponseSuccessDataItem>> {
-        return dev.octri.showcase.resend.methods.Contacts.contactsListPages(clientConfig, limit, after, before, options)
+        return dev.octri.showcase.resend.methods.Contacts.contactsListPages(
+            clientConfig,
+            limit,
+            after,
+            before,
+            options,
+        )
     }
 
     /**
-     * Creates a contact import from a CSV file. Include the file and optionally provide a column mapping, conflict
-     * strategy, segments, or topic subscriptions for imported contacts.
+     * Creates a contact import from a CSV file. Include the file and optionally provide a column
+     * mapping, conflict strategy, segments, or topic subscriptions for imported contacts.
      */
     suspend fun createImport(
         file: SdkClient.UploadFile,
@@ -109,7 +125,7 @@ class ContactsNamespace(private val clientConfig: ClientConfig) {
         onConflict: CreateContactImportOptionsOnConflictEnum? = null,
         segments: String? = null,
         topics: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateContactImportResponseSuccess {
         return dev.octri.showcase.resend.methods.Contacts.contactsCreateImport(
             clientConfig,
@@ -118,20 +134,20 @@ class ContactsNamespace(private val clientConfig: ClientConfig) {
             onConflict,
             segments,
             topics,
-            options
+            options,
         )
     }
 
     /**
-     * Lists contact imports and their processing information. Use `status` to filter by import state, and `after` or
-     * `before` to navigate results by cursor.
+     * Lists contact imports and their processing information. Use `status` to filter by import
+     * state, and `after` or `before` to navigate results by cursor.
      */
     suspend fun listImports(
         status: ContactsListImportsStatus? = null,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListContactImportsResponseSuccess {
         return dev.octri.showcase.resend.methods.Contacts.contactsListImports(
             clientConfig,
@@ -139,20 +155,20 @@ class ContactsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists contact imports and their processing information. Use `status` to filter by import state, and `after` or
-     * `before` to navigate results by cursor.
+     * Lists contact imports and their processing information. Use `status` to filter by import
+     * state, and `after` or `before` to navigate results by cursor.
      */
     fun listImportsPaginated(
         status: ContactsListImportsStatus? = null,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ContactImport> {
         return dev.octri.showcase.resend.methods.Contacts.contactsListImportsPaginated(
             clientConfig,
@@ -160,20 +176,20 @@ class ContactsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists contact imports and their processing information. Use `status` to filter by import state, and `after` or
-     * `before` to navigate results by cursor.
+     * Lists contact imports and their processing information. Use `status` to filter by import
+     * state, and `after` or `before` to navigate results by cursor.
      */
     fun listImportsPages(
         status: ContactsListImportsStatus? = null,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListContactImportsResponseSuccess, ContactImport>> {
         return dev.octri.showcase.resend.methods.Contacts.contactsListImportsPages(
             clientConfig,
@@ -181,29 +197,36 @@ class ContactsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a contact import by its identifier. Use the import record to review its status, timestamps, and
-     * processing counts.
+     * Retrieves a contact import by its identifier. Use the import record to review its status,
+     * timestamps, and processing counts.
      */
-    suspend fun getImport(id: String, options: RequestOptions? = null): GetContactImportResponseSuccess {
-        return dev.octri.showcase.resend.methods.Contacts.contactsGetImport(clientConfig, id, options)
+    suspend fun getImport(
+        id: String,
+        options: RequestOptions? = null,
+    ): GetContactImportResponseSuccess {
+        return dev.octri.showcase.resend.methods.Contacts.contactsGetImport(
+            clientConfig,
+            id,
+            options,
+        )
     }
 
     /**
-     * Retrieves a contact by its ID or email address. Use this operation to inspect the contact's profile, subscription
-     * status, and custom properties.
+     * Retrieves a contact by its ID or email address. Use this operation to inspect the contact's
+     * profile, subscription status, and custom properties.
      */
     suspend fun get(id: String, options: RequestOptions? = null): GetContactResponseSuccess {
         return dev.octri.showcase.resend.methods.Contacts.contactsGet(clientConfig, id, options)
     }
 
     /**
-     * Updates a contact identified by its ID or email address. Include only the profile, subscription, or custom
-     * property fields you want to change.
+     * Updates a contact identified by its ID or email address. Include only the profile,
+     * subscription, or custom property fields you want to change.
      */
     suspend fun update(
         id: String,
@@ -212,7 +235,7 @@ class ContactsNamespace(private val clientConfig: ClientConfig) {
         lastName: String? = null,
         unsubscribed: Boolean? = null,
         properties: Map<String, Any?>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateContactResponseSuccess {
         return dev.octri.showcase.resend.methods.Contacts.contactsUpdate(
             clientConfig,
@@ -222,28 +245,28 @@ class ContactsNamespace(private val clientConfig: ClientConfig) {
             lastName,
             unsubscribed,
             properties,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a contact identified by its ID or email address. Use this operation to remove the contact from the
-     * contacts resource.
+     * Deletes a contact identified by its ID or email address. Use this operation to remove the
+     * contact from the contacts resource.
      */
     suspend fun remove(id: String, options: RequestOptions? = null): RemoveContactResponseSuccess {
         return dev.octri.showcase.resend.methods.Contacts.contactsRemove(clientConfig, id, options)
     }
 
     /**
-     * Lists the segments associated with a contact. Use `contact_id` to select the contact and `after` or `before` to
-     * position results relative to a cursor.
+     * Lists the segments associated with a contact. Use `contact_id` to select the contact and
+     * `after` or `before` to position results relative to a cursor.
      */
     suspend fun listSegments(
         contactId: String,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListContactSegmentsResponseSuccess {
         return dev.octri.showcase.resend.methods.Contacts.contactsListSegments(
             clientConfig,
@@ -251,20 +274,20 @@ class ContactsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the segments associated with a contact. Use `contact_id` to select the contact and `after` or `before` to
-     * position results relative to a cursor.
+     * Lists the segments associated with a contact. Use `contact_id` to select the contact and
+     * `after` or `before` to position results relative to a cursor.
      */
     fun listSegmentsPaginated(
         contactId: String,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListContactSegmentsResponseSuccessDataItem> {
         return dev.octri.showcase.resend.methods.Contacts.contactsListSegmentsPaginated(
             clientConfig,
@@ -272,75 +295,77 @@ class ContactsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the segments associated with a contact. Use `contact_id` to select the contact and `after` or `before` to
-     * position results relative to a cursor.
+     * Lists the segments associated with a contact. Use `contact_id` to select the contact and
+     * `after` or `before` to position results relative to a cursor.
      */
     fun listSegmentsPages(
         contactId: String,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListContactSegmentsResponseSuccess, ListContactSegmentsResponseSuccessDataItem>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<ListContactSegmentsResponseSuccess, ListContactSegmentsResponseSuccessDataItem>
+    > {
         return dev.octri.showcase.resend.methods.Contacts.contactsListSegmentsPages(
             clientConfig,
             contactId,
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Adds a contact to a segment. Supply the contact’s ID or email address and the segment ID to select the membership
-     * to create.
+     * Adds a contact to a segment. Supply the contact’s ID or email address and the segment ID to
+     * select the membership to create.
      */
     suspend fun addSegment(
         contactId: String,
         segmentId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AddContactToSegmentResponseSuccess {
         return dev.octri.showcase.resend.methods.Contacts.contactsAddSegment(
             clientConfig,
             contactId,
             segmentId,
-            options
+            options,
         )
     }
 
     /**
-     * Removes a contact from a segment. Supply the contact’s ID or email address and the segment ID to select the
-     * membership to remove.
+     * Removes a contact from a segment. Supply the contact’s ID or email address and the segment ID
+     * to select the membership to remove.
      */
     suspend fun removeSegment(
         contactId: String,
         segmentId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RemoveContactFromSegmentResponseSuccess {
         return dev.octri.showcase.resend.methods.Contacts.contactsRemoveSegment(
             clientConfig,
             contactId,
             segmentId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the topics and subscription statuses associated with a contact. Use `contact_id` to select the contact and
-     * `after` or `before` to position results relative to a cursor.
+     * Lists the topics and subscription statuses associated with a contact. Use `contact_id` to
+     * select the contact and `after` or `before` to position results relative to a cursor.
      */
     suspend fun listTopics(
         contactId: String,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetContactTopicsResponseSuccess {
         return dev.octri.showcase.resend.methods.Contacts.contactsListTopics(
             clientConfig,
@@ -348,20 +373,20 @@ class ContactsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the topics and subscription statuses associated with a contact. Use `contact_id` to select the contact and
-     * `after` or `before` to position results relative to a cursor.
+     * Lists the topics and subscription statuses associated with a contact. Use `contact_id` to
+     * select the contact and `after` or `before` to position results relative to a cursor.
      */
     fun listTopicsPaginated(
         contactId: String,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<GetContactTopicsResponseSuccessDataItem> {
         return dev.octri.showcase.resend.methods.Contacts.contactsListTopicsPaginated(
             clientConfig,
@@ -369,20 +394,20 @@ class ContactsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the topics and subscription statuses associated with a contact. Use `contact_id` to select the contact and
-     * `after` or `before` to position results relative to a cursor.
+     * Lists the topics and subscription statuses associated with a contact. Use `contact_id` to
+     * select the contact and `after` or `before` to position results relative to a cursor.
      */
     fun listTopicsPages(
         contactId: String,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<GetContactTopicsResponseSuccess, GetContactTopicsResponseSuccessDataItem>> {
         return dev.octri.showcase.resend.methods.Contacts.contactsListTopicsPages(
             clientConfig,
@@ -390,30 +415,43 @@ class ContactsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Updates a contact’s subscriptions to topics. Supply the required `topics` array with each topic ID and its
-     * subscription status.
+     * Updates a contact’s subscriptions to topics. Supply the required `topics` array with each
+     * topic ID and its subscription status.
      */
     suspend fun updateTopics(
         contactId: String,
-        topics: List<dev.octri.showcase.resend.methods.Contacts.UpdateContactTopicsOptionsTopicsItem>,
-        options: RequestOptions? = null
+        topics:
+            List<dev.octri.showcase.resend.methods.Contacts.UpdateContactTopicsOptionsTopicsItem>,
+        options: RequestOptions? = null,
     ): UpdateContactTopicsResponseSuccess {
-        return dev.octri.showcase.resend.methods.Contacts.contactsUpdateTopics(clientConfig, contactId, topics, options)
+        return dev.octri.showcase.resend.methods.Contacts.contactsUpdateTopics(
+            clientConfig,
+            contactId,
+            topics,
+            options,
+        )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ContactsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ContactsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates a contact with an email address and optional profile, subscription, and grouping details. Include
-         * `email`; you can also set custom `properties`, add `segments`, or configure `topics`.
+         * Creates a contact with an email address and optional profile, subscription, and grouping
+         * details. Include `email`; you can also set custom `properties`, add `segments`, or
+         * configure `topics`.
          */
         suspend fun create(
             email: String,
@@ -421,10 +459,14 @@ class ContactsNamespace(private val clientConfig: ClientConfig) {
             lastName: String? = null,
             unsubscribed: Boolean? = null,
             properties: Map<String, Any?>? = null,
-            segments: List<dev.octri.showcase.resend.methods.Contacts.CreateContactOptionsSegmentsItem>? = null,
-            topics: List<dev.octri.showcase.resend.methods.Contacts.CreateContactOptionsTopicsItem>? = null,
+            segments:
+                List<dev.octri.showcase.resend.methods.Contacts.CreateContactOptionsSegmentsItem>? =
+                null,
+            topics:
+                List<dev.octri.showcase.resend.methods.Contacts.CreateContactOptionsTopicsItem>? =
+                null,
             audienceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CreateContactResponseSuccess> {
             return dev.octri.showcase.resend.methods.Contacts.contactsCreateWithRawResponse(
                 clientConfig,
@@ -436,32 +478,33 @@ class ContactsNamespace(private val clientConfig: ClientConfig) {
                 segments,
                 topics,
                 audienceId,
-                options
+                options,
             )
         }
 
         /**
-         * Lists contacts, with each result including contact information. Use `after` or `before` to navigate results
-         * by cursor, and `limit` to control the number of items returned.
+         * Lists contacts, with each result including contact information. Use `after` or `before`
+         * to navigate results by cursor, and `limit` to control the number of items returned.
          */
         suspend fun list(
             limit: Long? = null,
             after: String? = null,
             before: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListContactsResponseSuccess> {
             return dev.octri.showcase.resend.methods.Contacts.contactsListWithRawResponse(
                 clientConfig,
                 limit,
                 after,
                 before,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a contact import from a CSV file. Include the file and optionally provide a column mapping, conflict
-         * strategy, segments, or topic subscriptions for imported contacts.
+         * Creates a contact import from a CSV file. Include the file and optionally provide a
+         * column mapping, conflict strategy, segments, or topic subscriptions for imported
+         * contacts.
          */
         suspend fun createImport(
             file: SdkClient.UploadFile,
@@ -469,7 +512,7 @@ class ContactsNamespace(private val clientConfig: ClientConfig) {
             onConflict: CreateContactImportOptionsOnConflictEnum? = null,
             segments: String? = null,
             topics: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CreateContactImportResponseSuccess> {
             return dev.octri.showcase.resend.methods.Contacts.contactsCreateImportWithRawResponse(
                 clientConfig,
@@ -478,20 +521,20 @@ class ContactsNamespace(private val clientConfig: ClientConfig) {
                 onConflict,
                 segments,
                 topics,
-                options
+                options,
             )
         }
 
         /**
-         * Lists contact imports and their processing information. Use `status` to filter by import state, and `after`
-         * or `before` to navigate results by cursor.
+         * Lists contact imports and their processing information. Use `status` to filter by import
+         * state, and `after` or `before` to navigate results by cursor.
          */
         suspend fun listImports(
             status: ContactsListImportsStatus? = null,
             limit: Long? = null,
             after: String? = null,
             before: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListContactImportsResponseSuccess> {
             return dev.octri.showcase.resend.methods.Contacts.contactsListImportsWithRawResponse(
                 clientConfig,
@@ -499,36 +542,43 @@ class ContactsNamespace(private val clientConfig: ClientConfig) {
                 limit,
                 after,
                 before,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a contact import by its identifier. Use the import record to review its status, timestamps, and
-         * processing counts.
+         * Retrieves a contact import by its identifier. Use the import record to review its status,
+         * timestamps, and processing counts.
          */
         suspend fun getImport(
             id: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GetContactImportResponseSuccess> {
             return dev.octri.showcase.resend.methods.Contacts.contactsGetImportWithRawResponse(
                 clientConfig,
                 id,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a contact by its ID or email address. Use this operation to inspect the contact's profile,
-         * subscription status, and custom properties.
+         * Retrieves a contact by its ID or email address. Use this operation to inspect the
+         * contact's profile, subscription status, and custom properties.
          */
-        suspend fun get(id: String, options: RequestOptions? = null): SdkResponse<GetContactResponseSuccess> {
-            return dev.octri.showcase.resend.methods.Contacts.contactsGetWithRawResponse(clientConfig, id, options)
+        suspend fun get(
+            id: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<GetContactResponseSuccess> {
+            return dev.octri.showcase.resend.methods.Contacts.contactsGetWithRawResponse(
+                clientConfig,
+                id,
+                options,
+            )
         }
 
         /**
-         * Updates a contact identified by its ID or email address. Include only the profile, subscription, or custom
-         * property fields you want to change.
+         * Updates a contact identified by its ID or email address. Include only the profile,
+         * subscription, or custom property fields you want to change.
          */
         suspend fun update(
             id: String,
@@ -537,7 +587,7 @@ class ContactsNamespace(private val clientConfig: ClientConfig) {
             lastName: String? = null,
             unsubscribed: Boolean? = null,
             properties: Map<String, Any?>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<UpdateContactResponseSuccess> {
             return dev.octri.showcase.resend.methods.Contacts.contactsUpdateWithRawResponse(
                 clientConfig,
@@ -547,28 +597,35 @@ class ContactsNamespace(private val clientConfig: ClientConfig) {
                 lastName,
                 unsubscribed,
                 properties,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a contact identified by its ID or email address. Use this operation to remove the contact from the
-         * contacts resource.
+         * Deletes a contact identified by its ID or email address. Use this operation to remove the
+         * contact from the contacts resource.
          */
-        suspend fun remove(id: String, options: RequestOptions? = null): SdkResponse<RemoveContactResponseSuccess> {
-            return dev.octri.showcase.resend.methods.Contacts.contactsRemoveWithRawResponse(clientConfig, id, options)
+        suspend fun remove(
+            id: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<RemoveContactResponseSuccess> {
+            return dev.octri.showcase.resend.methods.Contacts.contactsRemoveWithRawResponse(
+                clientConfig,
+                id,
+                options,
+            )
         }
 
         /**
-         * Lists the segments associated with a contact. Use `contact_id` to select the contact and `after` or `before`
-         * to position results relative to a cursor.
+         * Lists the segments associated with a contact. Use `contact_id` to select the contact and
+         * `after` or `before` to position results relative to a cursor.
          */
         suspend fun listSegments(
             contactId: String,
             limit: Long? = null,
             after: String? = null,
             before: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListContactSegmentsResponseSuccess> {
             return dev.octri.showcase.resend.methods.Contacts.contactsListSegmentsWithRawResponse(
                 clientConfig,
@@ -576,54 +633,54 @@ class ContactsNamespace(private val clientConfig: ClientConfig) {
                 limit,
                 after,
                 before,
-                options
+                options,
             )
         }
 
         /**
-         * Adds a contact to a segment. Supply the contact’s ID or email address and the segment ID to select the
-         * membership to create.
+         * Adds a contact to a segment. Supply the contact’s ID or email address and the segment ID
+         * to select the membership to create.
          */
         suspend fun addSegment(
             contactId: String,
             segmentId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AddContactToSegmentResponseSuccess> {
             return dev.octri.showcase.resend.methods.Contacts.contactsAddSegmentWithRawResponse(
                 clientConfig,
                 contactId,
                 segmentId,
-                options
+                options,
             )
         }
 
         /**
-         * Removes a contact from a segment. Supply the contact’s ID or email address and the segment ID to select the
-         * membership to remove.
+         * Removes a contact from a segment. Supply the contact’s ID or email address and the
+         * segment ID to select the membership to remove.
          */
         suspend fun removeSegment(
             contactId: String,
             segmentId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RemoveContactFromSegmentResponseSuccess> {
             return dev.octri.showcase.resend.methods.Contacts.contactsRemoveSegmentWithRawResponse(
                 clientConfig,
                 contactId,
                 segmentId,
-                options
+                options,
             )
         }
 
         /**
-         * Lists the topics and subscription statuses associated with a contact. Use `contact_id` to select the contact
-         * and `after` or `before` to position results relative to a cursor.
+         * Lists the topics and subscription statuses associated with a contact. Use `contact_id` to
+         * select the contact and `after` or `before` to position results relative to a cursor.
          */
         suspend fun listTopics(
             contactId: String,
             limit: Long? = null,
             after: String? = null,
             before: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GetContactTopicsResponseSuccess> {
             return dev.octri.showcase.resend.methods.Contacts.contactsListTopicsWithRawResponse(
                 clientConfig,
@@ -631,26 +688,28 @@ class ContactsNamespace(private val clientConfig: ClientConfig) {
                 limit,
                 after,
                 before,
-                options
+                options,
             )
         }
 
         /**
-         * Updates a contact’s subscriptions to topics. Supply the required `topics` array with each topic ID and its
-         * subscription status.
+         * Updates a contact’s subscriptions to topics. Supply the required `topics` array with each
+         * topic ID and its subscription status.
          */
         suspend fun updateTopics(
             contactId: String,
-            topics: List<dev.octri.showcase.resend.methods.Contacts.UpdateContactTopicsOptionsTopicsItem>,
-            options: RequestOptions? = null
+            topics:
+                List<
+                    dev.octri.showcase.resend.methods.Contacts.UpdateContactTopicsOptionsTopicsItem
+                >,
+            options: RequestOptions? = null,
         ): SdkResponse<UpdateContactTopicsResponseSuccess> {
             return dev.octri.showcase.resend.methods.Contacts.contactsUpdateTopicsWithRawResponse(
                 clientConfig,
                 contactId,
                 topics,
-                options
+                options,
             )
         }
-
     }
 }

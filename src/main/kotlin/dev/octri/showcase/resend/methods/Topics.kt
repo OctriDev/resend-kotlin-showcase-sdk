@@ -25,16 +25,16 @@ import kotlinx.coroutines.flow.Flow
 object Topics {
 
     /**
-     * Creates a topic for organizing contact subscriptions. Supply `name` and `default_subscription`, and optionally
-     * set a description and visibility; visibility defaults to private when omitted.
+     * Creates a topic for organizing contact subscriptions. Supply `name` and
+     * `default_subscription`, and optionally set a description and visibility; visibility defaults
+     * to private when omitted.
      *
      * @param name The name of the topic. Max 50 characters.
-     * @param defaultSubscription The default subscription status for the topic.
-     *   Cannot be changed after creation.
+     * @param defaultSubscription The default subscription status for the topic. Cannot be changed
+     *   after creation.
      * @param description A description of the topic. Max 200 characters.
-     * @param visibility The visibility of the topic. Public topics are visible to
-     *   all contacts on the unsubscribe page. Private topics are only visible to
-     *   opted-in contacts.
+     * @param visibility The visibility of the topic. Public topics are visible to all contacts on
+     *   the unsubscribe page. Private topics are only visible to opted-in contacts.
      */
     suspend fun topicsCreate(
         clientConfig: ClientConfig,
@@ -42,26 +42,30 @@ object Topics {
         defaultSubscription: CreateTopicOptionsDefaultSubscriptionEnum,
         description: String? = null,
         visibility: CreateTopicOptionsVisibilityEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateTopicResponseSuccess {
         return topicsCreateWithRawResponse(
-            clientConfig,
-            name,
-            defaultSubscription,
-            description,
-            visibility,
-            options
-        ).data
+                clientConfig,
+                name,
+                defaultSubscription,
+                description,
+                visibility,
+                options,
+            )
+            .data
     }
 
-    /** [topicsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [topicsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun topicsCreateWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
         defaultSubscription: CreateTopicOptionsDefaultSubscriptionEnum,
         description: String? = null,
         visibility: CreateTopicOptionsVisibilityEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateTopicResponseSuccess> {
         Validation.validateLength("name", name, Validation.LengthOpts(max = 50))
 
@@ -74,21 +78,22 @@ object Topics {
                 "POST",
                 "/topics",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "default_subscription" to defaultSubscription,
-                    "description" to SdkClient.omitIfNull(description),
-                    "visibility" to SdkClient.omitIfNull(visibility)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "default_subscription" to defaultSubscription,
+                        "description" to SdkClient.omitIfNull(description),
+                        "visibility" to SdkClient.omitIfNull(visibility),
+                    ),
                 operationId = "topicsCreate",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists topics with cursor-based pagination. Use `after` or `before` to navigate results and `limit` to control the
-     * number of topics returned.
+     * Lists topics with cursor-based pagination. Use `after` or `before` to navigate results and
+     * `limit` to control the number of topics returned.
      *
      * @param limit Number of items to return.
      * @param after Return items after this cursor.
@@ -99,18 +104,21 @@ object Topics {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListTopicsResponseSuccess {
         return topicsListWithRawResponse(clientConfig, limit, after, before, options).data
     }
 
-    /** [topicsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [topicsList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun topicsListWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListTopicsResponseSuccess> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -121,20 +129,21 @@ object Topics {
                 "GET",
                 "/topics",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                    ),
                 operationId = "topicsList",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists topics with cursor-based pagination. Use `after` or `before` to navigate results and `limit` to control the
-     * number of topics returned.
+     * Lists topics with cursor-based pagination. Use `after` or `before` to navigate results and
+     * `limit` to control the number of topics returned.
      *
      * @param limit Number of items to return.
      * @param after Return items after this cursor.
@@ -145,7 +154,7 @@ object Topics {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListTopicsResponseSuccessDataItem> =
         sdkItems(topicsListPages(clientConfig, limit, after, before, options))
 
@@ -155,34 +164,38 @@ object Topics {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListTopicsResponseSuccess, ListTopicsResponseSuccessDataItem>> = sdkPages(after) { position ->
-        val answer = topicsList(clientConfig, limit, position, before, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore == true) found.last().id else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListTopicsResponseSuccess, ListTopicsResponseSuccessDataItem>> =
+        sdkPages(after) { position ->
+            val answer = topicsList(clientConfig, limit, position, before, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore == true) found.last().id else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves a topic by its identifier. Use the topic ID to look up its name, subscription default, visibility, and
-     * other details.
+     * Retrieves a topic by its identifier. Use the topic ID to look up its name, subscription
+     * default, visibility, and other details.
      *
      * @param id The Topic ID.
      */
     suspend fun topicsGet(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetTopicResponseSuccess {
         return topicsGetWithRawResponse(clientConfig, id, options).data
     }
 
-    /** [topicsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [topicsGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun topicsGetWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetTopicResponseSuccess> {
         return SdkClient.request<GetTopicResponseSuccess>(
             SdkClient.RequestSpec(
@@ -190,14 +203,14 @@ object Topics {
                 "/topics/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
                 operationId = "topicsGet",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates the name, description, or visibility of an existing topic. Supply only the fields you want to change;
-     * `visibility` must be `public` or `private`.
+     * Updates the name, description, or visibility of an existing topic. Supply only the fields you
+     * want to change; `visibility` must be `public` or `private`.
      *
      * @param id The Topic ID.
      * @param name The name of the topic. Max 50 characters.
@@ -210,19 +223,23 @@ object Topics {
         name: String? = null,
         description: String? = null,
         visibility: UpdateTopicOptionsVisibilityEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateTopicResponseSuccess {
-        return topicsUpdateWithRawResponse(clientConfig, id, name, description, visibility, options).data
+        return topicsUpdateWithRawResponse(clientConfig, id, name, description, visibility, options)
+            .data
     }
 
-    /** [topicsUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [topicsUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun topicsUpdateWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         name: String? = null,
         description: String? = null,
         visibility: UpdateTopicOptionsVisibilityEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateTopicResponseSuccess> {
         if (name != null) {
             Validation.validateLength("name", name, Validation.LengthOpts(max = 50))
@@ -237,13 +254,14 @@ object Topics {
                 "PATCH",
                 "/topics/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "description" to SdkClient.omitIfNull(description),
-                    "visibility" to SdkClient.omitIfNull(visibility)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "description" to SdkClient.omitIfNull(description),
+                        "visibility" to SdkClient.omitIfNull(visibility),
+                    ),
                 operationId = "topicsUpdate",
-                options = options
+                options = options,
             )
         )
     }
@@ -256,16 +274,19 @@ object Topics {
     suspend fun topicsRemove(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RemoveTopicResponseSuccess {
         return topicsRemoveWithRawResponse(clientConfig, id, options).data
     }
 
-    /** [topicsRemove], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [topicsRemove], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun topicsRemoveWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RemoveTopicResponseSuccess> {
         return SdkClient.request<RemoveTopicResponseSuccess>(
             SdkClient.RequestSpec(
@@ -273,9 +294,8 @@ object Topics {
                 "/topics/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
                 operationId = "topicsRemove",
-                options = options
+                options = options,
             )
         )
     }
-
 }

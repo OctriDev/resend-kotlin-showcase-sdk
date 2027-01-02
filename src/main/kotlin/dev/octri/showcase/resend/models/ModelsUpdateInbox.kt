@@ -9,95 +9,55 @@ import dev.octri.showcase.resend.SdkResource
 import java.time.OffsetDateTime
 
 data class UpdateInboxDraftResponseSuccess(
-    /**
-     * The object type.
-     */
+    /** The object type. */
     @JsonProperty("object") val `object`: String,
-    /**
-     * The ID of the draft.
-     */
+    /** The ID of the draft. */
     val id: String,
     /**
-     * `reply` when the draft replies to an email in an existing thread. `standalone` when the draft starts a new
-     * thread.
+     * `reply` when the draft replies to an email in an existing thread. `standalone` when the draft
+     * starts a new thread.
      */
     val type: InboxDraftTypeEnum,
-    /**
-     * The recipients. `null` or empty when no recipients are set.
-     */
+    /** The recipients. `null` or empty when no recipients are set. */
     @get:JsonInclude val to: List<String>?,
-    /**
-     * The CC recipients.
-     */
+    /** The CC recipients. */
     val cc: List<String>,
-    /**
-     * The BCC recipients.
-     */
+    /** The BCC recipients. */
     val bcc: List<String>,
-    /**
-     * The subject.
-     */
+    /** The subject. */
     @get:JsonInclude val subject: String?,
-    /**
-     * The HTML body.
-     */
+    /** The HTML body. */
     @get:JsonInclude val html: String?,
-    /**
-     * The plain text body. A reply draft created without a body has an empty string.
-     */
+    /** The plain text body. A reply draft created without a body has an empty string. */
     @get:JsonInclude val text: String?,
-    /**
-     * The Thread ID when the draft is a reply. `null` otherwise.
-     */
+    /** The Thread ID when the draft is a reply. `null` otherwise. */
     @get:JsonInclude @JsonProperty("thread_id") val threadId: String?,
-    /**
-     * The Email ID the draft replies to. `null` otherwise.
-     */
+    /** The Email ID the draft replies to. `null` otherwise. */
     @get:JsonInclude @JsonProperty("reply_to_email_id") val replyToEmailId: String?,
     /**
      * The ID of the outbound email queued when the draft was sent. `null` until the draft is sent.
      */
     @get:JsonInclude @JsonProperty("email_id") val emailId: String?,
-    /**
-     * Timestamp when the draft was created.
-     */
+    /** Timestamp when the draft was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * Timestamp when the draft was last saved.
-     */
+    /** Timestamp when the draft was last saved. */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * The files stored on the draft.
-     */
-    val attachments: List<InboxDraftAttachment>
+    /** The files stored on the draft. */
+    val attachments: List<InboxDraftAttachment>,
 ) : SdkResource()
 
-/**
- * The summary of a single thread.
- */
+/** The summary of a single thread. */
 data class UpdateInboxThreadResponseSuccess(
-    /**
-     * The object type.
-     */
+    /** The object type. */
     @JsonProperty("object") val `object`: String,
-    /**
-     * The ID of the thread.
-     */
+    /** The ID of the thread. */
     val id: String,
-    /**
-     * The subject of the thread.
-     */
+    /** The subject of the thread. */
     @get:JsonInclude val subject: String?,
-    /**
-     * The folder the thread is in.
-     */
+    /** The folder the thread is in. */
     val folder: InboxThreadSummaryFolderEnum,
-    /**
-     * The labels attached to the thread.
-     */
+    /** The labels attached to the thread. */
     val labels: List<InboxThreadLabel>,
-    /**
-     * True only when every email in the thread is read.
-     */
-    val read: Boolean
+    /** True only when every email in the thread is read. */
+    val read: Boolean,
 ) : SdkResource()

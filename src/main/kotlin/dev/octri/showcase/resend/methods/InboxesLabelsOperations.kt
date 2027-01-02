@@ -15,8 +15,8 @@ import dev.octri.showcase.resend.models.UpdateInboxLabelResponseSuccess
 
 internal object InboxesListLabelsOperation {
     /**
-     * Lists the labels attached to an inbox, ordered from oldest to newest. Use this endpoint to retrieve the inbox’s
-     * labels; the complete list is returned without pagination.
+     * Lists the labels attached to an inbox, ordered from oldest to newest. Use this endpoint to
+     * retrieve the inbox’s labels; the complete list is returned without pagination.
      *
      * Returns every label on the inbox, oldest first. The list is not paginated.
      *
@@ -25,16 +25,19 @@ internal object InboxesListLabelsOperation {
     suspend fun inboxesListLabels(
         clientConfig: ClientConfig,
         inboxId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListInboxLabelsResponseSuccess {
         return inboxesListLabelsWithRawResponse(clientConfig, inboxId, options).data
     }
 
-    /** [inboxesListLabels], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [inboxesListLabels], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun inboxesListLabelsWithRawResponse(
         clientConfig: ClientConfig,
         inboxId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListInboxLabelsResponseSuccess> {
         Validation.validateUuid("inbox_id", inboxId)
 
@@ -44,7 +47,7 @@ internal object InboxesListLabelsOperation {
                 "/inboxes/${SdkClient.encodePathSegment(inboxId, name = "inbox_id")}/labels",
                 config = clientConfig,
                 operationId = "inboxesListLabels",
-                options = options
+                options = options,
             )
         )
     }
@@ -52,36 +55,40 @@ internal object InboxesListLabelsOperation {
 
 internal object InboxesCreateLabelOperation {
     /**
-     * Creates a named, colored label on an inbox. Supply a `name` between 1 and 64 characters; names are unique per
-     * inbox, without regard to case, and `color` defaults to a random dashboard palette color when omitted.
+     * Creates a named, colored label on an inbox. Supply a `name` between 1 and 64 characters;
+     * names are unique per inbox, without regard to case, and `color` defaults to a random
+     * dashboard palette color when omitted.
      *
-     * A label is a named, colored tag that belongs to one inbox. An inbox can have at most 100 labels. Label names are
-     * unique per inbox, compared without case. A duplicate name or a full inbox returns a 422 validation_error.
+     * A label is a named, colored tag that belongs to one inbox. An inbox can have at most 100
+     * labels. Label names are unique per inbox, compared without case. A duplicate name or a full
+     * inbox returns a 422 validation_error.
      *
      * @param inboxId The Inbox ID. An email address is not accepted.
-     * @param name The name of the label. Max 64 characters. Leading and trailing
-     *   whitespace is trimmed. Must not match another label on the inbox, compared
-     *   without case.
-     * @param color The color of the label, as a `#RRGGBB` hex color. It is stored in
-     *   uppercase. When omitted, a random color from the dashboard palette is used.
+     * @param name The name of the label. Max 64 characters. Leading and trailing whitespace is
+     *   trimmed. Must not match another label on the inbox, compared without case.
+     * @param color The color of the label, as a `#RRGGBB` hex color. It is stored in uppercase.
+     *   When omitted, a random color from the dashboard palette is used.
      */
     suspend fun inboxesCreateLabel(
         clientConfig: ClientConfig,
         inboxId: String,
         name: String,
         color: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateInboxLabelResponseSuccess {
         return inboxesCreateLabelWithRawResponse(clientConfig, inboxId, name, color, options).data
     }
 
-    /** [inboxesCreateLabel], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [inboxesCreateLabel], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun inboxesCreateLabelWithRawResponse(
         clientConfig: ClientConfig,
         inboxId: String,
         name: String,
         color: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateInboxLabelResponseSuccess> {
         Validation.validateUuid("inbox_id", inboxId)
 
@@ -98,7 +105,7 @@ internal object InboxesCreateLabelOperation {
                 config = clientConfig,
                 body = SdkClient.bodyMap("name" to name, "color" to SdkClient.omitIfNull(color)),
                 operationId = "inboxesCreateLabel",
-                options = options
+                options = options,
             )
         )
     }
@@ -106,19 +113,19 @@ internal object InboxesCreateLabelOperation {
 
 internal object InboxesUpdateLabelOperation {
     /**
-     * Updates the name or color of an inbox label. Supply only the fields you want to change; omitted fields keep their
-     * current values, and a new name must remain unique on the inbox without regard to case.
+     * Updates the name or color of an inbox label. Supply only the fields you want to change;
+     * omitted fields keep their current values, and a new name must remain unique on the inbox
+     * without regard to case.
      *
-     * Renames or recolors a label. Omitted fields keep their current value. A new name must not match another label on
-     * the inbox, compared without case, or the request returns a 422 validation_error.
+     * Renames or recolors a label. Omitted fields keep their current value. A new name must not
+     * match another label on the inbox, compared without case, or the request returns a 422
+     * validation_error.
      *
      * @param inboxId The Inbox ID. An email address is not accepted.
      * @param labelId The Label ID.
-     * @param name A new name for the label. Max 64 characters. Leading and trailing
-     *   whitespace is trimmed. Must not match another label on the inbox, compared
-     *   without case.
-     * @param color A new color for the label, as a `#RRGGBB` hex color. It is stored
-     *   in uppercase.
+     * @param name A new name for the label. Max 64 characters. Leading and trailing whitespace is
+     *   trimmed. Must not match another label on the inbox, compared without case.
+     * @param color A new color for the label, as a `#RRGGBB` hex color. It is stored in uppercase.
      */
     suspend fun inboxesUpdateLabel(
         clientConfig: ClientConfig,
@@ -126,19 +133,30 @@ internal object InboxesUpdateLabelOperation {
         labelId: String,
         name: String? = null,
         color: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateInboxLabelResponseSuccess {
-        return inboxesUpdateLabelWithRawResponse(clientConfig, inboxId, labelId, name, color, options).data
+        return inboxesUpdateLabelWithRawResponse(
+                clientConfig,
+                inboxId,
+                labelId,
+                name,
+                color,
+                options,
+            )
+            .data
     }
 
-    /** [inboxesUpdateLabel], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [inboxesUpdateLabel], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun inboxesUpdateLabelWithRawResponse(
         clientConfig: ClientConfig,
         inboxId: String,
         labelId: String,
         name: String? = null,
         color: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateInboxLabelResponseSuccess> {
         Validation.validateUuid("inbox_id", inboxId)
 
@@ -158,9 +176,13 @@ internal object InboxesUpdateLabelOperation {
                 "/inboxes/${SdkClient.encodePathSegment(inboxId, name = "inbox_id")}/labels" +
                     "/${SdkClient.encodePathSegment(labelId, name = "label_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap("name" to SdkClient.omitIfNull(name), "color" to SdkClient.omitIfNull(color)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "color" to SdkClient.omitIfNull(color),
+                    ),
                 operationId = "inboxesUpdateLabel",
-                options = options
+                options = options,
             )
         )
     }
@@ -168,8 +190,8 @@ internal object InboxesUpdateLabelOperation {
 
 internal object InboxesRemoveLabelOperation {
     /**
-     * Deletes a label from an inbox and removes it from every thread that carries it. Use this endpoint when you want
-     * to remove the label itself as well as its associations with threads.
+     * Deletes a label from an inbox and removes it from every thread that carries it. Use this
+     * endpoint when you want to remove the label itself as well as its associations with threads.
      *
      * Deletes the label and removes it from every thread that carries it.
      *
@@ -180,17 +202,20 @@ internal object InboxesRemoveLabelOperation {
         clientConfig: ClientConfig,
         inboxId: String,
         labelId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RemoveInboxLabelResponseSuccess {
         return inboxesRemoveLabelWithRawResponse(clientConfig, inboxId, labelId, options).data
     }
 
-    /** [inboxesRemoveLabel], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [inboxesRemoveLabel], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun inboxesRemoveLabelWithRawResponse(
         clientConfig: ClientConfig,
         inboxId: String,
         labelId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RemoveInboxLabelResponseSuccess> {
         Validation.validateUuid("inbox_id", inboxId)
 
@@ -203,7 +228,7 @@ internal object InboxesRemoveLabelOperation {
                     "/${SdkClient.encodePathSegment(labelId, name = "label_id")}",
                 config = clientConfig,
                 operationId = "inboxesRemoveLabel",
-                options = options
+                options = options,
             )
         )
     }

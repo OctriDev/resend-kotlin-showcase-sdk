@@ -6,11 +6,12 @@ package dev.octri.showcase.resend.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class AutomationsListStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AutomationsListStatus && value == other.value
+class AutomationsListStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AutomationsListStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -19,15 +20,17 @@ class AutomationsListStatus private constructor(
         @JvmField val DISABLED = AutomationsListStatus("disabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AutomationsListStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = AutomationsListStatus(value)
     }
 }
 
-class ContactsListImportsStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ContactsListImportsStatus && value == other.value
+class ContactsListImportsStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ContactsListImportsStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -38,15 +41,16 @@ class ContactsListImportsStatus private constructor(
         @JvmField val FAILED = ContactsListImportsStatus("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContactsListImportsStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContactsListImportsStatus(value)
     }
 }
 
-class GetMetricsDimension private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetMetricsDimension private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is GetMetricsDimension && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -57,15 +61,17 @@ class GetMetricsDimension private constructor(
         @JvmField val BROADCAST = GetMetricsDimension("broadcast")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetMetricsDimension(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetMetricsDimension(value)
     }
 }
 
-class GetMetricsGranularity private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetMetricsGranularity && value == other.value
+class GetMetricsGranularity private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetMetricsGranularity && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -76,15 +82,16 @@ class GetMetricsGranularity private constructor(
         @JvmField val MONTHLY = GetMetricsGranularity("monthly")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetMetricsGranularity(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetMetricsGranularity(value)
     }
 }
 
-class GetMetricsMetric private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetMetricsMetric private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is GetMetricsMetric && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -113,15 +120,17 @@ class GetMetricsMetric private constructor(
         @JvmField val UNSUBSCRIBE_RATE = GetMetricsMetric("unsubscribe_rate")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetMetricsMetric(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetMetricsMetric(value)
     }
 }
 
-class InboxesListThreadsFolder private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is InboxesListThreadsFolder && value == other.value
+class InboxesListThreadsFolder private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is InboxesListThreadsFolder && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -133,15 +142,17 @@ class InboxesListThreadsFolder private constructor(
         @JvmField val TRASH = InboxesListThreadsFolder("trash")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InboxesListThreadsFolder(value)
+        @JvmStatic
+        fun fromValue(value: String) = InboxesListThreadsFolder(value)
     }
 }
 
-class InboxesSearchThreadsFolder private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is InboxesSearchThreadsFolder && value == other.value
+class InboxesSearchThreadsFolder private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is InboxesSearchThreadsFolder && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -153,15 +164,17 @@ class InboxesSearchThreadsFolder private constructor(
         @JvmField val TRASH = InboxesSearchThreadsFolder("trash")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InboxesSearchThreadsFolder(value)
+        @JvmStatic
+        fun fromValue(value: String) = InboxesSearchThreadsFolder(value)
     }
 }
 
-class ListRecipientsBounceType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ListRecipientsBounceType && value == other.value
+class ListRecipientsBounceType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ListRecipientsBounceType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -171,15 +184,16 @@ class ListRecipientsBounceType private constructor(
         @JvmField val UNDETERMINED = ListRecipientsBounceType("undetermined")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListRecipientsBounceType(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListRecipientsBounceType(value)
     }
 }
 
-class ListRecipientsType private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListRecipientsType private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ListRecipientsType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -194,15 +208,17 @@ class ListRecipientsType private constructor(
         @JvmField val SUPPRESSED = ListRecipientsType("suppressed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListRecipientsType(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListRecipientsType(value)
     }
 }
 
-class SuppressionsListOrigin private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SuppressionsListOrigin && value == other.value
+class SuppressionsListOrigin private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SuppressionsListOrigin && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -212,6 +228,7 @@ class SuppressionsListOrigin private constructor(
         @JvmField val MANUAL = SuppressionsListOrigin("manual")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SuppressionsListOrigin(value)
+        @JvmStatic
+        fun fromValue(value: String) = SuppressionsListOrigin(value)
     }
 }

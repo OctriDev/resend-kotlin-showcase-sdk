@@ -6,8 +6,6 @@ package dev.octri.showcase.resend.models
 import dev.octri.showcase.resend.SdkResource
 
 data class WebhookEventFailed(
-    /**
-     * Reason for the email failure (e.g., `reached_daily_quota`).
-     */
+    /** Reason for the email failure (e.g., `reached_daily_quota`). */
     val reason: String
 ) : SdkResource()

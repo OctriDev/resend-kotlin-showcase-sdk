@@ -11,23 +11,15 @@ import dev.octri.showcase.resend.SdkResource
 import java.time.OffsetDateTime
 
 data class InboxThreadAssignedEvent(
-    /**
-     * The event type.
-     */
+    /** The event type. */
     val type: InboxThreadAssignedEventTypeEnum,
-    /**
-     * Timestamp when the event was emitted.
-     */
+    /** Timestamp when the event was emitted. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * The data of an `inbox.thread.assigned` event.
-     */
-    val data: InboxThreadAssignedEventData
+    /** The data of an `inbox.thread.assigned` event. */
+    val data: InboxThreadAssignedEventData,
 ) : SdkResource()
 
-/**
- * The event type.
- */
+/** The event type. */
 enum class InboxThreadAssignedEventTypeEnum(@JsonValue val value: String) {
     INBOX_THREAD_ASSIGNED("inbox.thread.assigned");
 
@@ -36,63 +28,42 @@ enum class InboxThreadAssignedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The data of an `inbox.thread.assigned` event.
- */
+/** The data of an `inbox.thread.assigned` event. */
 data class InboxThreadAssignedEventData(
-    /**
-     * The email of the member the thread is now assigned to.
-     */
+    /** The email of the member the thread is now assigned to. */
     @get:JsonInclude @JsonProperty("assignee_email") val assigneeEmail: String?,
-    /**
-     * The email of the member who made the assignment. Null when no member made it.
-     */
+    /** The email of the member who made the assignment. Null when no member made it. */
     @get:JsonInclude @JsonProperty("assigned_by_email") val assignedByEmail: String?,
-    /**
-     * The email of the member the thread was assigned to before. Null when it was unassigned.
-     */
+    /** The email of the member the thread was assigned to before. Null when it was unassigned. */
     @get:JsonInclude @JsonProperty("previous_assignee_email") val previousAssigneeEmail: String?,
-    /**
-     * What made the change.
-     */
+    /** What made the change. */
     val source: InboxEventSource,
-    /**
-     * The ID of the inbox.
-     */
+    /** The ID of the inbox. */
     @JsonProperty("inbox_id") val inboxId: String,
-    /**
-     * The ID of the thread.
-     */
+    /** The ID of the thread. */
     @JsonProperty("thread_id") val threadId: String,
-    /**
-     * The thread as it is when the webhook is sent. Absent when the thread no longer exists.
-     */
-    val thread: InboxThreadSummary? = null
+    /** The thread as it is when the webhook is sent. Absent when the thread no longer exists. */
+    val thread: InboxThreadSummary? = null,
 ) : SdkResource()
 
 data class InboxThreadCreatedEvent(
-    /**
-     * The event type.
-     */
+    /** The event type. */
     val type: InboxThreadCreatedEventTypeEnum,
-    /**
-     * Timestamp when the event was emitted.
-     */
+    /** Timestamp when the event was emitted. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     /**
      * The data of an `inbox.thread.created`, `inbox.email.received` or `inbox.email.sent` event.
      */
-    val data: InboxThreadEmailEventData
+    val data: InboxThreadEmailEventData,
 ) : SdkResource()
 
-/**
- * The event type.
- */
+/** The event type. */
 enum class InboxThreadCreatedEventTypeEnum(@JsonValue val value: String) {
     INBOX_THREAD_CREATED("inbox.thread.created");
 
@@ -101,60 +72,41 @@ enum class InboxThreadCreatedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The data of an `inbox.thread.created`, `inbox.email.received` or `inbox.email.sent` event.
- */
+/** The data of an `inbox.thread.created`, `inbox.email.received` or `inbox.email.sent` event. */
 data class InboxThreadEmailEventData(
-    /**
-     * What made the change.
-     */
+    /** What made the change. */
     val source: InboxEventSource,
-    /**
-     * The ID of the inbox.
-     */
+    /** The ID of the inbox. */
     @JsonProperty("inbox_id") val inboxId: String,
-    /**
-     * The ID of the thread.
-     */
+    /** The ID of the thread. */
     @JsonProperty("thread_id") val threadId: String,
-    /**
-     * The ID of the email.
-     */
+    /** The ID of the email. */
     @JsonProperty("email_id") val emailId: String,
-    /**
-     * The thread as it is when the webhook is sent. Absent when the thread no longer exists.
-     */
+    /** The thread as it is when the webhook is sent. Absent when the thread no longer exists. */
     val thread: InboxThreadSummary? = null,
     /**
-     * The email as it is when the webhook is sent, without `html` or `text`. Fetch the body with Retrieve Thread Email.
-     * Absent when the email no longer exists.
+     * The email as it is when the webhook is sent, without `html` or `text`. Fetch the body with
+     * Retrieve Thread Email. Absent when the email no longer exists.
      */
-    val email: InboxEventEmail? = null
+    val email: InboxEventEmail? = null,
 ) : SdkResource()
 
 data class InboxThreadFolderUpdatedEvent(
-    /**
-     * The event type.
-     */
+    /** The event type. */
     val type: InboxThreadFolderUpdatedEventTypeEnum,
-    /**
-     * Timestamp when the event was emitted.
-     */
+    /** Timestamp when the event was emitted. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * The data of an `inbox.thread.folder.updated` event.
-     */
-    val data: InboxThreadFolderUpdatedEventData
+    /** The data of an `inbox.thread.folder.updated` event. */
+    val data: InboxThreadFolderUpdatedEventData,
 ) : SdkResource()
 
-/**
- * The event type.
- */
+/** The event type. */
 enum class InboxThreadFolderUpdatedEventTypeEnum(@JsonValue val value: String) {
     INBOX_THREAD_FOLDER_UPDATED("inbox.thread.folder.updated");
 
@@ -163,50 +115,36 @@ enum class InboxThreadFolderUpdatedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The data of an `inbox.thread.folder.updated` event.
- */
+/** The data of an `inbox.thread.folder.updated` event. */
 data class InboxThreadFolderUpdatedEventData(
-    /**
-     * The folder the thread was in.
-     */
+    /** The folder the thread was in. */
     val from: InboxThreadFolderUpdatedEventDataFromEnum,
-    /**
-     * The folder the thread moved to.
-     */
+    /** The folder the thread moved to. */
     val to: InboxThreadFolderUpdatedEventDataToEnum,
-    /**
-     * What made the change.
-     */
+    /** What made the change. */
     val source: InboxEventSource,
-    /**
-     * The ID of the inbox.
-     */
+    /** The ID of the inbox. */
     @JsonProperty("inbox_id") val inboxId: String,
-    /**
-     * The ID of the thread.
-     */
+    /** The ID of the thread. */
     @JsonProperty("thread_id") val threadId: String,
-    /**
-     * The thread as it is when the webhook is sent. Absent when the thread no longer exists.
-     */
-    val thread: InboxThreadSummary? = null
+    /** The thread as it is when the webhook is sent. Absent when the thread no longer exists. */
+    val thread: InboxThreadSummary? = null,
 ) : SdkResource()
 
-/**
- * The folder the thread was in.
- */
-class InboxThreadFolderUpdatedEventDataFromEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The folder the thread was in. */
+class InboxThreadFolderUpdatedEventDataFromEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is InboxThreadFolderUpdatedEventDataFromEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -217,18 +155,19 @@ class InboxThreadFolderUpdatedEventDataFromEnum private constructor(
         @JvmField val TRASH = InboxThreadFolderUpdatedEventDataFromEnum("trash")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InboxThreadFolderUpdatedEventDataFromEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = InboxThreadFolderUpdatedEventDataFromEnum(value)
     }
 }
 
-/**
- * The folder the thread moved to.
- */
-class InboxThreadFolderUpdatedEventDataToEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is InboxThreadFolderUpdatedEventDataToEnum && value == other.value
+/** The folder the thread moved to. */
+class InboxThreadFolderUpdatedEventDataToEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is InboxThreadFolderUpdatedEventDataToEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -239,28 +178,24 @@ class InboxThreadFolderUpdatedEventDataToEnum private constructor(
         @JvmField val TRASH = InboxThreadFolderUpdatedEventDataToEnum("trash")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InboxThreadFolderUpdatedEventDataToEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = InboxThreadFolderUpdatedEventDataToEnum(value)
     }
 }
 
 data class InboxThreadLabelsUpdatedEvent(
-    /**
-     * The event type.
-     */
+    /** The event type. */
     val type: InboxThreadLabelsUpdatedEventTypeEnum,
-    /**
-     * Timestamp when the event was emitted.
-     */
+    /** Timestamp when the event was emitted. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     /**
-     * The data of an `inbox.thread.labels.updated` event. One event carries one label, in either `added` or `removed`.
+     * The data of an `inbox.thread.labels.updated` event. One event carries one label, in either
+     * `added` or `removed`.
      */
-    val data: InboxThreadLabelsUpdatedEventData
+    val data: InboxThreadLabelsUpdatedEventData,
 ) : SdkResource()
 
-/**
- * The event type.
- */
+/** The event type. */
 enum class InboxThreadLabelsUpdatedEventTypeEnum(@JsonValue val value: String) {
     INBOX_THREAD_LABELS_UPDATED("inbox.thread.labels.updated");
 
@@ -269,59 +204,41 @@ enum class InboxThreadLabelsUpdatedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * The data of an `inbox.thread.labels.updated` event. One event carries one label, in either `added` or `removed`.
+ * The data of an `inbox.thread.labels.updated` event. One event carries one label, in either
+ * `added` or `removed`.
  */
 data class InboxThreadLabelsUpdatedEventData(
-    /**
-     * The labels applied to the thread.
-     */
+    /** The labels applied to the thread. */
     val added: List<InboxThreadLabel>,
-    /**
-     * The labels removed from the thread.
-     */
+    /** The labels removed from the thread. */
     val removed: List<InboxThreadLabel>,
-    /**
-     * What made the change.
-     */
+    /** What made the change. */
     val source: InboxEventSource,
-    /**
-     * The ID of the inbox.
-     */
+    /** The ID of the inbox. */
     @JsonProperty("inbox_id") val inboxId: String,
-    /**
-     * The ID of the thread.
-     */
+    /** The ID of the thread. */
     @JsonProperty("thread_id") val threadId: String,
-    /**
-     * The thread as it is when the webhook is sent. Absent when the thread no longer exists.
-     */
-    val thread: InboxThreadSummary? = null
+    /** The thread as it is when the webhook is sent. Absent when the thread no longer exists. */
+    val thread: InboxThreadSummary? = null,
 ) : SdkResource()
 
 data class InboxThreadUnassignedEvent(
-    /**
-     * The event type.
-     */
+    /** The event type. */
     val type: InboxThreadUnassignedEventTypeEnum,
-    /**
-     * Timestamp when the event was emitted.
-     */
+    /** Timestamp when the event was emitted. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * The data of an `inbox.thread.unassigned` event.
-     */
-    val data: InboxThreadUnassignedEventData
+    /** The data of an `inbox.thread.unassigned` event. */
+    val data: InboxThreadUnassignedEventData,
 ) : SdkResource()
 
-/**
- * The event type.
- */
+/** The event type. */
 enum class InboxThreadUnassignedEventTypeEnum(@JsonValue val value: String) {
     INBOX_THREAD_UNASSIGNED("inbox.thread.unassigned");
 
@@ -330,33 +247,22 @@ enum class InboxThreadUnassignedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The data of an `inbox.thread.unassigned` event.
- */
+/** The data of an `inbox.thread.unassigned` event. */
 data class InboxThreadUnassignedEventData(
-    /**
-     * The email of the member the thread was assigned to.
-     */
+    /** The email of the member the thread was assigned to. */
     @get:JsonInclude @JsonProperty("previous_assignee_email") val previousAssigneeEmail: String?,
-    /**
-     * What made the change.
-     */
+    /** What made the change. */
     val source: InboxEventSource,
-    /**
-     * The ID of the inbox.
-     */
+    /** The ID of the inbox. */
     @JsonProperty("inbox_id") val inboxId: String,
-    /**
-     * The ID of the thread.
-     */
+    /** The ID of the thread. */
     @JsonProperty("thread_id") val threadId: String,
-    /**
-     * The thread as it is when the webhook is sent. Absent when the thread no longer exists.
-     */
-    val thread: InboxThreadSummary? = null
+    /** The thread as it is when the webhook is sent. Absent when the thread no longer exists. */
+    val thread: InboxThreadSummary? = null,
 ) : SdkResource()

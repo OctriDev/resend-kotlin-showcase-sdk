@@ -20,76 +20,47 @@ import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.resend.SdkResource
 
 data class CreateBatchEmailsResponseDataItem(
-    /**
-     * The ID of the sent email.
-     */
+    /** The ID of the sent email. */
     val id: String? = null
 ) : SdkResource()
 
-data class CreateBatchEmailsResponse(
-    val data: List<CreateBatchEmailsResponseDataItem>? = null
-) : SdkResource()
+data class CreateBatchEmailsResponse(val data: List<CreateBatchEmailsResponseDataItem>? = null) :
+    SdkResource()
 
 data class Email(
-    /**
-     * The type of object.
-     */
+    /** The type of object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * The ID of the email.
-     */
+    /** The ID of the email. */
     val id: String? = null,
-    /**
-     * The Message-ID header value of the email.
-     */
+    /** The Message-ID header value of the email. */
     @JsonProperty("message_id") val messageId: String? = null,
     val to: List<String>? = null,
-    /**
-     * The email address of the sender.
-     */
+    /** The email address of the sender. */
     val from: String? = null,
-    /**
-     * The date and time the email was created.
-     */
+    /** The date and time the email was created. */
     @JsonProperty("created_at") val createdAt: String? = null,
-    /**
-     * The subject line of the email.
-     */
+    /** The subject line of the email. */
     val subject: String? = null,
-    /**
-     * The HTML body of the email.
-     */
+    /** The HTML body of the email. */
     val html: String? = null,
-    /**
-     * The plain text body of the email.
-     */
+    /** The plain text body of the email. */
     val text: String? = null,
-    /**
-     * The email addresses of the blind carbon copy recipients.
-     */
+    /** The email addresses of the blind carbon copy recipients. */
     val bcc: List<String>? = null,
-    /**
-     * The email addresses of the carbon copy recipients.
-     */
+    /** The email addresses of the carbon copy recipients. */
     val cc: List<String>? = null,
-    /**
-     * The email addresses to which replies should be sent.
-     */
+    /** The email addresses to which replies should be sent. */
     @JsonProperty("reply_to") val replyTo: List<String>? = null,
-    /**
-     * The status of the email.
-     */
-    @JsonProperty("last_event") val lastEvent: EmailLastEventEnum? = null
+    /** The status of the email. */
+    @JsonProperty("last_event") val lastEvent: EmailLastEventEnum? = null,
 ) : SdkResource()
 
-/**
- * The status of the email.
- */
-class EmailLastEventEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The status of the email. */
+class EmailLastEventEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is EmailLastEventEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -108,39 +79,28 @@ class EmailLastEventEnum private constructor(
         @JvmField val SUPPRESSED = EmailLastEventEnum("suppressed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = EmailLastEventEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = EmailLastEventEnum(value)
     }
 }
 
 /**
- * A single breakdown row. Which dimension fields are present depends on the requested `dimensions`; which metric fields
- * are present depends on the requested `metrics`.
+ * A single breakdown row. Which dimension fields are present depends on the requested `dimensions`;
+ * which metric fields are present depends on the requested `metrics`.
  */
 data class EmailMetricsDataRow(
-    /**
-     * Present when `period` is in `dimensions`.
-     */
+    /** Present when `period` is in `dimensions`. */
     val period: String? = null,
-    /**
-     * Present when `domain` is in `dimensions`.
-     */
+    /** Present when `domain` is in `dimensions`. */
     @JsonProperty("domain_id") val domainId: String? = null,
-    /**
-     * Present when `domain` is in `dimensions`.
-     */
+    /** Present when `domain` is in `dimensions`. */
     @JsonProperty("domain_name") val domainName: String? = null,
-    /**
-     * Present when `email` is in `dimensions`.
-     */
+    /** Present when `email` is in `dimensions`. */
     @JsonProperty("email_id") val emailId: String? = null,
-    /**
-     * Present when `broadcast` is in `dimensions`.
-     */
+    /** Present when `broadcast` is in `dimensions`. */
     @JsonProperty("broadcast_id") val broadcastId: String? = null,
-    /**
-     * Present when `broadcast` is in `dimensions`.
-     */
-    @JsonProperty("broadcast_name") val broadcastName: String? = null
+    /** Present when `broadcast` is in `dimensions`. */
+    @JsonProperty("broadcast_name") val broadcastName: String? = null,
 ) : SdkResource() {
     @field:JsonAnySetter
     @get:JsonAnyGetter
@@ -148,14 +108,10 @@ data class EmailMetricsDataRow(
 }
 
 data class EmailTemplateInput(
-    /**
-     * The id of the published email template.
-     */
+    /** The id of the published email template. */
     val id: String,
-    /**
-     * Template variables object with key/value pairs.
-     */
-    val variables: Map<String, EmailTemplateInputVariablesValue>? = null
+    /** Template variables object with key/value pairs. */
+    val variables: Map<String, EmailTemplateInputVariablesValue>? = null,
 ) : SdkResource()
 
 @JsonDeserialize(using = EmailTemplateInputVariablesValue.Deserializer::class)
@@ -169,69 +125,64 @@ sealed interface EmailTemplateInputVariablesValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    EmailTemplateInputVariablesValue::class.java,
-                    "no EmailTemplateInputVariablesValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        EmailTemplateInputVariablesValue::class.java,
+                        "no EmailTemplateInputVariablesValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : EmailTemplateInputVariablesValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : EmailTemplateInputVariablesValue
 
     companion object {
         fun of(value: String): EmailTemplateInputVariablesValue = StringValue(value)
+
         fun of(value: Double): EmailTemplateInputVariablesValue = DoubleValue(value)
     }
 }
 
 data class GetEmailsMetricsResponse(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * The start of the requested date range, as an ISO 8601 datetime.
-     */
+    /** The start of the requested date range, as an ISO 8601 datetime. */
     @JsonProperty("start_date") val startDate: String? = null,
-    /**
-     * The end of the requested date range, as an ISO 8601 datetime.
-     */
+    /** The end of the requested date range, as an ISO 8601 datetime. */
     @JsonProperty("end_date") val endDate: String? = null,
-    /**
-     * The metrics included in the response.
-     */
+    /** The metrics included in the response. */
     val metrics: List<String>? = null,
-    /**
-     * The dimensions the response is broken down by.
-     */
+    /** The dimensions the response is broken down by. */
     val dimensions: List<GetEmailsMetricsResponseDimensionsItemEnum>? = null,
-    /**
-     * The bucket size used when `period` is in `dimensions`.
-     */
+    /** The bucket size used when `period` is in `dimensions`. */
     val granularity: GetEmailsMetricsResponseGranularityEnum? = null,
-    /**
-     * The requested metrics, totaled over the whole date range.
-     */
+    /** The requested metrics, totaled over the whole date range. */
     val totals: Map<String, Double>? = null,
     /**
-     * One row per unique combination of the requested `dimensions`. Omitted when `dimensions` is empty.
+     * One row per unique combination of the requested `dimensions`. Omitted when `dimensions` is
+     * empty.
      */
-    val data: List<EmailMetricsDataRow>? = null
+    val data: List<EmailMetricsDataRow>? = null,
 ) : SdkResource()
 
-class GetEmailsMetricsResponseDimensionsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetEmailsMetricsResponseDimensionsItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetEmailsMetricsResponseDimensionsItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -242,18 +193,19 @@ class GetEmailsMetricsResponseDimensionsItemEnum private constructor(
         @JvmField val BROADCAST = GetEmailsMetricsResponseDimensionsItemEnum("broadcast")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetEmailsMetricsResponseDimensionsItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetEmailsMetricsResponseDimensionsItemEnum(value)
     }
 }
 
-/**
- * The bucket size used when `period` is in `dimensions`.
- */
-class GetEmailsMetricsResponseGranularityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetEmailsMetricsResponseGranularityEnum && value == other.value
+/** The bucket size used when `period` is in `dimensions`. */
+class GetEmailsMetricsResponseGranularityEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetEmailsMetricsResponseGranularityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -264,126 +216,92 @@ class GetEmailsMetricsResponseGranularityEnum private constructor(
         @JvmField val MONTHLY = GetEmailsMetricsResponseGranularityEnum("monthly")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetEmailsMetricsResponseGranularityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetEmailsMetricsResponseGranularityEnum(value)
     }
 }
 
 data class ListEmailsResponse(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Indicates if there are more results available.
-     */
+    /** Indicates if there are more results available. */
     @JsonProperty("has_more") val hasMore: Boolean? = null,
-    /**
-     * Array containing email information.
-     */
-    val data: List<Email>? = null
+    /** Array containing email information. */
+    val data: List<Email>? = null,
 ) : SdkResource()
 
 data class SendEmailRequest(
     /**
-     * Sender email address. To include a friendly name, use the format "Your Name <sender@domain.com>".
+     * Sender email address. To include a friendly name, use the format "Your Name
+     * <sender@domain.com>".
      */
     val from: String,
-    /**
-     * Recipient email address. For multiple addresses, send as an array of strings. Max 50.
-     */
+    /** Recipient email address. For multiple addresses, send as an array of strings. Max 50. */
     val to: List<String>,
-    /**
-     * Email subject.
-     */
+    /** Email subject. */
     val subject: String,
-    /**
-     * Bcc recipient email address. For multiple addresses, send as an array of strings.
-     */
+    /** Bcc recipient email address. For multiple addresses, send as an array of strings. */
     val bcc: List<String>? = null,
-    /**
-     * Cc recipient email address. For multiple addresses, send as an array of strings.
-     */
+    /** Cc recipient email address. For multiple addresses, send as an array of strings. */
     val cc: List<String>? = null,
-    /**
-     * Reply-to email address. For multiple addresses, send as an array of strings.
-     */
+    /** Reply-to email address. For multiple addresses, send as an array of strings. */
     @JsonProperty("reply_to") val replyTo: List<String>? = null,
-    /**
-     * The HTML version of the message.
-     */
+    /** The HTML version of the message. */
     val html: String? = null,
-    /**
-     * The plain text version of the message.
-     */
+    /** The plain text version of the message. */
     val text: String? = null,
-    /**
-     * Use a published template to send the email. If provided, do not include html or text.
-     */
+    /** Use a published template to send the email. If provided, do not include html or text. */
     val template: EmailTemplateInput? = null,
-    /**
-     * Custom headers to add to the email.
-     */
+    /** Custom headers to add to the email. */
     val headers: Map<String, Any>? = null,
-    /**
-     * Schedule email to be sent later. The date should be in ISO 8601 format.
-     */
+    /** Schedule email to be sent later. The date should be in ISO 8601 format. */
     @JsonProperty("scheduled_at") val scheduledAt: String? = null,
     val attachments: List<Attachment>? = null,
     val tags: List<Tag>? = null,
     /**
-     * The topic ID to scope the email to. If the recipient is a contact and opted-in to the topic, the email is sent.
-     * If opted-out, the email is not sent. If the recipient is not a contact, the email is sent if the topic's default
-     * subscription is opt_in.
+     * The topic ID to scope the email to. If the recipient is a contact and opted-in to the topic,
+     * the email is sent. If opted-out, the email is not sent. If the recipient is not a contact,
+     * the email is sent if the topic's default subscription is opt_in.
      */
-    @JsonProperty("topic_id") val topicId: String? = null
+    @JsonProperty("topic_id") val topicId: String? = null,
 ) : SdkResource()
 
 data class SendEmailResponse(
-    /**
-     * The ID of the sent email.
-     */
+    /** The ID of the sent email. */
     val id: String? = null
 ) : SdkResource()
 
 data class ShareEmailOptions(
     /**
-     * How long the link stays valid for, as a duration like `10m`, `2 hours`, or `1 day`. Defaults to `48h` and cannot
-     * exceed 48 hours.
+     * How long the link stays valid for, as a duration like `10m`, `2 hours`, or `1 day`. Defaults
+     * to `48h` and cannot exceed 48 hours.
      */
     @JsonProperty("expires_in") val expiresIn: String? = null
 ) : SdkResource()
 
 data class ShareEmailResponse(
-    /**
-     * The type of object.
-     */
+    /** The type of object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * The ID of the email.
-     */
+    /** The ID of the email. */
     val id: String? = null,
-    /**
-     * The shareable link, valid until it expires.
-     */
-    val url: String? = null
+    /** The shareable link, valid until it expires. */
+    val url: String? = null,
 ) : SdkResource()
 
 data class Tag(
     /**
-     * The name of the email tag. It can only contain ASCII letters (a–z, A–Z), numbers (0–9), underscores (_), or
-     * dashes (-). It can contain no more than 256 characters.
+     * The name of the email tag. It can only contain ASCII letters (a–z, A–Z), numbers (0–9),
+     * underscores (_), or dashes (-). It can contain no more than 256 characters.
      */
     val name: String? = null,
     /**
-     * The value of the email tag.It can only contain ASCII letters (a–z, A–Z), numbers (0–9), underscores (_), or
-     * dashes (-). It can contain no more than 256 characters.
+     * The value of the email tag.It can only contain ASCII letters (a–z, A–Z), numbers (0–9),
+     * underscores (_), or dashes (-). It can contain no more than 256 characters.
      */
-    val value: String? = null
+    val value: String? = null,
 ) : SdkResource()
 
 data class UpdateEmailOptions(
-    /**
-     * Schedule email to be sent later. The date should be in ISO 8601 format.
-     */
+    /** Schedule email to be sent later. The date should be in ISO 8601 format. */
     @JsonProperty("scheduled_at") val scheduledAt: String? = null
 ) : SdkResource()

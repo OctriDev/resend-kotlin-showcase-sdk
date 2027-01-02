@@ -33,33 +33,29 @@ import kotlinx.coroutines.flow.Flow
 object Emails {
 
     /**
-     * Sends an email to one or more recipients. Supply `from`, `to`, and `subject`; use either message content in
-     * `html` or `text`, or a published `template`. A successful response includes the sent email's identifier.
+     * Sends an email to one or more recipients. Supply `from`, `to`, and `subject`; use either
+     * message content in `html` or `text`, or a published `template`. A successful response
+     * includes the sent email's identifier.
      *
-     * @param from Sender email address. To include a friendly name, use the format
-     *   "Your Name <sender@domain.com>".
-     * @param to Recipient email address. For multiple addresses, send as an array of
-     *   strings. Max 50.
+     * @param from Sender email address. To include a friendly name, use the format "Your Name
+     *   <sender@domain.com>".
+     * @param to Recipient email address. For multiple addresses, send as an array of strings.
+     *   Max 50.
      * @param subject Email subject.
-     * @param idempotencyKey A unique identifier for the request to ensure emails are
-     *   only sent once. Learn more
-     * @param bcc Bcc recipient email address. For multiple addresses, send as an
-     *   array of strings.
-     * @param cc Cc recipient email address. For multiple addresses, send as an array
-     *   of strings.
-     * @param replyTo Reply-to email address. For multiple addresses, send as an
-     *   array of strings.
+     * @param idempotencyKey A unique identifier for the request to ensure emails are only sent
+     *   once. Learn more
+     * @param bcc Bcc recipient email address. For multiple addresses, send as an array of strings.
+     * @param cc Cc recipient email address. For multiple addresses, send as an array of strings.
+     * @param replyTo Reply-to email address. For multiple addresses, send as an array of strings.
      * @param html The HTML version of the message.
      * @param text The plain text version of the message.
-     * @param template Use a published template to send the email. If provided, do
-     *   not include html or text.
+     * @param template Use a published template to send the email. If provided, do not include html
+     *   or text.
      * @param headers Custom headers to add to the email.
-     * @param scheduledAt Schedule email to be sent later. The date should be in ISO
-     *   8601 format.
-     * @param topicId The topic ID to scope the email to. If the recipient is a
-     *   contact and opted-in to the topic, the email is sent. If opted-out, the email
-     *   is not sent. If the recipient is not a contact, the email is sent if the
-     *   topic's default subscription is opt_in.
+     * @param scheduledAt Schedule email to be sent later. The date should be in ISO 8601 format.
+     * @param topicId The topic ID to scope the email to. If the recipient is a contact and opted-in
+     *   to the topic, the email is sent. If opted-out, the email is not sent. If the recipient is
+     *   not a contact, the email is sent if the topic's default subscription is opt_in.
      */
     suspend fun emailsSend(
         clientConfig: ClientConfig,
@@ -78,30 +74,34 @@ object Emails {
         attachments: List<Attachment>? = null,
         tags: List<Tag>? = null,
         topicId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SendEmailResponse {
         return emailsSendWithRawResponse(
-            clientConfig,
-            from,
-            to,
-            subject,
-            idempotencyKey,
-            bcc,
-            cc,
-            replyTo,
-            html,
-            text,
-            template,
-            headers,
-            scheduledAt,
-            attachments,
-            tags,
-            topicId,
-            options
-        ).data
+                clientConfig,
+                from,
+                to,
+                subject,
+                idempotencyKey,
+                bcc,
+                cc,
+                replyTo,
+                html,
+                text,
+                template,
+                headers,
+                scheduledAt,
+                attachments,
+                tags,
+                topicId,
+                options,
+            )
+            .data
     }
 
-    /** [emailsSend], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [emailsSend], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun emailsSendWithRawResponse(
         clientConfig: ClientConfig,
         from: String,
@@ -119,12 +119,16 @@ object Emails {
         attachments: List<Attachment>? = null,
         tags: List<Tag>? = null,
         topicId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SendEmailResponse> {
         Validation.validateItems("to", to, Validation.LengthOpts(min = 1, max = 50))
 
         if (idempotencyKey != null) {
-            Validation.validateLength("Idempotency-Key", idempotencyKey, Validation.LengthOpts(max = 256))
+            Validation.validateLength(
+                "Idempotency-Key",
+                idempotencyKey,
+                Validation.LengthOpts(max = 256),
+            )
         }
 
         return SdkClient.request<SendEmailResponse>(
@@ -132,32 +136,36 @@ object Emails {
                 "POST",
                 "/emails",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "from" to from,
-                    "to" to to,
-                    "subject" to subject,
-                    "bcc" to SdkClient.omitIfNull(bcc),
-                    "cc" to SdkClient.omitIfNull(cc),
-                    "reply_to" to SdkClient.omitIfNull(replyTo),
-                    "html" to SdkClient.omitIfNull(html),
-                    "text" to SdkClient.omitIfNull(text),
-                    "template" to SdkClient.omitIfNull(template),
-                    "headers" to SdkClient.omitIfNull(headers),
-                    "scheduled_at" to SdkClient.omitIfNull(scheduledAt),
-                    "attachments" to SdkClient.omitIfNull(attachments),
-                    "tags" to SdkClient.omitIfNull(tags),
-                    "topic_id" to SdkClient.omitIfNull(topicId)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "from" to from,
+                        "to" to to,
+                        "subject" to subject,
+                        "bcc" to SdkClient.omitIfNull(bcc),
+                        "cc" to SdkClient.omitIfNull(cc),
+                        "reply_to" to SdkClient.omitIfNull(replyTo),
+                        "html" to SdkClient.omitIfNull(html),
+                        "text" to SdkClient.omitIfNull(text),
+                        "template" to SdkClient.omitIfNull(template),
+                        "headers" to SdkClient.omitIfNull(headers),
+                        "scheduled_at" to SdkClient.omitIfNull(scheduledAt),
+                        "attachments" to SdkClient.omitIfNull(attachments),
+                        "tags" to SdkClient.omitIfNull(tags),
+                        "topic_id" to SdkClient.omitIfNull(topicId),
+                    ),
                 operationId = "emailsSend",
-                extraHeaders = SdkClient.headers("Idempotency-Key" to SdkClient.headerValue(idempotencyKey, false)),
-                options = options
+                extraHeaders =
+                    SdkClient.headers(
+                        "Idempotency-Key" to SdkClient.headerValue(idempotencyKey, false)
+                    ),
+                options = options,
             )
         )
     }
 
     /**
-     * Lists emails with cursor-based pagination. Use `limit` to control the number of results and `after` or `before`
-     * to choose a pagination cursor.
+     * Lists emails with cursor-based pagination. Use `limit` to control the number of results and
+     * `after` or `before` to choose a pagination cursor.
      *
      * @param limit Number of items to return.
      * @param after Return items after this cursor.
@@ -168,18 +176,21 @@ object Emails {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListEmailsResponse {
         return emailsListWithRawResponse(clientConfig, limit, after, before, options).data
     }
 
-    /** [emailsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [emailsList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun emailsListWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListEmailsResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -190,20 +201,21 @@ object Emails {
                 "GET",
                 "/emails",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                    ),
                 operationId = "emailsList",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists emails with cursor-based pagination. Use `limit` to control the number of results and `after` or `before`
-     * to choose a pagination cursor.
+     * Lists emails with cursor-based pagination. Use `limit` to control the number of results and
+     * `after` or `before` to choose a pagination cursor.
      *
      * @param limit Number of items to return.
      * @param after Return items after this cursor.
@@ -214,9 +226,8 @@ object Emails {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<Email> =
-        sdkItems(emailsListPages(clientConfig, limit, after, before, options))
+        options: RequestOptions? = null,
+    ): Flow<Email> = sdkItems(emailsListPages(clientConfig, limit, after, before, options))
 
     /** The pages of [emailsListPaginated], each with the answer it came in. */
     fun emailsListPages(
@@ -224,30 +235,38 @@ object Emails {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListEmailsResponse, Email>> = sdkPages(after) { position ->
-        val answer = emailsList(clientConfig, limit, position, before, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore == true) found.last().id else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListEmailsResponse, Email>> =
+        sdkPages(after) { position ->
+            val answer = emailsList(clientConfig, limit, position, before, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore == true) found.last().id else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves a single email by its identifier. Use `email_id` to select the email whose message details and latest
-     * delivery event you want to inspect.
+     * Retrieves a single email by its identifier. Use `email_id` to select the email whose message
+     * details and latest delivery event you want to inspect.
      *
      * @param emailId The ID of the email.
      */
-    suspend fun emailsGet(clientConfig: ClientConfig, emailId: String, options: RequestOptions? = null): Email {
+    suspend fun emailsGet(
+        clientConfig: ClientConfig,
+        emailId: String,
+        options: RequestOptions? = null,
+    ): Email {
         return emailsGetWithRawResponse(clientConfig, emailId, options).data
     }
 
-    /** [emailsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [emailsGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun emailsGetWithRawResponse(
         clientConfig: ClientConfig,
         emailId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Email> {
         return SdkClient.request<Email>(
             SdkClient.RequestSpec(
@@ -255,30 +274,33 @@ object Emails {
                 "/emails/${SdkClient.encodePathSegment(emailId, name = "email_id")}",
                 config = clientConfig,
                 operationId = "emailsGet",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates the scheduled send time for a single email. Use `email_id` to identify the email whose schedule you want
-     * to change; the response contains its scheduled time.
+     * Updates the scheduled send time for a single email. Use `email_id` to identify the email
+     * whose schedule you want to change; the response contains its scheduled time.
      *
      * @param emailId The ID of the email.
      */
     suspend fun emailsUpdate(
         clientConfig: ClientConfig,
         emailId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateEmailOptions {
         return emailsUpdateWithRawResponse(clientConfig, emailId, options).data
     }
 
-    /** [emailsUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [emailsUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun emailsUpdateWithRawResponse(
         clientConfig: ClientConfig,
         emailId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateEmailOptions> {
         return SdkClient.request<UpdateEmailOptions>(
             SdkClient.RequestSpec(
@@ -286,26 +308,34 @@ object Emails {
                 "/emails/${SdkClient.encodePathSegment(emailId, name = "email_id")}",
                 config = clientConfig,
                 operationId = "emailsUpdate",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Cancels the scheduled send of an email. Use `email_id` to identify the email whose scheduled delivery you want to
-     * cancel; the response includes the email's current details and latest event.
+     * Cancels the scheduled send of an email. Use `email_id` to identify the email whose scheduled
+     * delivery you want to cancel; the response includes the email's current details and latest
+     * event.
      *
      * @param emailId The ID of the email.
      */
-    suspend fun emailsCancel(clientConfig: ClientConfig, emailId: String, options: RequestOptions? = null): Email {
+    suspend fun emailsCancel(
+        clientConfig: ClientConfig,
+        emailId: String,
+        options: RequestOptions? = null,
+    ): Email {
         return emailsCancelWithRawResponse(clientConfig, emailId, options).data
     }
 
-    /** [emailsCancel], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [emailsCancel], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun emailsCancelWithRawResponse(
         clientConfig: ClientConfig,
         emailId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Email> {
         return SdkClient.request<Email>(
             SdkClient.RequestSpec(
@@ -313,34 +343,37 @@ object Emails {
                 "/emails/${SdkClient.encodePathSegment(emailId, name = "email_id")}/cancel",
                 config = clientConfig,
                 operationId = "emailsCancel",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Creates a shareable link for a sent or received email. Use `email_id` to select the email and optionally set
-     * `expires_in` to a duration of up to 48 hours; the default is 48 hours.
+     * Creates a shareable link for a sent or received email. Use `email_id` to select the email and
+     * optionally set `expires_in` to a duration of up to 48 hours; the default is 48 hours.
      *
      * @param emailId The ID of the email.
-     * @param expiresIn How long the link stays valid for, as a duration like `10m`,
-     *   `2 hours`, or `1 day`. Defaults to `48h` and cannot exceed 48 hours.
+     * @param expiresIn How long the link stays valid for, as a duration like `10m`, `2 hours`, or
+     *   `1 day`. Defaults to `48h` and cannot exceed 48 hours.
      */
     suspend fun emailsShare(
         clientConfig: ClientConfig,
         emailId: String,
         expiresIn: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ShareEmailResponse {
         return emailsShareWithRawResponse(clientConfig, emailId, expiresIn, options).data
     }
 
-    /** [emailsShare], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [emailsShare], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun emailsShareWithRawResponse(
         clientConfig: ClientConfig,
         emailId: String,
         expiresIn: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ShareEmailResponse> {
         return SdkClient.request<ShareEmailResponse>(
             SdkClient.RequestSpec(
@@ -349,36 +382,44 @@ object Emails {
                 config = clientConfig,
                 body = SdkClient.bodyMap("expires_in" to SdkClient.omitIfNull(expiresIn)),
                 operationId = "emailsShare",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Submits a batch of email messages for sending, with up to 100 emails in the batch. Each message requires `from`,
-     * `to`, and `subject`; the response includes an ID for each submitted email.
+     * Submits a batch of email messages for sending, with up to 100 emails in the batch. Each
+     * message requires `from`, `to`, and `subject`; the response includes an ID for each submitted
+     * email.
      *
-     * @param idempotencyKey A unique identifier for the request to ensure emails are
-     *   only sent once. Learn more
+     * @param idempotencyKey A unique identifier for the request to ensure emails are only sent
+     *   once. Learn more
      */
     suspend fun emailsSendBatch(
         clientConfig: ClientConfig,
         idempotencyKey: String? = null,
         body: List<SendEmailRequest>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateBatchEmailsResponse {
         return emailsSendBatchWithRawResponse(clientConfig, idempotencyKey, body, options).data
     }
 
-    /** [emailsSendBatch], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [emailsSendBatch], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun emailsSendBatchWithRawResponse(
         clientConfig: ClientConfig,
         idempotencyKey: String? = null,
         body: List<SendEmailRequest>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateBatchEmailsResponse> {
         if (idempotencyKey != null) {
-            Validation.validateLength("Idempotency-Key", idempotencyKey, Validation.LengthOpts(max = 256))
+            Validation.validateLength(
+                "Idempotency-Key",
+                idempotencyKey,
+                Validation.LengthOpts(max = 256),
+            )
         }
 
         return SdkClient.request<CreateBatchEmailsResponse>(
@@ -388,22 +429,26 @@ object Emails {
                 config = clientConfig,
                 body = body,
                 operationId = "emailsSendBatch",
-                extraHeaders = SdkClient.headers("Idempotency-Key" to SdkClient.headerValue(idempotencyKey, false)),
-                options = options
+                extraHeaders =
+                    SdkClient.headers(
+                        "Idempotency-Key" to SdkClient.headerValue(idempotencyKey, false)
+                    ),
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the attachments for a sent email. Use `email_id` to select the email and `after` or `before` to paginate
-     * through its attachments; these cursor parameters cannot be used together.
+     * Lists the attachments for a sent email. Use `email_id` to select the email and `after` or
+     * `before` to paginate through its attachments; these cursor parameters cannot be used
+     * together.
      *
      * @param emailId The ID of the email.
      * @param limit Maximum number of attachments to return.
-     * @param after Pagination cursor to fetch results after this attachment ID.
-     *   Cannot be used with 'before'.
-     * @param before Pagination cursor to fetch results before this attachment ID.
-     *   Cannot be used with 'after'.
+     * @param after Pagination cursor to fetch results after this attachment ID. Cannot be used with
+     *   'before'.
+     * @param before Pagination cursor to fetch results before this attachment ID. Cannot be used
+     *   with 'after'.
      */
     suspend fun emailsListAttachments(
         clientConfig: ClientConfig,
@@ -411,19 +456,30 @@ object Emails {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListAttachmentsResponse {
-        return emailsListAttachmentsWithRawResponse(clientConfig, emailId, limit, after, before, options).data
+        return emailsListAttachmentsWithRawResponse(
+                clientConfig,
+                emailId,
+                limit,
+                after,
+                before,
+                options,
+            )
+            .data
     }
 
-    /** [emailsListAttachments], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [emailsListAttachments], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun emailsListAttachmentsWithRawResponse(
         clientConfig: ClientConfig,
         emailId: String,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListAttachmentsResponse> {
         Validation.validateUuid("email_id", emailId)
 
@@ -440,27 +496,29 @@ object Emails {
                 "GET",
                 "/emails/${SdkClient.encodePathSegment(emailId, name = "email_id")}/attachments",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                    ),
                 operationId = "emailsListAttachments",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the attachments for a sent email. Use `email_id` to select the email and `after` or `before` to paginate
-     * through its attachments; these cursor parameters cannot be used together.
+     * Lists the attachments for a sent email. Use `email_id` to select the email and `after` or
+     * `before` to paginate through its attachments; these cursor parameters cannot be used
+     * together.
      *
      * @param emailId The ID of the email.
      * @param limit Maximum number of attachments to return.
-     * @param after Pagination cursor to fetch results after this attachment ID.
-     *   Cannot be used with 'before'.
-     * @param before Pagination cursor to fetch results before this attachment ID.
-     *   Cannot be used with 'after'.
+     * @param after Pagination cursor to fetch results after this attachment ID. Cannot be used with
+     *   'before'.
+     * @param before Pagination cursor to fetch results before this attachment ID. Cannot be used
+     *   with 'after'.
      */
     fun emailsListAttachmentsPaginated(
         clientConfig: ClientConfig,
@@ -468,7 +526,7 @@ object Emails {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListAttachmentsResponseDataItem> =
         sdkItems(emailsListAttachmentsPages(clientConfig, emailId, limit, after, before, options))
 
@@ -479,18 +537,21 @@ object Emails {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListAttachmentsResponse, ListAttachmentsResponseDataItem>> = sdkPages(after) { position ->
-        val answer = emailsListAttachments(clientConfig, emailId, limit, position, before, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore == true) found.last().id else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListAttachmentsResponse, ListAttachmentsResponseDataItem>> =
+        sdkPages(after) { position ->
+            val answer =
+                emailsListAttachments(clientConfig, emailId, limit, position, before, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore == true) found.last().id else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves a single attachment for a sent email. Use `email_id` and `attachment_id` to identify the email and
-     * attachment; the response includes a signed download URL and its expiration time.
+     * Retrieves a single attachment for a sent email. Use `email_id` and `attachment_id` to
+     * identify the email and attachment; the response includes a signed download URL and its
+     * expiration time.
      *
      * @param emailId The ID of the email.
      * @param attachmentId The ID of the attachment.
@@ -499,17 +560,20 @@ object Emails {
         clientConfig: ClientConfig,
         emailId: String,
         attachmentId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RetrievedAttachment {
         return emailsGetAttachmentWithRawResponse(clientConfig, emailId, attachmentId, options).data
     }
 
-    /** [emailsGetAttachment], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [emailsGetAttachment], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun emailsGetAttachmentWithRawResponse(
         clientConfig: ClientConfig,
         emailId: String,
         attachmentId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RetrievedAttachment> {
         Validation.validateUuid("email_id", emailId)
 
@@ -522,39 +586,39 @@ object Emails {
                     "/${SdkClient.encodePathSegment(attachmentId, name = "attachment_id")}",
                 config = clientConfig,
                 operationId = "emailsGetAttachment",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Retrieves account-level email metrics for a date range, optionally broken down by dimensions. Use `metrics` and
-     * `dimensions` to choose the returned measures and breakdowns, and use the ID filters to restrict the data.
+     * Retrieves account-level email metrics for a date range, optionally broken down by dimensions.
+     * Use `metrics` and `dimensions` to choose the returned measures and breakdowns, and use the ID
+     * filters to restrict the data.
      *
-     * @param startDate The start of the date range, as an ISO 8601 date or datetime.
-     *   Must be on or before `end_date`. Defaults to 6 days before `end_date`.
-     * @param endDate The end of the date range, as an ISO 8601 date or datetime.
-     *   Values in the future are clamped to the current time. Defaults to now.
-     * @param timezone The IANA timezone (e.g. `America/New_York`) used to bucket
-     *   periods when `period` is in `dimensions`.
-     * @param granularity The bucket size used when `period` is in `dimensions`. The
-     *   date range can't produce more than 10,000 periods at the chosen granularity.
-     * @param metrics List of metrics to include in the response. Defaults to all
-     *   metrics. Accepts a comma-separated value, the parameter repeated, or a mix of
+     * @param startDate The start of the date range, as an ISO 8601 date or datetime. Must be on or
+     *   before `end_date`. Defaults to 6 days before `end_date`.
+     * @param endDate The end of the date range, as an ISO 8601 date or datetime. Values in the
+     *   future are clamped to the current time. Defaults to now.
+     * @param timezone The IANA timezone (e.g. `America/New_York`) used to bucket periods when
+     *   `period` is in `dimensions`.
+     * @param granularity The bucket size used when `period` is in `dimensions`. The date range
+     *   can't produce more than 10,000 periods at the chosen granularity.
+     * @param metrics List of metrics to include in the response. Defaults to all metrics. Accepts a
+     *   comma-separated value, the parameter repeated, or a mix of both.
+     * @param dimensions List of dimensions to break the response down by. `email` cannot be
+     *   combined with `broadcast`. Defaults to `[]`, returning a single `totals` row for the whole
+     *   range, with no `data`. Accepts a comma-separated value, the parameter repeated, or a mix of
      *   both.
-     * @param dimensions List of dimensions to break the response down by. `email`
-     *   cannot be combined with `broadcast`. Defaults to `[]`, returning a single
-     *   `totals` row for the whole range, with no `data`. Accepts a comma-separated
-     *   value, the parameter repeated, or a mix of both.
      * @param domainId List of sending domain IDs to restrict the response to, up to
-     *   100. Accepts a comma-separated value, the parameter repeated, or a mix of
-     *   both.
-     * @param emailId List of email IDs to restrict the response to, up to 100.
-     *   Cannot be combined with the `broadcast` dimension or `broadcast_id`. Accepts a
-     *   comma-separated value, the parameter repeated, or a mix of both.
+     *     100. Accepts a comma-separated value, the parameter repeated, or a mix of both.
+     *
+     * @param emailId List of email IDs to restrict the response to, up to 100. Cannot be combined
+     *   with the `broadcast` dimension or `broadcast_id`. Accepts a comma-separated value, the
+     *   parameter repeated, or a mix of both.
      * @param broadcastId List of broadcast IDs to restrict the response to, up to
-     *   100. Cannot be combined with the `email` dimension or `email_id`. Accepts a
-     *   comma-separated value, the parameter repeated, or a mix of both.
+     *     100. Cannot be combined with the `email` dimension or `email_id`. Accepts a
+     *          comma-separated value, the parameter repeated, or a mix of both.
      */
     suspend fun getMetrics(
         clientConfig: ClientConfig,
@@ -567,24 +631,28 @@ object Emails {
         domainId: List<String>? = null,
         emailId: List<String>? = null,
         broadcastId: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetEmailsMetricsResponse {
         return getMetricsWithRawResponse(
-            clientConfig,
-            startDate,
-            endDate,
-            timezone,
-            granularity,
-            metrics,
-            dimensions,
-            domainId,
-            emailId,
-            broadcastId,
-            options
-        ).data
+                clientConfig,
+                startDate,
+                endDate,
+                timezone,
+                granularity,
+                metrics,
+                dimensions,
+                domainId,
+                emailId,
+                broadcastId,
+                options,
+            )
+            .data
     }
 
-    /** [getMetrics], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getMetrics], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getMetricsWithRawResponse(
         clientConfig: ClientConfig,
         startDate: String? = null,
@@ -596,29 +664,28 @@ object Emails {
         domainId: List<String>? = null,
         emailId: List<String>? = null,
         broadcastId: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetEmailsMetricsResponse> {
         return SdkClient.request<GetEmailsMetricsResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/emails/metrics",
                 config = clientConfig,
-                query = mapOf(
-                    "start_date" to SdkClient.queryValue(startDate),
-                    "end_date" to SdkClient.queryValue(endDate),
-                    "timezone" to SdkClient.queryValue(timezone),
-                    "granularity" to SdkClient.queryValue(granularity),
-                    "metrics" to SdkClient.queryValue(metrics, explode = false),
-                    "dimensions" to
-                            SdkClient.queryValue(dimensions, explode = false), "domain_id" to
-                            SdkClient.queryValue(domainId, explode = false),
-                            "email_id" to SdkClient.queryValue(emailId, explode = false),
-                            "broadcast_id" to
-                            SdkClient.queryValue(broadcastId, explode = false)),
+                query =
+                    mapOf(
+                        "start_date" to SdkClient.queryValue(startDate),
+                        "end_date" to SdkClient.queryValue(endDate),
+                        "timezone" to SdkClient.queryValue(timezone),
+                        "granularity" to SdkClient.queryValue(granularity),
+                        "metrics" to SdkClient.queryValue(metrics, explode = false),
+                        "dimensions" to SdkClient.queryValue(dimensions, explode = false),
+                        "domain_id" to SdkClient.queryValue(domainId, explode = false),
+                        "email_id" to SdkClient.queryValue(emailId, explode = false),
+                        "broadcast_id" to SdkClient.queryValue(broadcastId, explode = false),
+                    ),
                 operationId = "getMetrics",
-                options = options
+                options = options,
             )
         )
     }
-
 }

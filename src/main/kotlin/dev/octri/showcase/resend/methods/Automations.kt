@@ -32,13 +32,13 @@ import kotlinx.coroutines.flow.Flow
 object Automations {
 
     /**
-     * Creates an automation workflow from its name, steps, and connections. Supply at least one step, including a
-     * `trigger` step, and configure each step with its key, type, and configuration. A 201 response returns the new
-     * automation's identifier.
+     * Creates an automation workflow from its name, steps, and connections. Supply at least one
+     * step, including a `trigger` step, and configure each step with its key, type, and
+     * configuration. A 201 response returns the new automation's identifier.
      *
      * @param name The name of the automation.
-     * @param steps The steps that compose the automation workflow. Must include at
-     *   least one `trigger` step.
+     * @param steps The steps that compose the automation workflow. Must include at least one
+     *   `trigger` step.
      * @param connections The connections between steps in the automation graph.
      * @param status The initial status of the automation. Defaults to `disabled`.
      */
@@ -48,19 +48,30 @@ object Automations {
         steps: List<AutomationStep>,
         connections: List<AutomationConnection>,
         status: CreateAutomationRequestStatusEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateAutomationResponse {
-        return automationsCreateWithRawResponse(clientConfig, name, steps, connections, status, options).data
+        return automationsCreateWithRawResponse(
+                clientConfig,
+                name,
+                steps,
+                connections,
+                status,
+                options,
+            )
+            .data
     }
 
-    /** [automationsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [automationsCreate], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun automationsCreateWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
         steps: List<AutomationStep>,
         connections: List<AutomationConnection>,
         status: CreateAutomationRequestStatusEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateAutomationResponse> {
         Validation.validateLength("name", name, Validation.LengthOpts(min = 1))
 
@@ -71,21 +82,23 @@ object Automations {
                 "POST",
                 "/automations",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "steps" to steps,
-                    "connections" to connections,
-                    "status" to SdkClient.omitIfNull(status)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "steps" to steps,
+                        "connections" to connections,
+                        "status" to SdkClient.omitIfNull(status),
+                    ),
                 operationId = "automationsCreate",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists automations, with optional filtering by status and cursor-based pagination. Use `status` to select enabled
-     * or disabled automations, and use `after` or `before` to navigate results.
+     * Lists automations, with optional filtering by status and cursor-based pagination. Use
+     * `status` to select enabled or disabled automations, and use `after` or `before` to navigate
+     * results.
      *
      * @param status Filter automations by status.
      * @param limit Number of items to return.
@@ -98,19 +111,23 @@ object Automations {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListAutomationsResponse {
-        return automationsListWithRawResponse(clientConfig, status, limit, after, before, options).data
+        return automationsListWithRawResponse(clientConfig, status, limit, after, before, options)
+            .data
     }
 
-    /** [automationsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [automationsList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun automationsListWithRawResponse(
         clientConfig: ClientConfig,
         status: AutomationsListStatus? = null,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListAutomationsResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -121,21 +138,23 @@ object Automations {
                 "GET",
                 "/automations",
                 config = clientConfig,
-                query = mapOf(
-                    "status" to SdkClient.queryValue(status),
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before)
-                ),
+                query =
+                    mapOf(
+                        "status" to SdkClient.queryValue(status),
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                    ),
                 operationId = "automationsList",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists automations, with optional filtering by status and cursor-based pagination. Use `status` to select enabled
-     * or disabled automations, and use `after` or `before` to navigate results.
+     * Lists automations, with optional filtering by status and cursor-based pagination. Use
+     * `status` to select enabled or disabled automations, and use `after` or `before` to navigate
+     * results.
      *
      * @param status Filter automations by status.
      * @param limit Number of items to return.
@@ -148,7 +167,7 @@ object Automations {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AutomationListItem> =
         sdkItems(automationsListPages(clientConfig, status, limit, after, before, options))
 
@@ -159,34 +178,38 @@ object Automations {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListAutomationsResponse, AutomationListItem>> = sdkPages(after) { position ->
-        val answer = automationsList(clientConfig, status, limit, position, before, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore == true) found.last().id else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListAutomationsResponse, AutomationListItem>> =
+        sdkPages(after) { position ->
+            val answer = automationsList(clientConfig, status, limit, position, before, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore == true) found.last().id else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves a single automation and its active workflow version. Use the automation details to inspect its status,
-     * timestamps, steps, and connections.
+     * Retrieves a single automation and its active workflow version. Use the automation details to
+     * inspect its status, timestamps, steps, and connections.
      *
      * @param automationId The ID of the automation.
      */
     suspend fun automationsGet(
         clientConfig: ClientConfig,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Automation {
         return automationsGetWithRawResponse(clientConfig, automationId, options).data
     }
 
-    /** [automationsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [automationsGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun automationsGetWithRawResponse(
         clientConfig: ClientConfig,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Automation> {
         Validation.validateUuid("automation_id", automationId)
 
@@ -197,23 +220,23 @@ object Automations {
                     "/${SdkClient.encodePathSegment(automationId, name = "automation_id")}",
                 config = clientConfig,
                 operationId = "automationsGet",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates an automation's name, status, or workflow graph. Supply at least one of `name`, `status`, or both `steps`
-     * and `connections`; workflow graph updates require both arrays together. Provide between 1 and 150 steps when
-     * updating the graph.
+     * Updates an automation's name, status, or workflow graph. Supply at least one of `name`,
+     * `status`, or both `steps` and `connections`; workflow graph updates require both arrays
+     * together. Provide between 1 and 150 steps when updating the graph.
      *
      * @param automationId The ID of the automation.
      * @param name The name of the automation.
      * @param status The status of the automation.
-     * @param steps The steps that compose the automation workflow. Must be provided
-     *   together with `connections`.
-     * @param connections The connections between steps in the automation graph. Must
-     *   be provided together with `steps`.
+     * @param steps The steps that compose the automation workflow. Must be provided together with
+     *   `connections`.
+     * @param connections The connections between steps in the automation graph. Must be provided
+     *   together with `steps`.
      */
     suspend fun automationsUpdate(
         clientConfig: ClientConfig,
@@ -222,20 +245,24 @@ object Automations {
         status: PatchAutomationRequestStatusEnum? = null,
         steps: List<AutomationStep>? = null,
         connections: List<AutomationConnection>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PatchAutomationResponse {
         return automationsUpdateWithRawResponse(
-            clientConfig,
-            automationId,
-            name,
-            status,
-            steps,
-            connections,
-            options
-        ).data
+                clientConfig,
+                automationId,
+                name,
+                status,
+                steps,
+                connections,
+                options,
+            )
+            .data
     }
 
-    /** [automationsUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [automationsUpdate], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun automationsUpdateWithRawResponse(
         clientConfig: ClientConfig,
         automationId: String,
@@ -243,7 +270,7 @@ object Automations {
         status: PatchAutomationRequestStatusEnum? = null,
         steps: List<AutomationStep>? = null,
         connections: List<AutomationConnection>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PatchAutomationResponse> {
         Validation.validateUuid("automation_id", automationId)
 
@@ -261,37 +288,41 @@ object Automations {
                 "/automations" +
                     "/${SdkClient.encodePathSegment(automationId, name = "automation_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "status" to SdkClient.omitIfNull(status),
-                    "steps" to SdkClient.omitIfNull(steps),
-                    "connections" to SdkClient.omitIfNull(connections)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "status" to SdkClient.omitIfNull(status),
+                        "steps" to SdkClient.omitIfNull(steps),
+                        "connections" to SdkClient.omitIfNull(connections),
+                    ),
                 operationId = "automationsUpdate",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes an automation by its identifier. Use this operation to remove an automation you no longer need; the
-     * response indicates whether deletion succeeded.
+     * Deletes an automation by its identifier. Use this operation to remove an automation you no
+     * longer need; the response indicates whether deletion succeeded.
      *
      * @param automationId The ID of the automation.
      */
     suspend fun automationsRemove(
         clientConfig: ClientConfig,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteAutomationResponse {
         return automationsRemoveWithRawResponse(clientConfig, automationId, options).data
     }
 
-    /** [automationsRemove], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [automationsRemove], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun automationsRemoveWithRawResponse(
         clientConfig: ClientConfig,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteAutomationResponse> {
         Validation.validateUuid("automation_id", automationId)
 
@@ -302,30 +333,34 @@ object Automations {
                     "/${SdkClient.encodePathSegment(automationId, name = "automation_id")}",
                 config = clientConfig,
                 operationId = "automationsRemove",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Duplicates an existing automation to create a separate automation. Supply the source automation's identifier to
-     * create the duplicate, then use the returned identifier to access it.
+     * Duplicates an existing automation to create a separate automation. Supply the source
+     * automation's identifier to create the duplicate, then use the returned identifier to access
+     * it.
      *
      * @param automationId The ID of the automation.
      */
     suspend fun automationsDuplicate(
         clientConfig: ClientConfig,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DuplicateAutomationResponse {
         return automationsDuplicateWithRawResponse(clientConfig, automationId, options).data
     }
 
-    /** [automationsDuplicate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [automationsDuplicate], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun automationsDuplicateWithRawResponse(
         clientConfig: ClientConfig,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DuplicateAutomationResponse> {
         Validation.validateUuid("automation_id", automationId)
 
@@ -336,30 +371,33 @@ object Automations {
                     "/${SdkClient.encodePathSegment(automationId, name = "automation_id")}/duplicate",
                 config = clientConfig,
                 operationId = "automationsDuplicate",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Stops an automation by its identifier. Use this operation when you want the automation to stop running; the
-     * response includes its status after stopping.
+     * Stops an automation by its identifier. Use this operation when you want the automation to
+     * stop running; the response includes its status after stopping.
      *
      * @param automationId The ID of the automation.
      */
     suspend fun automationsStop(
         clientConfig: ClientConfig,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): StopAutomationResponse {
         return automationsStopWithRawResponse(clientConfig, automationId, options).data
     }
 
-    /** [automationsStop], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [automationsStop], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun automationsStopWithRawResponse(
         clientConfig: ClientConfig,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<StopAutomationResponse> {
         Validation.validateUuid("automation_id", automationId)
 
@@ -370,18 +408,19 @@ object Automations {
                     "/${SdkClient.encodePathSegment(automationId, name = "automation_id")}/stop",
                 config = clientConfig,
                 operationId = "automationsStop",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists runs for a specific automation, with optional filtering by run status and cursor-based pagination. Use
-     * `status` to filter by run state, and use `after` or `before` to navigate the results.
+     * Lists runs for a specific automation, with optional filtering by run status and cursor-based
+     * pagination. Use `status` to filter by run state, and use `after` or `before` to navigate the
+     * results.
      *
      * @param automationId The ID of the automation.
-     * @param status Filter runs by status. Comma-separated list of: running,
-     *   completed, failed, cancelled.
+     * @param status Filter runs by status. Comma-separated list of: running, completed, failed,
+     *   cancelled.
      * @param limit Number of items to return.
      * @param after Return items after this cursor.
      * @param before Return items before this cursor.
@@ -393,20 +432,24 @@ object Automations {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListAutomationRunsResponse {
         return automationsListRunsWithRawResponse(
-            clientConfig,
-            automationId,
-            status,
-            limit,
-            after,
-            before,
-            options
-        ).data
+                clientConfig,
+                automationId,
+                status,
+                limit,
+                after,
+                before,
+                options,
+            )
+            .data
     }
 
-    /** [automationsListRuns], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [automationsListRuns], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun automationsListRunsWithRawResponse(
         clientConfig: ClientConfig,
         automationId: String,
@@ -414,7 +457,7 @@ object Automations {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListAutomationRunsResponse> {
         Validation.validateUuid("automation_id", automationId)
 
@@ -428,25 +471,27 @@ object Automations {
                 "/automations" +
                     "/${SdkClient.encodePathSegment(automationId, name = "automation_id")}/runs",
                 config = clientConfig,
-                query = mapOf(
-                    "status" to SdkClient.queryValue(status),
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before)
-                ),
+                query =
+                    mapOf(
+                        "status" to SdkClient.queryValue(status),
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                    ),
                 operationId = "automationsListRuns",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists runs for a specific automation, with optional filtering by run status and cursor-based pagination. Use
-     * `status` to filter by run state, and use `after` or `before` to navigate the results.
+     * Lists runs for a specific automation, with optional filtering by run status and cursor-based
+     * pagination. Use `status` to filter by run state, and use `after` or `before` to navigate the
+     * results.
      *
      * @param automationId The ID of the automation.
-     * @param status Filter runs by status. Comma-separated list of: running,
-     *   completed, failed, cancelled.
+     * @param status Filter runs by status. Comma-separated list of: running, completed, failed,
+     *   cancelled.
      * @param limit Number of items to return.
      * @param after Return items after this cursor.
      * @param before Return items before this cursor.
@@ -458,9 +503,19 @@ object Automations {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AutomationRunListItem> =
-        sdkItems(automationsListRunsPages(clientConfig, automationId, status, limit, after, before, options))
+        sdkItems(
+            automationsListRunsPages(
+                clientConfig,
+                automationId,
+                status,
+                limit,
+                after,
+                before,
+                options,
+            )
+        )
 
     /** The pages of [automationsListRunsPaginated], each with the answer it came in. */
     fun automationsListRunsPages(
@@ -470,18 +525,28 @@ object Automations {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListAutomationRunsResponse, AutomationRunListItem>> = sdkPages(after) { position ->
-        val answer = automationsListRuns(clientConfig, automationId, status, limit, position, before, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore == true) found.last().id else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListAutomationRunsResponse, AutomationRunListItem>> =
+        sdkPages(after) { position ->
+            val answer =
+                automationsListRuns(
+                    clientConfig,
+                    automationId,
+                    status,
+                    limit,
+                    position,
+                    before,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore == true) found.last().id else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves a single run for a specific automation. Use the run details to inspect its status, timestamps, and step
-     * executions, which are returned in workflow graph order.
+     * Retrieves a single run for a specific automation. Use the run details to inspect its status,
+     * timestamps, and step executions, which are returned in workflow graph order.
      *
      * @param automationId The ID of the automation.
      * @param runId The ID of the automation run.
@@ -490,17 +555,20 @@ object Automations {
         clientConfig: ClientConfig,
         automationId: String,
         runId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AutomationRun {
         return automationsGetRunWithRawResponse(clientConfig, automationId, runId, options).data
     }
 
-    /** [automationsGetRun], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [automationsGetRun], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun automationsGetRunWithRawResponse(
         clientConfig: ClientConfig,
         automationId: String,
         runId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AutomationRun> {
         Validation.validateUuid("automation_id", automationId)
 
@@ -514,9 +582,8 @@ object Automations {
                     "/${SdkClient.encodePathSegment(runId, name = "run_id")}",
                 config = clientConfig,
                 operationId = "automationsGetRun",
-                options = options
+                options = options,
             )
         )
     }
-
 }

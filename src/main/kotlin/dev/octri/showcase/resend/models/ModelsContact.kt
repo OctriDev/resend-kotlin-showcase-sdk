@@ -10,20 +10,14 @@ import dev.octri.showcase.resend.SdkResource
 import java.time.OffsetDateTime
 
 data class ContactCreatedEvent(
-    /**
-     * The event type.
-     */
+    /** The event type. */
     val type: ContactCreatedEventTypeEnum,
-    /**
-     * Timestamp when the event was emitted.
-     */
+    /** Timestamp when the event was emitted. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    val data: ContactEventData
+    val data: ContactEventData,
 ) : SdkResource()
 
-/**
- * The event type.
- */
+/** The event type. */
 enum class ContactCreatedEventTypeEnum(@JsonValue val value: String) {
     CONTACT_CREATED("contact.created");
 
@@ -32,26 +26,21 @@ enum class ContactCreatedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class ContactDeletedEvent(
-    /**
-     * The event type.
-     */
+    /** The event type. */
     val type: ContactDeletedEventTypeEnum,
-    /**
-     * Timestamp when the event was emitted.
-     */
+    /** Timestamp when the event was emitted. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    val data: ContactEventData
+    val data: ContactEventData,
 ) : SdkResource()
 
-/**
- * The event type.
- */
+/** The event type. */
 enum class ContactDeletedEventTypeEnum(@JsonValue val value: String) {
     CONTACT_DELETED("contact.deleted");
 
@@ -60,65 +49,42 @@ enum class ContactDeletedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class ContactEventData(
-    /**
-     * Unique identifier for the contact.
-     */
+    /** Unique identifier for the contact. */
     val id: String,
-    /**
-     * Timestamp when the contact was created.
-     */
+    /** Timestamp when the contact was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * Timestamp when the contact was last updated.
-     */
+    /** Timestamp when the contact was last updated. */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * Contact's email address.
-     */
+    /** Contact's email address. */
     val email: String,
-    /**
-     * Whether the contact has unsubscribed from all emails sent from your team.
-     */
+    /** Whether the contact has unsubscribed from all emails sent from your team. */
     val unsubscribed: Boolean,
-    /**
-     * Unique identifier for the audience this contact belongs to.
-     */
+    /** Unique identifier for the audience this contact belongs to. */
     @JsonProperty("audience_id") val audienceId: String? = null,
-    /**
-     * Array of segment IDs the contact belongs to.
-     */
+    /** Array of segment IDs the contact belongs to. */
     @JsonProperty("segment_ids") val segmentIds: List<String>? = null,
-    /**
-     * Contact's first name.
-     */
+    /** Contact's first name. */
     @JsonProperty("first_name") val firstName: String? = null,
-    /**
-     * Contact's last name.
-     */
-    @JsonProperty("last_name") val lastName: String? = null
+    /** Contact's last name. */
+    @JsonProperty("last_name") val lastName: String? = null,
 ) : SdkResource()
 
 data class ContactUpdatedEvent(
-    /**
-     * The event type.
-     */
+    /** The event type. */
     val type: ContactUpdatedEventTypeEnum,
-    /**
-     * Timestamp when the event was emitted.
-     */
+    /** Timestamp when the event was emitted. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    val data: ContactEventData
+    val data: ContactEventData,
 ) : SdkResource()
 
-/**
- * The event type.
- */
+/** The event type. */
 enum class ContactUpdatedEventTypeEnum(@JsonValue val value: String) {
     CONTACT_UPDATED("contact.updated");
 
@@ -127,7 +93,8 @@ enum class ContactUpdatedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

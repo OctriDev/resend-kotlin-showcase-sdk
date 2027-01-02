@@ -22,8 +22,9 @@ import kotlinx.coroutines.flow.Flow
 
 class BroadcastsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates a broadcast with sender, subject, and segment details. Include `from`, `subject`, and `segment_id`;
-     * optionally provide message content, reply addresses, a topic, or sending and scheduling settings.
+     * Creates a broadcast with sender, subject, and segment details. Include `from`, `subject`, and
+     * `segment_id`; optionally provide message content, reply addresses, a topic, or sending and
+     * scheduling settings.
      */
     suspend fun create(
         segmentId: String,
@@ -38,7 +39,7 @@ class BroadcastsNamespace(private val clientConfig: ClientConfig) {
         topicId: String? = null,
         send: Boolean? = null,
         scheduledAt: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateBroadcastResponseSuccess {
         return dev.octri.showcase.resend.methods.Broadcasts.broadcastsCreate(
             clientConfig,
@@ -54,80 +55,94 @@ class BroadcastsNamespace(private val clientConfig: ClientConfig) {
             topicId,
             send,
             scheduledAt,
-            options
+            options,
         )
     }
 
     /**
-     * Lists broadcasts and their delivery or scheduling information. Use `after` or `before` to navigate results by
-     * cursor, and `limit` to control the number of items returned.
+     * Lists broadcasts and their delivery or scheduling information. Use `after` or `before` to
+     * navigate results by cursor, and `limit` to control the number of items returned.
      */
     suspend fun list(
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListBroadcastsResponseSuccess {
-        return dev.octri.showcase.resend.methods.Broadcasts.broadcastsList(clientConfig, limit, after, before, options)
+        return dev.octri.showcase.resend.methods.Broadcasts.broadcastsList(
+            clientConfig,
+            limit,
+            after,
+            before,
+            options,
+        )
     }
 
     /**
-     * Lists broadcasts and their delivery or scheduling information. Use `after` or `before` to navigate results by
-     * cursor, and `limit` to control the number of items returned.
+     * Lists broadcasts and their delivery or scheduling information. Use `after` or `before` to
+     * navigate results by cursor, and `limit` to control the number of items returned.
      */
     fun listPaginated(
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListBroadcastsResponseSuccessDataItem> {
         return dev.octri.showcase.resend.methods.Broadcasts.broadcastsListPaginated(
             clientConfig,
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists broadcasts and their delivery or scheduling information. Use `after` or `before` to navigate results by
-     * cursor, and `limit` to control the number of items returned.
+     * Lists broadcasts and their delivery or scheduling information. Use `after` or `before` to
+     * navigate results by cursor, and `limit` to control the number of items returned.
      */
     fun listPages(
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListBroadcastsResponseSuccess, ListBroadcastsResponseSuccessDataItem>> {
         return dev.octri.showcase.resend.methods.Broadcasts.broadcastsListPages(
             clientConfig,
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes an existing broadcast that is in draft status. Use this operation to remove a draft broadcast that you no
-     * longer need.
+     * Deletes an existing broadcast that is in draft status. Use this operation to remove a draft
+     * broadcast that you no longer need.
      */
-    suspend fun remove(id: String, options: RequestOptions? = null): RemoveBroadcastResponseSuccess {
-        return dev.octri.showcase.resend.methods.Broadcasts.broadcastsRemove(clientConfig, id, options)
+    suspend fun remove(
+        id: String,
+        options: RequestOptions? = null,
+    ): RemoveBroadcastResponseSuccess {
+        return dev.octri.showcase.resend.methods.Broadcasts.broadcastsRemove(
+            clientConfig,
+            id,
+            options,
+        )
     }
 
     /**
-     * Retrieves a single broadcast by its identifier. Use this endpoint to inspect the broadcast's audience, sender,
-     * content, and delivery status.
+     * Retrieves a single broadcast by its identifier. Use this endpoint to inspect the broadcast's
+     * audience, sender, content, and delivery status.
      */
     suspend fun get(id: String, options: RequestOptions? = null): GetBroadcastResponseSuccess {
         return dev.octri.showcase.resend.methods.Broadcasts.broadcastsGet(clientConfig, id, options)
     }
 
     /**
-     * Updates the name, audience, sender, content, or topic of an existing broadcast. Supply only the fields you want
-     * to change; use `segment_id` instead of the deprecated `audience_id` field.
+     * Updates the name, audience, sender, content, or topic of an existing broadcast. Supply only
+     * the fields you want to change; use `segment_id` instead of the deprecated `audience_id`
+     * field.
      */
     suspend fun update(
         id: String,
@@ -141,7 +156,7 @@ class BroadcastsNamespace(private val clientConfig: ClientConfig) {
         html: String? = null,
         text: String? = null,
         topicId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateBroadcastResponseSuccess {
         return dev.octri.showcase.resend.methods.Broadcasts.broadcastsUpdate(
             clientConfig,
@@ -156,46 +171,69 @@ class BroadcastsNamespace(private val clientConfig: ClientConfig) {
             html,
             text,
             topicId,
-            options
+            options,
         )
     }
 
     /**
-     * Submits a broadcast for sending or schedules it for later delivery. Provide `scheduled_at` in ISO 8601 format
-     * when you want the broadcast sent at a specific time; omit it to send without scheduling.
+     * Submits a broadcast for sending or schedules it for later delivery. Provide `scheduled_at` in
+     * ISO 8601 format when you want the broadcast sent at a specific time; omit it to send without
+     * scheduling.
      */
     suspend fun send(
         id: String,
         scheduledAt: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SendBroadcastResponseSuccess {
-        return dev.octri.showcase.resend.methods.Broadcasts.broadcastsSend(clientConfig, id, scheduledAt, options)
+        return dev.octri.showcase.resend.methods.Broadcasts.broadcastsSend(
+            clientConfig,
+            id,
+            scheduledAt,
+            options,
+        )
     }
 
     /**
-     * Cancels a queued or scheduled broadcast. Cancelling a queued broadcast stops further delivery, but does not
-     * affect emails that have already been sent.
+     * Cancels a queued or scheduled broadcast. Cancelling a queued broadcast stops further
+     * delivery, but does not affect emails that have already been sent.
      *
-     * Cancels a broadcast that is queued or scheduled. Canceling a queued broadcast stops it mid-send; emails already
-     * sent are not affected, but no further emails will go out.
+     * Cancels a broadcast that is queued or scheduled. Canceling a queued broadcast stops it
+     * mid-send; emails already sent are not affected, but no further emails will go out.
      */
-    suspend fun cancel(id: String, options: RequestOptions? = null): CancelBroadcastResponseSuccess {
-        return dev.octri.showcase.resend.methods.Broadcasts.broadcastsCancel(clientConfig, id, options)
+    suspend fun cancel(
+        id: String,
+        options: RequestOptions? = null,
+    ): CancelBroadcastResponseSuccess {
+        return dev.octri.showcase.resend.methods.Broadcasts.broadcastsCancel(
+            clientConfig,
+            id,
+            options,
+        )
     }
 
     /**
-     * Creates a new draft broadcast with the same segment, topic, sender, subject, reply-to, preview text, and content
-     * as the source. The copy is named after the source with " (copy)" appended, truncated to 70 characters.
+     * Creates a new draft broadcast with the same segment, topic, sender, subject, reply-to,
+     * preview text, and content as the source. The copy is named after the source with " (copy)"
+     * appended, truncated to 70 characters.
      */
-    suspend fun duplicate(id: String, options: RequestOptions? = null): DuplicateBroadcastResponseSuccess {
-        return dev.octri.showcase.resend.methods.Broadcasts.broadcastsDuplicate(clientConfig, id, options)
+    suspend fun duplicate(
+        id: String,
+        options: RequestOptions? = null,
+    ): DuplicateBroadcastResponseSuccess {
+        return dev.octri.showcase.resend.methods.Broadcasts.broadcastsDuplicate(
+            clientConfig,
+            id,
+            options,
+        )
     }
 
     /**
-     * Lists recipients of a broadcast filtered by recipient event type, such as opened, clicked, or bounced. Use `type`
-     * to select the event and optionally use `email`, `bounce_type`, or cursor parameters to narrow the results.
+     * Lists recipients of a broadcast filtered by recipient event type, such as opened, clicked, or
+     * bounced. Use `type` to select the event and optionally use `email`, `bounce_type`, or cursor
+     * parameters to narrow the results.
      *
-     * Retrieve the recipients of a broadcast for a given event type, such as who opened, clicked, or bounced.
+     * Retrieve the recipients of a broadcast for a given event type, such as who opened, clicked,
+     * or bounced.
      */
     suspend fun listRecipients(
         id: String,
@@ -205,7 +243,7 @@ class BroadcastsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListBroadcastRecipientsResponseSuccess {
         return dev.octri.showcase.resend.methods.Broadcasts.listRecipients(
             clientConfig,
@@ -216,15 +254,17 @@ class BroadcastsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists recipients of a broadcast filtered by recipient event type, such as opened, clicked, or bounced. Use `type`
-     * to select the event and optionally use `email`, `bounce_type`, or cursor parameters to narrow the results.
+     * Lists recipients of a broadcast filtered by recipient event type, such as opened, clicked, or
+     * bounced. Use `type` to select the event and optionally use `email`, `bounce_type`, or cursor
+     * parameters to narrow the results.
      *
-     * Retrieve the recipients of a broadcast for a given event type, such as who opened, clicked, or bounced.
+     * Retrieve the recipients of a broadcast for a given event type, such as who opened, clicked,
+     * or bounced.
      */
     fun listRecipientsPaginated(
         id: String,
@@ -234,7 +274,7 @@ class BroadcastsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListBroadcastRecipientsResponseSuccessDataItem> {
         return dev.octri.showcase.resend.methods.Broadcasts.listRecipientsPaginated(
             clientConfig,
@@ -245,15 +285,17 @@ class BroadcastsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists recipients of a broadcast filtered by recipient event type, such as opened, clicked, or bounced. Use `type`
-     * to select the event and optionally use `email`, `bounce_type`, or cursor parameters to narrow the results.
+     * Lists recipients of a broadcast filtered by recipient event type, such as opened, clicked, or
+     * bounced. Use `type` to select the event and optionally use `email`, `bounce_type`, or cursor
+     * parameters to narrow the results.
      *
-     * Retrieve the recipients of a broadcast for a given event type, such as who opened, clicked, or bounced.
+     * Retrieve the recipients of a broadcast for a given event type, such as who opened, clicked,
+     * or bounced.
      */
     fun listRecipientsPages(
         id: String,
@@ -263,8 +305,13 @@ class BroadcastsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListBroadcastRecipientsResponseSuccess, ListBroadcastRecipientsResponseSuccessDataItem>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            ListBroadcastRecipientsResponseSuccess,
+            ListBroadcastRecipientsResponseSuccessDataItem,
+        >
+    > {
         return dev.octri.showcase.resend.methods.Broadcasts.listRecipientsPages(
             clientConfig,
             id,
@@ -274,20 +321,20 @@ class BroadcastsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the links clicked in a broadcast and their click counts. Use the cursor parameters to retrieve results
-     * before or after a position in the list.
+     * Lists the links clicked in a broadcast and their click counts. Use the cursor parameters to
+     * retrieve results before or after a position in the list.
      */
     suspend fun listClickedLinks(
         id: String,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListBroadcastClickedLinksResponseSuccess {
         return dev.octri.showcase.resend.methods.Broadcasts.broadcastsListClickedLinks(
             clientConfig,
@@ -295,20 +342,20 @@ class BroadcastsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the links clicked in a broadcast and their click counts. Use the cursor parameters to retrieve results
-     * before or after a position in the list.
+     * Lists the links clicked in a broadcast and their click counts. Use the cursor parameters to
+     * retrieve results before or after a position in the list.
      */
     fun listClickedLinksPaginated(
         id: String,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListBroadcastClickedLinksResponseSuccessDataItem> {
         return dev.octri.showcase.resend.methods.Broadcasts.broadcastsListClickedLinksPaginated(
             clientConfig,
@@ -316,39 +363,51 @@ class BroadcastsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the links clicked in a broadcast and their click counts. Use the cursor parameters to retrieve results
-     * before or after a position in the list.
+     * Lists the links clicked in a broadcast and their click counts. Use the cursor parameters to
+     * retrieve results before or after a position in the list.
      */
     fun listClickedLinksPages(
         id: String,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListBroadcastClickedLinksResponseSuccess, ListBroadcastClickedLinksResponseSuccessDataItem>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            ListBroadcastClickedLinksResponseSuccess,
+            ListBroadcastClickedLinksResponseSuccessDataItem,
+        >
+    > {
         return dev.octri.showcase.resend.methods.Broadcasts.broadcastsListClickedLinksPages(
             clientConfig,
             id,
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [BroadcastsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [BroadcastsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates a broadcast with sender, subject, and segment details. Include `from`, `subject`, and `segment_id`;
-         * optionally provide message content, reply addresses, a topic, or sending and scheduling settings.
+         * Creates a broadcast with sender, subject, and segment details. Include `from`, `subject`,
+         * and `segment_id`; optionally provide message content, reply addresses, a topic, or
+         * sending and scheduling settings.
          */
         suspend fun create(
             segmentId: String,
@@ -363,7 +422,7 @@ class BroadcastsNamespace(private val clientConfig: ClientConfig) {
             topicId: String? = null,
             send: Boolean? = null,
             scheduledAt: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CreateBroadcastResponseSuccess> {
             return dev.octri.showcase.resend.methods.Broadcasts.broadcastsCreateWithRawResponse(
                 clientConfig,
@@ -379,52 +438,63 @@ class BroadcastsNamespace(private val clientConfig: ClientConfig) {
                 topicId,
                 send,
                 scheduledAt,
-                options
+                options,
             )
         }
 
         /**
-         * Lists broadcasts and their delivery or scheduling information. Use `after` or `before` to navigate results by
-         * cursor, and `limit` to control the number of items returned.
+         * Lists broadcasts and their delivery or scheduling information. Use `after` or `before` to
+         * navigate results by cursor, and `limit` to control the number of items returned.
          */
         suspend fun list(
             limit: Long? = null,
             after: String? = null,
             before: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListBroadcastsResponseSuccess> {
             return dev.octri.showcase.resend.methods.Broadcasts.broadcastsListWithRawResponse(
                 clientConfig,
                 limit,
                 after,
                 before,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes an existing broadcast that is in draft status. Use this operation to remove a draft broadcast that
-         * you no longer need.
+         * Deletes an existing broadcast that is in draft status. Use this operation to remove a
+         * draft broadcast that you no longer need.
          */
-        suspend fun remove(id: String, options: RequestOptions? = null): SdkResponse<RemoveBroadcastResponseSuccess> {
+        suspend fun remove(
+            id: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<RemoveBroadcastResponseSuccess> {
             return dev.octri.showcase.resend.methods.Broadcasts.broadcastsRemoveWithRawResponse(
                 clientConfig,
                 id,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a single broadcast by its identifier. Use this endpoint to inspect the broadcast's audience,
-         * sender, content, and delivery status.
+         * Retrieves a single broadcast by its identifier. Use this endpoint to inspect the
+         * broadcast's audience, sender, content, and delivery status.
          */
-        suspend fun get(id: String, options: RequestOptions? = null): SdkResponse<GetBroadcastResponseSuccess> {
-            return dev.octri.showcase.resend.methods.Broadcasts.broadcastsGetWithRawResponse(clientConfig, id, options)
+        suspend fun get(
+            id: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<GetBroadcastResponseSuccess> {
+            return dev.octri.showcase.resend.methods.Broadcasts.broadcastsGetWithRawResponse(
+                clientConfig,
+                id,
+                options,
+            )
         }
 
         /**
-         * Updates the name, audience, sender, content, or topic of an existing broadcast. Supply only the fields you
-         * want to change; use `segment_id` instead of the deprecated `audience_id` field.
+         * Updates the name, audience, sender, content, or topic of an existing broadcast. Supply
+         * only the fields you want to change; use `segment_id` instead of the deprecated
+         * `audience_id` field.
          */
         suspend fun update(
             id: String,
@@ -438,7 +508,7 @@ class BroadcastsNamespace(private val clientConfig: ClientConfig) {
             html: String? = null,
             text: String? = null,
             topicId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<UpdateBroadcastResponseSuccess> {
             return dev.octri.showcase.resend.methods.Broadcasts.broadcastsUpdateWithRawResponse(
                 clientConfig,
@@ -453,64 +523,69 @@ class BroadcastsNamespace(private val clientConfig: ClientConfig) {
                 html,
                 text,
                 topicId,
-                options
+                options,
             )
         }
 
         /**
-         * Submits a broadcast for sending or schedules it for later delivery. Provide `scheduled_at` in ISO 8601 format
-         * when you want the broadcast sent at a specific time; omit it to send without scheduling.
+         * Submits a broadcast for sending or schedules it for later delivery. Provide
+         * `scheduled_at` in ISO 8601 format when you want the broadcast sent at a specific time;
+         * omit it to send without scheduling.
          */
         suspend fun send(
             id: String,
             scheduledAt: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SendBroadcastResponseSuccess> {
             return dev.octri.showcase.resend.methods.Broadcasts.broadcastsSendWithRawResponse(
                 clientConfig,
                 id,
                 scheduledAt,
-                options
+                options,
             )
         }
 
         /**
-         * Cancels a queued or scheduled broadcast. Cancelling a queued broadcast stops further delivery, but does not
-         * affect emails that have already been sent.
+         * Cancels a queued or scheduled broadcast. Cancelling a queued broadcast stops further
+         * delivery, but does not affect emails that have already been sent.
          *
-         * Cancels a broadcast that is queued or scheduled. Canceling a queued broadcast stops it mid-send; emails
-         * already sent are not affected, but no further emails will go out.
+         * Cancels a broadcast that is queued or scheduled. Canceling a queued broadcast stops it
+         * mid-send; emails already sent are not affected, but no further emails will go out.
          */
-        suspend fun cancel(id: String, options: RequestOptions? = null): SdkResponse<CancelBroadcastResponseSuccess> {
+        suspend fun cancel(
+            id: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<CancelBroadcastResponseSuccess> {
             return dev.octri.showcase.resend.methods.Broadcasts.broadcastsCancelWithRawResponse(
                 clientConfig,
                 id,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a new draft broadcast with the same segment, topic, sender, subject, reply-to, preview text, and
-         * content as the source. The copy is named after the source with " (copy)" appended, truncated to 70
-         * characters.
+         * Creates a new draft broadcast with the same segment, topic, sender, subject, reply-to,
+         * preview text, and content as the source. The copy is named after the source with "
+         * (copy)" appended, truncated to 70 characters.
          */
         suspend fun duplicate(
             id: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DuplicateBroadcastResponseSuccess> {
             return dev.octri.showcase.resend.methods.Broadcasts.broadcastsDuplicateWithRawResponse(
                 clientConfig,
                 id,
-                options
+                options,
             )
         }
 
         /**
-         * Lists recipients of a broadcast filtered by recipient event type, such as opened, clicked, or bounced. Use
-         * `type` to select the event and optionally use `email`, `bounce_type`, or cursor parameters to narrow the
-         * results.
+         * Lists recipients of a broadcast filtered by recipient event type, such as opened,
+         * clicked, or bounced. Use `type` to select the event and optionally use `email`,
+         * `bounce_type`, or cursor parameters to narrow the results.
          *
-         * Retrieve the recipients of a broadcast for a given event type, such as who opened, clicked, or bounced.
+         * Retrieve the recipients of a broadcast for a given event type, such as who opened,
+         * clicked, or bounced.
          */
         suspend fun listRecipients(
             id: String,
@@ -520,7 +595,7 @@ class BroadcastsNamespace(private val clientConfig: ClientConfig) {
             limit: Long? = null,
             after: String? = null,
             before: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListBroadcastRecipientsResponseSuccess> {
             return dev.octri.showcase.resend.methods.Broadcasts.listRecipientsWithRawResponse(
                 clientConfig,
@@ -531,30 +606,30 @@ class BroadcastsNamespace(private val clientConfig: ClientConfig) {
                 limit,
                 after,
                 before,
-                options
+                options,
             )
         }
 
         /**
-         * Lists the links clicked in a broadcast and their click counts. Use the cursor parameters to retrieve results
-         * before or after a position in the list.
+         * Lists the links clicked in a broadcast and their click counts. Use the cursor parameters
+         * to retrieve results before or after a position in the list.
          */
         suspend fun listClickedLinks(
             id: String,
             limit: Long? = null,
             after: String? = null,
             before: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListBroadcastClickedLinksResponseSuccess> {
-            return dev.octri.showcase.resend.methods.Broadcasts.broadcastsListClickedLinksWithRawResponse(
-                clientConfig,
-                id,
-                limit,
-                after,
-                before,
-                options
-            )
+            return dev.octri.showcase.resend.methods.Broadcasts
+                .broadcastsListClickedLinksWithRawResponse(
+                    clientConfig,
+                    id,
+                    limit,
+                    after,
+                    before,
+                    options,
+                )
         }
-
     }
 }

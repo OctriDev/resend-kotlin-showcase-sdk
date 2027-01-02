@@ -18,172 +18,108 @@ import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.resend.SdkResource
 
 data class CreateTemplateRequest(
-    /**
-     * The name of the template.
-     */
+    /** The name of the template. */
     val name: String,
-    /**
-     * The HTML version of the template.
-     */
+    /** The HTML version of the template. */
     val html: String,
-    /**
-     * The alias of the template.
-     */
+    /** The alias of the template. */
     val alias: String? = null,
     /**
-     * Sender email address. To include a friendly name, use the format "Your Name <sender@domain.com>".
+     * Sender email address. To include a friendly name, use the format "Your Name
+     * <sender@domain.com>".
      */
     val from: String? = null,
-    /**
-     * Email subject.
-     */
+    /** Email subject. */
     val subject: String? = null,
-    /**
-     * Reply-to email addresses.
-     */
+    /** Reply-to email addresses. */
     @JsonProperty("reply_to") val replyTo: List<String>? = null,
-    /**
-     * The plain text version of the template.
-     */
+    /** The plain text version of the template. */
     val text: String? = null,
-    val variables: List<TemplateVariableInput>? = null
+    val variables: List<TemplateVariableInput>? = null,
 ) : SdkResource()
 
 data class CreateTemplateResponseSuccess(
-    /**
-     * The ID of the template.
-     */
+    /** The ID of the template. */
     val id: String? = null,
-    /**
-     * The object type of the response.
-     */
-    @JsonProperty("object") val `object`: String? = null
+    /** The object type of the response. */
+    @JsonProperty("object") val `object`: String? = null,
 ) : SdkResource()
 
 data class DuplicateTemplateResponseSuccess(
-    /**
-     * The ID of the duplicated template.
-     */
+    /** The ID of the duplicated template. */
     val id: String? = null,
-    /**
-     * The object type of the response.
-     */
-    @JsonProperty("object") val `object`: String? = null
+    /** The object type of the response. */
+    @JsonProperty("object") val `object`: String? = null,
 ) : SdkResource()
 
 data class ListTemplatesResponseSuccess(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Array containing templates information.
-     */
+    /** Array containing templates information. */
     val data: List<TemplateListItem>? = null,
-    /**
-     * Indicates if there are more templates to retrieve.
-     */
-    @JsonProperty("has_more") val hasMore: Boolean? = null
+    /** Indicates if there are more templates to retrieve. */
+    @JsonProperty("has_more") val hasMore: Boolean? = null,
 ) : SdkResource()
 
 data class PublishTemplateResponseSuccess(
-    /**
-     * The ID of the template.
-     */
+    /** The ID of the template. */
     val id: String? = null,
-    /**
-     * The object type of the response.
-     */
-    @JsonProperty("object") val `object`: String? = null
+    /** The object type of the response. */
+    @JsonProperty("object") val `object`: String? = null,
 ) : SdkResource()
 
 data class RemoveTemplateResponseSuccess(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * The ID of the template.
-     */
+    /** The ID of the template. */
     val id: String? = null,
-    /**
-     * Indicates whether the template was successfully deleted.
-     */
-    val deleted: Boolean? = null
+    /** Indicates whether the template was successfully deleted. */
+    val deleted: Boolean? = null,
 ) : SdkResource()
 
 data class Template(
-    /**
-     * The type of object.
-     */
+    /** The type of object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * The ID of the template.
-     */
+    /** The ID of the template. */
     val id: String? = null,
-    /**
-     * The ID of the current version of the template.
-     */
+    /** The ID of the current version of the template. */
     @JsonProperty("current_version_id") val currentVersionId: String? = null,
-    /**
-     * The name of the template.
-     */
+    /** The name of the template. */
     val name: String? = null,
-    /**
-     * The alias of the template.
-     */
+    /** The alias of the template. */
     val alias: String? = null,
     /**
-     * Sender email address. To include a friendly name, use the format "Your Name <sender@domain.com>".
+     * Sender email address. To include a friendly name, use the format "Your Name
+     * <sender@domain.com>".
      */
     val from: String? = null,
-    /**
-     * Email subject.
-     */
+    /** Email subject. */
     val subject: String? = null,
-    /**
-     * Reply-to email addresses.
-     */
+    /** Reply-to email addresses. */
     @JsonProperty("reply_to") val replyTo: List<String>? = null,
-    /**
-     * The HTML version of the template.
-     */
+    /** The HTML version of the template. */
     val html: String? = null,
-    /**
-     * The plain text version of the template.
-     */
+    /** The plain text version of the template. */
     val text: String? = null,
     val variables: List<TemplateVariable>? = null,
-    /**
-     * Timestamp indicating when the template was created.
-     */
+    /** Timestamp indicating when the template was created. */
     @JsonProperty("created_at") val createdAt: String? = null,
-    /**
-     * Timestamp indicating when the template was last updated.
-     */
+    /** Timestamp indicating when the template was last updated. */
     @JsonProperty("updated_at") val updatedAt: String? = null,
-    /**
-     * The publication status of the template.
-     */
+    /** The publication status of the template. */
     val status: TemplateStatusEnum? = null,
-    /**
-     * Timestamp indicating when the template was published.
-     */
+    /** Timestamp indicating when the template was published. */
     @JsonProperty("published_at") val publishedAt: String? = null,
-    /**
-     * Indicates whether the template has unpublished versions.
-     */
-    @JsonProperty("has_unpublished_versions") val hasUnpublishedVersions: Boolean? = null
+    /** Indicates whether the template has unpublished versions. */
+    @JsonProperty("has_unpublished_versions") val hasUnpublishedVersions: Boolean? = null,
 ) : SdkResource()
 
-/**
- * The publication status of the template.
- */
-class TemplateStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The publication status of the template. */
+class TemplateStatusEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is TemplateStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -192,49 +128,35 @@ class TemplateStatusEnum private constructor(
         @JvmField val PUBLISHED = TemplateStatusEnum("published")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TemplateStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TemplateStatusEnum(value)
     }
 }
 
 data class TemplateListItem(
-    /**
-     * The ID of the template.
-     */
+    /** The ID of the template. */
     val id: String? = null,
-    /**
-     * The name of the template.
-     */
+    /** The name of the template. */
     val name: String? = null,
-    /**
-     * The publication status of the template.
-     */
+    /** The publication status of the template. */
     val status: TemplateListItemStatusEnum? = null,
-    /**
-     * Timestamp indicating when the template was published.
-     */
+    /** Timestamp indicating when the template was published. */
     @JsonProperty("published_at") val publishedAt: String? = null,
-    /**
-     * Timestamp indicating when the template was created.
-     */
+    /** Timestamp indicating when the template was created. */
     @JsonProperty("created_at") val createdAt: String? = null,
-    /**
-     * Timestamp indicating when the template was last updated.
-     */
+    /** Timestamp indicating when the template was last updated. */
     @JsonProperty("updated_at") val updatedAt: String? = null,
-    /**
-     * The alias of the template.
-     */
-    val alias: String? = null
+    /** The alias of the template. */
+    val alias: String? = null,
 ) : SdkResource()
 
-/**
- * The publication status of the template.
- */
-class TemplateListItemStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TemplateListItemStatusEnum && value == other.value
+/** The publication status of the template. */
+class TemplateListItemStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TemplateListItemStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -243,45 +165,33 @@ class TemplateListItemStatusEnum private constructor(
         @JvmField val PUBLISHED = TemplateListItemStatusEnum("published")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TemplateListItemStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TemplateListItemStatusEnum(value)
     }
 }
 
 data class TemplateVariable(
-    /**
-     * The key of the variable.
-     */
+    /** The key of the variable. */
     val key: String,
-    /**
-     * The type of the variable.
-     */
+    /** The type of the variable. */
     val type: TemplateVariableTypeEnum,
-    /**
-     * The ID of the template variable.
-     */
+    /** The ID of the template variable. */
     val id: String? = null,
-    /**
-     * The fallback value of the variable.
-     */
+    /** The fallback value of the variable. */
     @JsonProperty("fallback_value") val fallbackValue: TemplateVariableFallbackValue? = null,
-    /**
-     * Timestamp indicating when the variable was created.
-     */
+    /** Timestamp indicating when the variable was created. */
     @JsonProperty("created_at") val createdAt: String? = null,
-    /**
-     * Timestamp indicating when the variable was last updated.
-     */
-    @JsonProperty("updated_at") val updatedAt: String? = null
+    /** Timestamp indicating when the variable was last updated. */
+    @JsonProperty("updated_at") val updatedAt: String? = null,
 ) : SdkResource()
 
-/**
- * The type of the variable.
- */
-class TemplateVariableTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TemplateVariableTypeEnum && value == other.value
+/** The type of the variable. */
+class TemplateVariableTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TemplateVariableTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -293,13 +203,12 @@ class TemplateVariableTypeEnum private constructor(
         @JvmField val LIST = TemplateVariableTypeEnum("list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TemplateVariableTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TemplateVariableTypeEnum(value)
     }
 }
 
-/**
- * The fallback value of the variable.
- */
+/** The fallback value of the variable. */
 @JsonDeserialize(using = TemplateVariableFallbackValue.Deserializer::class)
 sealed interface TemplateVariableFallbackValue {
     /** Chooses the branch this payload is shaped like. */
@@ -311,66 +220,77 @@ sealed interface TemplateVariableFallbackValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isObject -> MapValue(mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<Any>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    TemplateVariableFallbackValue::class.java,
-                    "no TemplateVariableFallbackValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {})
+                    )
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<Any>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        TemplateVariableFallbackValue::class.java,
+                        "no TemplateVariableFallbackValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : TemplateVariableFallbackValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : TemplateVariableFallbackValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class BooleanValue(@get:JsonValue val value: Boolean) : TemplateVariableFallbackValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class MapValue(@get:JsonValue val value: Map<String, Any>) : TemplateVariableFallbackValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(@get:JsonValue val value: List<Any>) : TemplateVariableFallbackValue
 
     companion object {
         fun of(value: String): TemplateVariableFallbackValue = StringValue(value)
+
         fun of(value: Double): TemplateVariableFallbackValue = DoubleValue(value)
+
         fun of(value: Boolean): TemplateVariableFallbackValue = BooleanValue(value)
+
         fun of(value: Map<String, Any>): TemplateVariableFallbackValue = MapValue(value)
+
         fun of(value: List<Any>): TemplateVariableFallbackValue = ListValue(value)
     }
 }
 
 data class TemplateVariableInput(
-    /**
-     * The key of the variable.
-     */
+    /** The key of the variable. */
     val key: String,
-    /**
-     * The type of the variable.
-     */
+    /** The type of the variable. */
     val type: TemplateVariableInputTypeEnum,
-    /**
-     * The fallback value of the variable.
-     */
-    @JsonProperty("fallback_value") val fallbackValue: TemplateVariableInputFallbackValue? = null
+    /** The fallback value of the variable. */
+    @JsonProperty("fallback_value") val fallbackValue: TemplateVariableInputFallbackValue? = null,
 ) : SdkResource()
 
-/**
- * The type of the variable.
- */
-class TemplateVariableInputTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TemplateVariableInputTypeEnum && value == other.value
+/** The type of the variable. */
+class TemplateVariableInputTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TemplateVariableInputTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -382,13 +302,12 @@ class TemplateVariableInputTypeEnum private constructor(
         @JvmField val LIST = TemplateVariableInputTypeEnum("list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TemplateVariableInputTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TemplateVariableInputTypeEnum(value)
     }
 }
 
-/**
- * The fallback value of the variable.
- */
+/** The fallback value of the variable. */
 @JsonDeserialize(using = TemplateVariableInputFallbackValue.Deserializer::class)
 sealed interface TemplateVariableInputFallbackValue {
     /** Chooses the branch this payload is shaped like. */
@@ -400,82 +319,86 @@ sealed interface TemplateVariableInputFallbackValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isObject -> MapValue(mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<Any>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    TemplateVariableInputFallbackValue::class.java,
-                    "no TemplateVariableInputFallbackValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {})
+                    )
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<Any>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        TemplateVariableInputFallbackValue::class.java,
+                        "no TemplateVariableInputFallbackValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : TemplateVariableInputFallbackValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : TemplateVariableInputFallbackValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class BooleanValue(@get:JsonValue val value: Boolean) : TemplateVariableInputFallbackValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class MapValue(@get:JsonValue val value: Map<String, Any>) : TemplateVariableInputFallbackValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class MapValue(@get:JsonValue val value: Map<String, Any>) :
+        TemplateVariableInputFallbackValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(@get:JsonValue val value: List<Any>) : TemplateVariableInputFallbackValue
 
     companion object {
         fun of(value: String): TemplateVariableInputFallbackValue = StringValue(value)
+
         fun of(value: Double): TemplateVariableInputFallbackValue = DoubleValue(value)
+
         fun of(value: Boolean): TemplateVariableInputFallbackValue = BooleanValue(value)
+
         fun of(value: Map<String, Any>): TemplateVariableInputFallbackValue = MapValue(value)
+
         fun of(value: List<Any>): TemplateVariableInputFallbackValue = ListValue(value)
     }
 }
 
 data class UpdateTemplateOptions(
-    /**
-     * The name of the template.
-     */
+    /** The name of the template. */
     val name: String? = null,
-    /**
-     * The alias of the template.
-     */
+    /** The alias of the template. */
     val alias: String? = null,
     /**
-     * Sender email address. To include a friendly name, use the format "Your Name <sender@domain.com>".
+     * Sender email address. To include a friendly name, use the format "Your Name
+     * <sender@domain.com>".
      */
     val from: String? = null,
-    /**
-     * Email subject.
-     */
+    /** Email subject. */
     val subject: String? = null,
-    /**
-     * Reply-to email addresses.
-     */
+    /** Reply-to email addresses. */
     @JsonProperty("reply_to") val replyTo: List<String>? = null,
-    /**
-     * The HTML version of the template.
-     */
+    /** The HTML version of the template. */
     val html: String? = null,
-    /**
-     * The plain text version of the template.
-     */
+    /** The plain text version of the template. */
     val text: String? = null,
-    val variables: List<TemplateVariableInput>? = null
+    val variables: List<TemplateVariableInput>? = null,
 ) : SdkResource()
 
 data class UpdateTemplateResponseSuccess(
-    /**
-     * The ID of the template.
-     */
+    /** The ID of the template. */
     val id: String? = null,
-    /**
-     * The object type of the response.
-     */
-    @JsonProperty("object") val `object`: String? = null
+    /** The object type of the response. */
+    @JsonProperty("object") val `object`: String? = null,
 ) : SdkResource()

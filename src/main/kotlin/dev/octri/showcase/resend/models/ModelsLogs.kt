@@ -9,67 +9,41 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.resend.SdkResource
 
 data class ListLogsResponse(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Indicates if there are more results available.
-     */
+    /** Indicates if there are more results available. */
     @JsonProperty("has_more") val hasMore: Boolean? = null,
-    /**
-     * Array containing log information.
-     */
-    val data: List<LogSummary>? = null
+    /** Array containing log information. */
+    val data: List<LogSummary>? = null,
 ) : SdkResource()
 
 data class Log(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * The log ID.
-     */
+    /** The log ID. */
     val id: String? = null,
-    /**
-     * The date the log was created.
-     */
+    /** The date the log was created. */
     @JsonProperty("created_at") val createdAt: String? = null,
-    /**
-     * The API endpoint that was called.
-     */
+    /** The API endpoint that was called. */
     val endpoint: String? = null,
-    /**
-     * The HTTP method used.
-     */
+    /** The HTTP method used. */
     val method: LogMethodEnum? = null,
-    /**
-     * The HTTP status code of the response.
-     */
+    /** The HTTP status code of the response. */
     @JsonProperty("response_status") val responseStatus: Long? = null,
-    /**
-     * The user agent of the request.
-     */
+    /** The user agent of the request. */
     @JsonProperty("user_agent") val userAgent: String? = null,
-    /**
-     * The request body sent to the API.
-     */
+    /** The request body sent to the API. */
     @JsonProperty("request_body") val requestBody: Map<String, Any>? = null,
-    /**
-     * The response body returned by the API.
-     */
-    @JsonProperty("response_body") val responseBody: Map<String, Any>? = null
+    /** The response body returned by the API. */
+    @JsonProperty("response_body") val responseBody: Map<String, Any>? = null,
 ) : SdkResource()
 
-/**
- * The HTTP method used.
- */
-class LogMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The HTTP method used. */
+class LogMethodEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is LogMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -82,45 +56,33 @@ class LogMethodEnum private constructor(
         @JvmField val OPTIONS = LogMethodEnum("OPTIONS")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = LogMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = LogMethodEnum(value)
     }
 }
 
 data class LogSummary(
-    /**
-     * The log ID.
-     */
+    /** The log ID. */
     val id: String? = null,
-    /**
-     * The date the log was created.
-     */
+    /** The date the log was created. */
     @JsonProperty("created_at") val createdAt: String? = null,
-    /**
-     * The API endpoint that was called.
-     */
+    /** The API endpoint that was called. */
     val endpoint: String? = null,
-    /**
-     * The HTTP method used.
-     */
+    /** The HTTP method used. */
     val method: LogSummaryMethodEnum? = null,
-    /**
-     * The HTTP status code of the response.
-     */
+    /** The HTTP status code of the response. */
     @JsonProperty("response_status") val responseStatus: Long? = null,
-    /**
-     * The user agent of the request.
-     */
-    @JsonProperty("user_agent") val userAgent: String? = null
+    /** The user agent of the request. */
+    @JsonProperty("user_agent") val userAgent: String? = null,
 ) : SdkResource()
 
-/**
- * The HTTP method used.
- */
-class LogSummaryMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is LogSummaryMethodEnum && value == other.value
+/** The HTTP method used. */
+class LogSummaryMethodEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is LogSummaryMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -133,6 +95,7 @@ class LogSummaryMethodEnum private constructor(
         @JvmField val OPTIONS = LogSummaryMethodEnum("OPTIONS")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = LogSummaryMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = LogSummaryMethodEnum(value)
     }
 }

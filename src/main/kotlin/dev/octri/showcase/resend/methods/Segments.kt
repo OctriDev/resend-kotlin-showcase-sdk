@@ -24,7 +24,8 @@ import kotlinx.coroutines.flow.Flow
 object Segments {
 
     /**
-     * Creates a segment. Provide a `name` and optionally specify the audience and filter conditions for the segment.
+     * Creates a segment. Provide a `name` and optionally specify the audience and filter conditions
+     * for the segment.
      *
      * @param name The name of the segment.
      * @param audienceId The ID of the audience this segment belongs to.
@@ -35,38 +36,42 @@ object Segments {
         name: String,
         audienceId: String? = null,
         filter: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateSegmentResponseSuccess {
         return segmentsCreateWithRawResponse(clientConfig, name, audienceId, filter, options).data
     }
 
-    /** [segmentsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [segmentsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun segmentsCreateWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
         audienceId: String? = null,
         filter: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateSegmentResponseSuccess> {
         return SdkClient.request<CreateSegmentResponseSuccess>(
             SdkClient.RequestSpec(
                 "POST",
                 "/segments",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "audience_id" to SdkClient.omitIfNull(audienceId),
-                    "filter" to SdkClient.omitIfNull(filter)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "audience_id" to SdkClient.omitIfNull(audienceId),
+                        "filter" to SdkClient.omitIfNull(filter),
+                    ),
                 operationId = "segmentsCreate",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists segments. Use `limit` to control the number of results and `after` or `before` to navigate the results with
-     * cursors.
+     * Lists segments. Use `limit` to control the number of results and `after` or `before` to
+     * navigate the results with cursors.
      *
      * @param limit Number of items to return.
      * @param after Return items after this cursor.
@@ -77,18 +82,21 @@ object Segments {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListSegmentsResponseSuccess {
         return segmentsListWithRawResponse(clientConfig, limit, after, before, options).data
     }
 
-    /** [segmentsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [segmentsList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun segmentsListWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListSegmentsResponseSuccess> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -99,20 +107,21 @@ object Segments {
                 "GET",
                 "/segments",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                    ),
                 operationId = "segmentsList",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists segments. Use `limit` to control the number of results and `after` or `before` to navigate the results with
-     * cursors.
+     * Lists segments. Use `limit` to control the number of results and `after` or `before` to
+     * navigate the results with cursors.
      *
      * @param limit Number of items to return.
      * @param after Return items after this cursor.
@@ -123,7 +132,7 @@ object Segments {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListSegmentsResponseSuccessDataItem> =
         sdkItems(segmentsListPages(clientConfig, limit, after, before, options))
 
@@ -133,34 +142,38 @@ object Segments {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListSegmentsResponseSuccess, ListSegmentsResponseSuccessDataItem>> = sdkPages(after) { position ->
-        val answer = segmentsList(clientConfig, limit, position, before, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore == true) found.last().id else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListSegmentsResponseSuccess, ListSegmentsResponseSuccessDataItem>> =
+        sdkPages(after) { position ->
+            val answer = segmentsList(clientConfig, limit, position, before, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore == true) found.last().id else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves a segment by its identifier. Use the segment ID to look up a specific segment and its filter
-     * conditions.
+     * Retrieves a segment by its identifier. Use the segment ID to look up a specific segment and
+     * its filter conditions.
      *
      * @param id The Segment ID.
      */
     suspend fun segmentsGet(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetSegmentResponseSuccess {
         return segmentsGetWithRawResponse(clientConfig, id, options).data
     }
 
-    /** [segmentsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [segmentsGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun segmentsGetWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetSegmentResponseSuccess> {
         return SdkClient.request<GetSegmentResponseSuccess>(
             SdkClient.RequestSpec(
@@ -168,13 +181,14 @@ object Segments {
                 "/segments/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
                 operationId = "segmentsGet",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates the name of an existing segment. Supply `name` in the request body to set the segment's name.
+     * Updates the name of an existing segment. Supply `name` in the request body to set the
+     * segment's name.
      *
      * @param id The Segment ID.
      * @param name The name of the segment.
@@ -183,17 +197,20 @@ object Segments {
         clientConfig: ClientConfig,
         id: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateSegmentResponseSuccess {
         return segmentsUpdateWithRawResponse(clientConfig, id, name, options).data
     }
 
-    /** [segmentsUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [segmentsUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun segmentsUpdateWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateSegmentResponseSuccess> {
         return SdkClient.request<UpdateSegmentResponseSuccess>(
             SdkClient.RequestSpec(
@@ -202,7 +219,7 @@ object Segments {
                 config = clientConfig,
                 body = SdkClient.bodyMap("name" to name),
                 operationId = "segmentsUpdate",
-                options = options
+                options = options,
             )
         )
     }
@@ -215,16 +232,19 @@ object Segments {
     suspend fun segmentsRemove(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RemoveSegmentResponseSuccess {
         return segmentsRemoveWithRawResponse(clientConfig, id, options).data
     }
 
-    /** [segmentsRemove], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [segmentsRemove], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun segmentsRemoveWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RemoveSegmentResponseSuccess> {
         return SdkClient.request<RemoveSegmentResponseSuccess>(
             SdkClient.RequestSpec(
@@ -232,14 +252,14 @@ object Segments {
                 "/segments/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
                 operationId = "segmentsRemove",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the contacts in a segment. Use `after` or `before` to navigate results with cursors, and `limit` to control
-     * the number of contacts returned.
+     * Lists the contacts in a segment. Use `after` or `before` to navigate results with cursors,
+     * and `limit` to control the number of contacts returned.
      *
      * @param id The Segment ID.
      * @param limit Number of items to return.
@@ -252,19 +272,23 @@ object Segments {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListContactsResponseSuccess {
-        return segmentsListContactsWithRawResponse(clientConfig, id, limit, after, before, options).data
+        return segmentsListContactsWithRawResponse(clientConfig, id, limit, after, before, options)
+            .data
     }
 
-    /** [segmentsListContacts], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [segmentsListContacts], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun segmentsListContactsWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListContactsResponseSuccess> {
         Validation.validateUuid("id", id)
 
@@ -277,20 +301,21 @@ object Segments {
                 "GET",
                 "/segments/${SdkClient.encodePathSegment(id, name = "id")}/contacts",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                    ),
                 operationId = "segmentsListContacts",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the contacts in a segment. Use `after` or `before` to navigate results with cursors, and `limit` to control
-     * the number of contacts returned.
+     * Lists the contacts in a segment. Use `after` or `before` to navigate results with cursors,
+     * and `limit` to control the number of contacts returned.
      *
      * @param id The Segment ID.
      * @param limit Number of items to return.
@@ -303,7 +328,7 @@ object Segments {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListContactsResponseSuccessDataItem> =
         sdkItems(segmentsListContactsPages(clientConfig, id, limit, after, before, options))
 
@@ -314,13 +339,13 @@ object Segments {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListContactsResponseSuccess, ListContactsResponseSuccessDataItem>> = sdkPages(after) { position ->
-        val answer = segmentsListContacts(clientConfig, id, limit, position, before, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore == true) found.last().id else null
-        Triple(answer, found, next)
-    }
-
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListContactsResponseSuccess, ListContactsResponseSuccessDataItem>> =
+        sdkPages(after) { position ->
+            val answer = segmentsListContacts(clientConfig, id, limit, position, before, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore == true) found.last().id else null
+            Triple(answer, found, next)
+        }
 }

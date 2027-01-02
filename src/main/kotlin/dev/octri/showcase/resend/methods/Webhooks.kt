@@ -30,8 +30,9 @@ import kotlinx.coroutines.flow.Flow
 object Webhooks {
 
     /**
-     * Creates a webhook subscription that delivers selected event types to a specified endpoint. Provide an `endpoint`
-     * URL and at least one event type in `events` to configure the subscription.
+     * Creates a webhook subscription that delivers selected event types to a specified endpoint.
+     * Provide an `endpoint` URL and at least one event type in `events` to configure the
+     * subscription.
      *
      * @param endpoint The URL where webhook events will be sent.
      * @param events Array of event types to subscribe to.
@@ -40,17 +41,20 @@ object Webhooks {
         clientConfig: ClientConfig,
         endpoint: String,
         events: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateWebhookResponse {
         return webhooksCreateWithRawResponse(clientConfig, endpoint, events, options).data
     }
 
-    /** [webhooksCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [webhooksCreate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun webhooksCreateWithRawResponse(
         clientConfig: ClientConfig,
         endpoint: String,
         events: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateWebhookResponse> {
         Validation.validateItems("events", events, Validation.LengthOpts(min = 1))
 
@@ -61,38 +65,41 @@ object Webhooks {
                 config = clientConfig,
                 body = SdkClient.bodyMap("endpoint" to endpoint, "events" to events),
                 operationId = "webhooksCreate",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists webhooks configured for your account. Use the pagination cursors to retrieve results before or after a
-     * webhook in the list; provide no more than one cursor at a time.
+     * Lists webhooks configured for your account. Use the pagination cursors to retrieve results
+     * before or after a webhook in the list; provide no more than one cursor at a time.
      *
      * @param limit Maximum number of webhooks to return.
-     * @param after Pagination cursor to fetch results after this webhook ID. Cannot
-     *   be used with 'before'.
-     * @param before Pagination cursor to fetch results before this webhook ID.
-     *   Cannot be used with 'after'.
+     * @param after Pagination cursor to fetch results after this webhook ID. Cannot be used with
+     *   'before'.
+     * @param before Pagination cursor to fetch results before this webhook ID. Cannot be used with
+     *   'after'.
      */
     suspend fun webhooksList(
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListWebhooksResponse {
         return webhooksListWithRawResponse(clientConfig, limit, after, before, options).data
     }
 
-    /** [webhooksList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [webhooksList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun webhooksListWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListWebhooksResponse> {
         if (after != null) {
             Validation.validateUuid("after", after)
@@ -107,33 +114,34 @@ object Webhooks {
                 "GET",
                 "/webhooks",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                    ),
                 operationId = "webhooksList",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists webhooks configured for your account. Use the pagination cursors to retrieve results before or after a
-     * webhook in the list; provide no more than one cursor at a time.
+     * Lists webhooks configured for your account. Use the pagination cursors to retrieve results
+     * before or after a webhook in the list; provide no more than one cursor at a time.
      *
      * @param limit Maximum number of webhooks to return.
-     * @param after Pagination cursor to fetch results after this webhook ID. Cannot
-     *   be used with 'before'.
-     * @param before Pagination cursor to fetch results before this webhook ID.
-     *   Cannot be used with 'after'.
+     * @param after Pagination cursor to fetch results after this webhook ID. Cannot be used with
+     *   'before'.
+     * @param before Pagination cursor to fetch results before this webhook ID. Cannot be used with
+     *   'after'.
      */
     fun webhooksListPaginated(
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListWebhooksResponseDataItem> =
         sdkItems(webhooksListPages(clientConfig, limit, after, before, options))
 
@@ -143,34 +151,38 @@ object Webhooks {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListWebhooksResponse, ListWebhooksResponseDataItem>> = sdkPages(after) { position ->
-        val answer = webhooksList(clientConfig, limit, position, before, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore == true) found.last().id else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListWebhooksResponse, ListWebhooksResponseDataItem>> =
+        sdkPages(after) { position ->
+            val answer = webhooksList(clientConfig, limit, position, before, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore == true) found.last().id else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves a webhook by its identifier. Use this endpoint to inspect the webhook's endpoint URL, subscribed event
-     * types, status, creation timestamp, and signing secret.
+     * Retrieves a webhook by its identifier. Use this endpoint to inspect the webhook's endpoint
+     * URL, subscribed event types, status, creation timestamp, and signing secret.
      *
      * @param webhookId The Webhook ID.
      */
     suspend fun webhooksGet(
         clientConfig: ClientConfig,
         webhookId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetWebhookResponse {
         return webhooksGetWithRawResponse(clientConfig, webhookId, options).data
     }
 
-    /** [webhooksGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [webhooksGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun webhooksGetWithRawResponse(
         clientConfig: ClientConfig,
         webhookId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetWebhookResponse> {
         Validation.validateUuid("webhook_id", webhookId)
 
@@ -180,14 +192,15 @@ object Webhooks {
                 "/webhooks/${SdkClient.encodePathSegment(webhookId, name = "webhook_id")}",
                 config = clientConfig,
                 operationId = "webhooksGet",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates the endpoint URL, subscribed event types, or status of a webhook. Supply only the fields you want to
-     * change; `status` must be enabled or disabled, and `events` must contain at least one event type.
+     * Updates the endpoint URL, subscribed event types, or status of a webhook. Supply only the
+     * fields you want to change; `status` must be enabled or disabled, and `events` must contain at
+     * least one event type.
      *
      * @param webhookId The Webhook ID.
      * @param endpoint The URL where webhook events will be sent.
@@ -200,19 +213,30 @@ object Webhooks {
         endpoint: String? = null,
         events: List<String>? = null,
         status: UpdateWebhookRequestStatusEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateWebhookResponse {
-        return webhooksUpdateWithRawResponse(clientConfig, webhookId, endpoint, events, status, options).data
+        return webhooksUpdateWithRawResponse(
+                clientConfig,
+                webhookId,
+                endpoint,
+                events,
+                status,
+                options,
+            )
+            .data
     }
 
-    /** [webhooksUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [webhooksUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun webhooksUpdateWithRawResponse(
         clientConfig: ClientConfig,
         webhookId: String,
         endpoint: String? = null,
         events: List<String>? = null,
         status: UpdateWebhookRequestStatusEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateWebhookResponse> {
         Validation.validateUuid("webhook_id", webhookId)
 
@@ -225,36 +249,40 @@ object Webhooks {
                 "PATCH",
                 "/webhooks/${SdkClient.encodePathSegment(webhookId, name = "webhook_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "endpoint" to SdkClient.omitIfNull(endpoint),
-                    "events" to SdkClient.omitIfNull(events),
-                    "status" to SdkClient.omitIfNull(status)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "endpoint" to SdkClient.omitIfNull(endpoint),
+                        "events" to SdkClient.omitIfNull(events),
+                        "status" to SdkClient.omitIfNull(status),
+                    ),
                 operationId = "webhooksUpdate",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes a webhook. Use this endpoint when you no longer want the webhook to receive event deliveries; the
-     * response indicates whether deletion succeeded.
+     * Deletes a webhook. Use this endpoint when you no longer want the webhook to receive event
+     * deliveries; the response indicates whether deletion succeeded.
      *
      * @param webhookId The Webhook ID.
      */
     suspend fun webhooksRemove(
         clientConfig: ClientConfig,
         webhookId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteWebhookResponse {
         return webhooksRemoveWithRawResponse(clientConfig, webhookId, options).data
     }
 
-    /** [webhooksRemove], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [webhooksRemove], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun webhooksRemoveWithRawResponse(
         clientConfig: ClientConfig,
         webhookId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteWebhookResponse> {
         Validation.validateUuid("webhook_id", webhookId)
 
@@ -264,37 +292,39 @@ object Webhooks {
                 "/webhooks/${SdkClient.encodePathSegment(webhookId, name = "webhook_id")}",
                 config = clientConfig,
                 operationId = "webhooksRemove",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Rotates the signing secret for a webhook and returns the new secret. Payloads delivered after rotation use the
-     * new secret, while the previous secret remains valid for verifying payloads for 24 hours.
+     * Rotates the signing secret for a webhook and returns the new secret. Payloads delivered after
+     * rotation use the new secret, while the previous secret remains valid for verifying payloads
+     * for 24 hours.
      *
-     * Generates a new signing secret for the webhook and returns it. Payloads delivered after the rotation are signed
-     * with the new secret. The previous secret keeps verifying payloads for 24 hours, so both secrets are accepted
-     * during that window. A webhook that does not exist or was removed returns a 404 not_found.
+     * Generates a new signing secret for the webhook and returns it. Payloads delivered after the
+     * rotation are signed with the new secret. The previous secret keeps verifying payloads for 24
+     * hours, so both secrets are accepted during that window. A webhook that does not exist or was
+     * removed returns a 404 not_found.
      *
      * @param webhookId The Webhook ID.
      */
     suspend fun webhooksRotateSigningSecret(
         clientConfig: ClientConfig,
         webhookId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RotateWebhookSigningSecretResponse {
         return webhooksRotateSigningSecretWithRawResponse(clientConfig, webhookId, options).data
     }
 
     /**
-     * [webhooksRotateSigningSecret], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [webhooksRotateSigningSecret], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun webhooksRotateSigningSecretWithRawResponse(
         clientConfig: ClientConfig,
         webhookId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RotateWebhookSigningSecretResponse> {
         Validation.validateUuid("webhook_id", webhookId)
 
@@ -305,14 +335,14 @@ object Webhooks {
                     "/signing-secret/rotate",
                 config = clientConfig,
                 operationId = "webhooksRotateSigningSecret",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists events associated with a webhook. Use `after` to continue from a cursor and `limit` to control the number
-     * of results; the response indicates whether more results are available.
+     * Lists events associated with a webhook. Use `after` to continue from a cursor and `limit` to
+     * control the number of results; the response indicates whether more results are available.
      *
      * @param webhookId The Webhook ID.
      * @param limit Number of items to return.
@@ -323,18 +353,22 @@ object Webhooks {
         webhookId: String,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListWebhookEventsResponse {
-        return webhooksListEventsWithRawResponse(clientConfig, webhookId, limit, after, options).data
+        return webhooksListEventsWithRawResponse(clientConfig, webhookId, limit, after, options)
+            .data
     }
 
-    /** [webhooksListEvents], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [webhooksListEvents], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun webhooksListEventsWithRawResponse(
         clientConfig: ClientConfig,
         webhookId: String,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListWebhookEventsResponse> {
         Validation.validateUuid("webhook_id", webhookId)
 
@@ -347,16 +381,20 @@ object Webhooks {
                 "GET",
                 "/webhooks/${SdkClient.encodePathSegment(webhookId, name = "webhook_id")}/events",
                 config = clientConfig,
-                query = mapOf("limit" to SdkClient.queryValue(limit), "after" to SdkClient.queryValue(after)),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                    ),
                 operationId = "webhooksListEvents",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists events associated with a webhook. Use `after` to continue from a cursor and `limit` to control the number
-     * of results; the response indicates whether more results are available.
+     * Lists events associated with a webhook. Use `after` to continue from a cursor and `limit` to
+     * control the number of results; the response indicates whether more results are available.
      *
      * @param webhookId The Webhook ID.
      * @param limit Number of items to return.
@@ -367,7 +405,7 @@ object Webhooks {
         webhookId: String,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListWebhookEventsResponseDataItem> =
         sdkItems(webhooksListEventsPages(clientConfig, webhookId, limit, after, options))
 
@@ -377,18 +415,19 @@ object Webhooks {
         webhookId: String,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListWebhookEventsResponse, ListWebhookEventsResponseDataItem>> = sdkPages(after) { position ->
-        val answer = webhooksListEvents(clientConfig, webhookId, limit, position, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore == true) found.last().id else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListWebhookEventsResponse, ListWebhookEventsResponseDataItem>> =
+        sdkPages(after) { position ->
+            val answer = webhooksListEvents(clientConfig, webhookId, limit, position, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore == true) found.last().id else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves a specific event associated with a webhook. Use the event details to inspect its delivery status,
-     * payload, and any scheduled next delivery attempt.
+     * Retrieves a specific event associated with a webhook. Use the event details to inspect its
+     * delivery status, payload, and any scheduled next delivery attempt.
      *
      * @param webhookId The Webhook ID.
      * @param eventId The Webhook Event ID.
@@ -397,17 +436,20 @@ object Webhooks {
         clientConfig: ClientConfig,
         webhookId: String,
         eventId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetWebhookEventResponse {
         return webhooksGetEventWithRawResponse(clientConfig, webhookId, eventId, options).data
     }
 
-    /** [webhooksGetEvent], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [webhooksGetEvent], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun webhooksGetEventWithRawResponse(
         clientConfig: ClientConfig,
         webhookId: String,
         eventId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetWebhookEventResponse> {
         Validation.validateUuid("webhook_id", webhookId)
 
@@ -418,18 +460,18 @@ object Webhooks {
                     "/${SdkClient.encodePathSegment(eventId, name = "event_id")}",
                 config = clientConfig,
                 operationId = "webhooksGetEvent",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Triggers one additional delivery of a webhook event. The webhook must be enabled, and a manual replay does not
-     * schedule automatic retries.
+     * Triggers one additional delivery of a webhook event. The webhook must be enabled, and a
+     * manual replay does not schedule automatic retries.
      *
-     * Queues one more delivery of the event to the webhook. The event must be retrievable through the get event
-     * endpoint and the webhook must be enabled; a disabled webhook returns a 422 validation_error. A manual replay does
-     * not schedule automatic retries.
+     * Queues one more delivery of the event to the webhook. The event must be retrievable through
+     * the get event endpoint and the webhook must be enabled; a disabled webhook returns a 422
+     * validation_error. A manual replay does not schedule automatic retries.
      *
      * @param webhookId The Webhook ID.
      * @param eventId The Webhook Event ID.
@@ -438,17 +480,20 @@ object Webhooks {
         clientConfig: ClientConfig,
         webhookId: String,
         eventId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ReplayWebhookEventResponse {
         return webhooksReplayEventWithRawResponse(clientConfig, webhookId, eventId, options).data
     }
 
-    /** [webhooksReplayEvent], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [webhooksReplayEvent], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun webhooksReplayEventWithRawResponse(
         clientConfig: ClientConfig,
         webhookId: String,
         eventId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ReplayWebhookEventResponse> {
         Validation.validateUuid("webhook_id", webhookId)
 
@@ -459,14 +504,14 @@ object Webhooks {
                     "/${SdkClient.encodePathSegment(eventId, name = "event_id")}/replay",
                 config = clientConfig,
                 operationId = "webhooksReplayEvent",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists delivery attempts for a specific event associated with a webhook. Use `after` to continue from a cursor and
-     * `limit` to control the number of attempts returned.
+     * Lists delivery attempts for a specific event associated with a webhook. Use `after` to
+     * continue from a cursor and `limit` to control the number of attempts returned.
      *
      * @param webhookId The Webhook ID.
      * @param eventId The Webhook Event ID.
@@ -479,13 +524,22 @@ object Webhooks {
         eventId: String,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListWebhookEventAttemptsResponse {
-        return webhooksListEventAttemptsWithRawResponse(clientConfig, webhookId, eventId, limit, after, options).data
+        return webhooksListEventAttemptsWithRawResponse(
+                clientConfig,
+                webhookId,
+                eventId,
+                limit,
+                after,
+                options,
+            )
+            .data
     }
 
     /**
-     * [webhooksListEventAttempts], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [webhooksListEventAttempts], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun webhooksListEventAttemptsWithRawResponse(
         clientConfig: ClientConfig,
@@ -493,7 +547,7 @@ object Webhooks {
         eventId: String,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListWebhookEventAttemptsResponse> {
         Validation.validateUuid("webhook_id", webhookId)
 
@@ -507,16 +561,20 @@ object Webhooks {
                 "/webhooks/${SdkClient.encodePathSegment(webhookId, name = "webhook_id")}/events" +
                     "/${SdkClient.encodePathSegment(eventId, name = "event_id")}/attempts",
                 config = clientConfig,
-                query = mapOf("limit" to SdkClient.queryValue(limit), "after" to SdkClient.queryValue(after)),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                    ),
                 operationId = "webhooksListEventAttempts",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists delivery attempts for a specific event associated with a webhook. Use `after` to continue from a cursor and
-     * `limit` to control the number of attempts returned.
+     * Lists delivery attempts for a specific event associated with a webhook. Use `after` to
+     * continue from a cursor and `limit` to control the number of attempts returned.
      *
      * @param webhookId The Webhook ID.
      * @param eventId The Webhook Event ID.
@@ -529,9 +587,11 @@ object Webhooks {
         eventId: String,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListWebhookEventAttemptsResponseDataItem> =
-        sdkItems(webhooksListEventAttemptsPages(clientConfig, webhookId, eventId, limit, after, options))
+        sdkItems(
+            webhooksListEventAttemptsPages(clientConfig, webhookId, eventId, limit, after, options)
+        )
 
     /** The pages of [webhooksListEventAttemptsPaginated], each with the answer it came in. */
     fun webhooksListEventAttemptsPages(
@@ -540,14 +600,21 @@ object Webhooks {
         eventId: String,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListWebhookEventAttemptsResponse, ListWebhookEventAttemptsResponseDataItem>> =
         sdkPages(after) { position ->
-        val answer = webhooksListEventAttempts(clientConfig, webhookId, eventId, limit, position, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore == true) found.last().id else null
-        Triple(answer, found, next)
-    }
-
+            val answer =
+                webhooksListEventAttempts(
+                    clientConfig,
+                    webhookId,
+                    eventId,
+                    limit,
+                    position,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore == true) found.last().id else null
+            Triple(answer, found, next)
+        }
 }

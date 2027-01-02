@@ -9,395 +9,255 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.resend.SdkResource
 
 data class CancelBroadcastResponseSuccess(
-    /**
-     * The ID of the broadcast.
-     */
+    /** The ID of the broadcast. */
     val id: String? = null,
-    /**
-     * The object type of the response.
-     */
-    @JsonProperty("object") val `object`: String? = null
+    /** The object type of the response. */
+    @JsonProperty("object") val `object`: String? = null,
 ) : SdkResource()
 
 data class CreateBroadcastOptions(
-    /**
-     * Unique identifier of the segment this broadcast will be sent to.
-     */
+    /** Unique identifier of the segment this broadcast will be sent to. */
     @JsonProperty("segment_id") val segmentId: String,
-    /**
-     * The email address of the sender.
-     */
+    /** The email address of the sender. */
     val from: String,
-    /**
-     * The subject line of the email.
-     */
+    /** The subject line of the email. */
     val subject: String,
-    /**
-     * Name of the broadcast.
-     */
+    /** Name of the broadcast. */
     val name: String? = null,
     /**
      * Use `segment_id` instead. Unique identifier of the segment this broadcast will be sent to.
      */
     @JsonProperty("audience_id") val audienceId: String? = null,
-    /**
-     * The email addresses to which replies should be sent.
-     */
+    /** The email addresses to which replies should be sent. */
     @JsonProperty("reply_to") val replyTo: List<String>? = null,
-    /**
-     * The preview text of the email.
-     */
+    /** The preview text of the email. */
     @JsonProperty("preview_text") val previewText: String? = null,
-    /**
-     * The HTML version of the message.
-     */
+    /** The HTML version of the message. */
     val html: String? = null,
-    /**
-     * The plain text version of the message.
-     */
+    /** The plain text version of the message. */
     val text: String? = null,
-    /**
-     * The topic ID that the broadcast will be scoped to.
-     */
+    /** The topic ID that the broadcast will be scoped to. */
     @JsonProperty("topic_id") val topicId: String? = null,
-    /**
-     * Whether to send the broadcast immediately or keep it as a draft.
-     */
+    /** Whether to send the broadcast immediately or keep it as a draft. */
     val send: Boolean? = null,
-    /**
-     * Schedule time to send the broadcast. Can only be used if `send` is true.
-     */
-    @JsonProperty("scheduled_at") val scheduledAt: String? = null
+    /** Schedule time to send the broadcast. Can only be used if `send` is true. */
+    @JsonProperty("scheduled_at") val scheduledAt: String? = null,
 ) : SdkResource()
 
 data class CreateBroadcastResponseSuccess(
-    /**
-     * The ID of the broadcast.
-     */
+    /** The ID of the broadcast. */
     val id: String? = null,
-    /**
-     * The object type of the response.
-     */
-    @JsonProperty("object") val `object`: String? = null
+    /** The object type of the response. */
+    @JsonProperty("object") val `object`: String? = null,
 ) : SdkResource()
 
 data class DuplicateBroadcastResponseSuccess(
-    /**
-     * The ID of the duplicated broadcast.
-     */
+    /** The ID of the duplicated broadcast. */
     val id: String? = null,
-    /**
-     * The object type of the response.
-     */
-    @JsonProperty("object") val `object`: String? = null
+    /** The object type of the response. */
+    @JsonProperty("object") val `object`: String? = null,
 ) : SdkResource()
 
 data class GetBroadcastResponseSuccess(
-    /**
-     * Unique identifier for the broadcast.
-     */
+    /** Unique identifier for the broadcast. */
     val id: String? = null,
-    /**
-     * Name of the broadcast.
-     */
+    /** Name of the broadcast. */
     val name: String? = null,
     /**
-     * Deprecated: use `segment_id` instead. Unique identifier of the segment this broadcast will be sent to.
+     * Deprecated: use `segment_id` instead. Unique identifier of the segment this broadcast will be
+     * sent to.
      */
     @JsonProperty("audience_id") val audienceId: String? = null,
-    /**
-     * Unique identifier of the segment this broadcast will be sent to.
-     */
+    /** Unique identifier of the segment this broadcast will be sent to. */
     @JsonProperty("segment_id") val segmentId: String? = null,
-    /**
-     * The email address of the sender.
-     */
+    /** The email address of the sender. */
     val from: String? = null,
-    /**
-     * The subject line of the email.
-     */
+    /** The subject line of the email. */
     val subject: String? = null,
-    /**
-     * The email addresses to which replies should be sent.
-     */
+    /** The email addresses to which replies should be sent. */
     @JsonProperty("reply_to") val replyTo: List<String>? = null,
-    /**
-     * The preview text of the email.
-     */
+    /** The preview text of the email. */
     @JsonProperty("preview_text") val previewText: String? = null,
-    /**
-     * The status of the broadcast.
-     */
+    /** The status of the broadcast. */
     val status: String? = null,
-    /**
-     * Timestamp indicating when the broadcast was created.
-     */
+    /** Timestamp indicating when the broadcast was created. */
     @JsonProperty("created_at") val createdAt: String? = null,
-    /**
-     * Timestamp indicating when the broadcast is scheduled to be sent.
-     */
+    /** Timestamp indicating when the broadcast is scheduled to be sent. */
     @JsonProperty("scheduled_at") val scheduledAt: String? = null,
-    /**
-     * Timestamp indicating when the broadcast was sent.
-     */
+    /** Timestamp indicating when the broadcast was sent. */
     @JsonProperty("sent_at") val sentAt: String? = null,
-    /**
-     * The plain text version of the broadcast content.
-     */
+    /** The plain text version of the broadcast content. */
     val text: String? = null,
-    /**
-     * The HTML version of the broadcast content.
-     */
+    /** The HTML version of the broadcast content. */
     val html: String? = null,
-    /**
-     * The topic ID that the broadcast is scoped to.
-     */
-    @JsonProperty("topic_id") val topicId: String? = null
+    /** The topic ID that the broadcast is scoped to. */
+    @JsonProperty("topic_id") val topicId: String? = null,
 ) : SdkResource()
 
 data class ListBroadcastClickedLinksResponseSuccessDataItem(
     /**
-     * An opaque cursor for this row, used only for pagination. It does not identify any entity in Resend.
+     * An opaque cursor for this row, used only for pagination. It does not identify any entity in
+     * Resend.
      */
     val id: String? = null,
-    /**
-     * The URL that was clicked.
-     */
+    /** The URL that was clicked. */
     val url: String? = null,
-    /**
-     * Total number of clicks on this URL.
-     */
+    /** Total number of clicks on this URL. */
     val clicks: Long? = null,
-    /**
-     * Number of unique clicks on this URL.
-     */
-    @JsonProperty("unique_clicks") val uniqueClicks: Long? = null
+    /** Number of unique clicks on this URL. */
+    @JsonProperty("unique_clicks") val uniqueClicks: Long? = null,
 ) : SdkResource()
 
 data class ListBroadcastClickedLinksResponseSuccess(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Indicates if there are more results available.
-     */
+    /** Indicates if there are more results available. */
     @JsonProperty("has_more") val hasMore: Boolean? = null,
-    /**
-     * Array containing the broadcast's clicked links.
-     */
-    val data: List<ListBroadcastClickedLinksResponseSuccessDataItem>? = null
+    /** Array containing the broadcast's clicked links. */
+    val data: List<ListBroadcastClickedLinksResponseSuccessDataItem>? = null,
 ) : SdkResource()
 
 data class ListBroadcastRecipientsResponseSuccessDataItemClickedLinksItem(
-    /**
-     * The clicked URL.
-     */
+    /** The clicked URL. */
     val url: String? = null,
-    /**
-     * The number of times this recipient clicked this URL.
-     */
-    val clicks: Long? = null
+    /** The number of times this recipient clicked this URL. */
+    val clicks: Long? = null,
 ) : SdkResource()
 
 data class ListBroadcastRecipientsResponseSuccessDataItem(
-    /**
-     * Opaque cursor identifying this row, used for pagination.
-     */
+    /** Opaque cursor identifying this row, used for pagination. */
     val id: String? = null,
-    /**
-     * The ID of the contact associated with this recipient, if one exists.
-     */
+    /** The ID of the contact associated with this recipient, if one exists. */
     @JsonProperty("contact_id") val contactId: String? = null,
-    /**
-     * The recipient's email address.
-     */
+    /** The recipient's email address. */
     val email: String? = null,
     /**
-     * The number of times this recipient triggered the event. Only present when `type` is `opened` or `clicked`.
+     * The number of times this recipient triggered the event. Only present when `type` is `opened`
+     * or `clicked`.
      */
     val count: Long? = null,
-    /**
-     * The type of bounce. Only present when `type` is `bounced`.
-     */
-    @JsonProperty("bounce_type") val bounceType: ListBroadcastRecipientsResponseSuccessDataItemBounceTypeEnum? = null,
-    /**
-     * The links this recipient clicked. Only present when `type` is `clicked`.
-     */
+    /** The type of bounce. Only present when `type` is `bounced`. */
+    @JsonProperty("bounce_type")
+    val bounceType: ListBroadcastRecipientsResponseSuccessDataItemBounceTypeEnum? = null,
+    /** The links this recipient clicked. Only present when `type` is `clicked`. */
     @JsonProperty("clicked_links")
-    val clickedLinks: List<ListBroadcastRecipientsResponseSuccessDataItemClickedLinksItem>? = null
+    val clickedLinks: List<ListBroadcastRecipientsResponseSuccessDataItemClickedLinksItem>? = null,
 ) : SdkResource()
 
-/**
- * The type of bounce. Only present when `type` is `bounced`.
- */
-class ListBroadcastRecipientsResponseSuccessDataItemBounceTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of bounce. Only present when `type` is `bounced`. */
+class ListBroadcastRecipientsResponseSuccessDataItemBounceTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListBroadcastRecipientsResponseSuccessDataItemBounceTypeEnum && value == other.value
+        other is ListBroadcastRecipientsResponseSuccessDataItemBounceTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val PERMANENT = ListBroadcastRecipientsResponseSuccessDataItemBounceTypeEnum("permanent")
-        @JvmField val TRANSIENT = ListBroadcastRecipientsResponseSuccessDataItemBounceTypeEnum("transient")
-        @JvmField val UNDETERMINED = ListBroadcastRecipientsResponseSuccessDataItemBounceTypeEnum("undetermined")
+        @JvmField
+        val PERMANENT = ListBroadcastRecipientsResponseSuccessDataItemBounceTypeEnum("permanent")
+        @JvmField
+        val TRANSIENT = ListBroadcastRecipientsResponseSuccessDataItemBounceTypeEnum("transient")
+        @JvmField
+        val UNDETERMINED =
+            ListBroadcastRecipientsResponseSuccessDataItemBounceTypeEnum("undetermined")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListBroadcastRecipientsResponseSuccessDataItemBounceTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            ListBroadcastRecipientsResponseSuccessDataItemBounceTypeEnum(value)
     }
 }
 
 data class ListBroadcastRecipientsResponseSuccess(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Indicates if there are more results available.
-     */
+    /** Indicates if there are more results available. */
     @JsonProperty("has_more") val hasMore: Boolean? = null,
-    /**
-     * Array containing broadcast recipients.
-     */
-    val data: List<ListBroadcastRecipientsResponseSuccessDataItem>? = null
+    /** Array containing broadcast recipients. */
+    val data: List<ListBroadcastRecipientsResponseSuccessDataItem>? = null,
 ) : SdkResource()
 
 data class ListBroadcastsResponseSuccessDataItem(
-    /**
-     * Unique identifier for the broadcast.
-     */
+    /** Unique identifier for the broadcast. */
     val id: String? = null,
-    /**
-     * Name of the broadcast.
-     */
+    /** Name of the broadcast. */
     val name: String? = null,
-    /**
-     * Deprecated. Use segment_id instead.
-     */
+    /** Deprecated. Use segment_id instead. */
     @JsonProperty("audience_id") val audienceId: String? = null,
-    /**
-     * Unique identifier of the segment this broadcast will be sent to.
-     */
+    /** Unique identifier of the segment this broadcast will be sent to. */
     @JsonProperty("segment_id") val segmentId: String? = null,
-    /**
-     * The status of the broadcast.
-     */
+    /** The status of the broadcast. */
     val status: String? = null,
-    /**
-     * Timestamp indicating when the broadcast was created.
-     */
+    /** Timestamp indicating when the broadcast was created. */
     @JsonProperty("created_at") val createdAt: String? = null,
-    /**
-     * Timestamp indicating when the broadcast is scheduled to be sent.
-     */
+    /** Timestamp indicating when the broadcast is scheduled to be sent. */
     @JsonProperty("scheduled_at") val scheduledAt: String? = null,
-    /**
-     * Timestamp indicating when the broadcast was sent.
-     */
+    /** Timestamp indicating when the broadcast was sent. */
     @JsonProperty("sent_at") val sentAt: String? = null,
-    /**
-     * The topic ID that the broadcast is scoped to.
-     */
-    @JsonProperty("topic_id") val topicId: String? = null
+    /** The topic ID that the broadcast is scoped to. */
+    @JsonProperty("topic_id") val topicId: String? = null,
 ) : SdkResource()
 
 data class ListBroadcastsResponseSuccess(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Indicates if there are more results available.
-     */
+    /** Indicates if there are more results available. */
     @JsonProperty("has_more") val hasMore: Boolean? = null,
-    /**
-     * Array containing broadcast information.
-     */
-    val data: List<ListBroadcastsResponseSuccessDataItem>? = null
+    /** Array containing broadcast information. */
+    val data: List<ListBroadcastsResponseSuccessDataItem>? = null,
 ) : SdkResource()
 
 data class RemoveBroadcastResponseSuccess(
-    /**
-     * The ID of the broadcast.
-     */
+    /** The ID of the broadcast. */
     val id: String? = null,
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * The deleted attribute indicates that the corresponding broadcast has been deleted.
-     */
-    val deleted: Boolean? = null
+    /** The deleted attribute indicates that the corresponding broadcast has been deleted. */
+    val deleted: Boolean? = null,
 ) : SdkResource()
 
 data class SendBroadcastOptions(
-    /**
-     * Schedule email to be sent later. The date should be in ISO 8601 format.
-     */
+    /** Schedule email to be sent later. The date should be in ISO 8601 format. */
     @JsonProperty("scheduled_at") val scheduledAt: String? = null
 ) : SdkResource()
 
 data class SendBroadcastResponseSuccess(
-    /**
-     * The ID of the broadcast.
-     */
+    /** The ID of the broadcast. */
     val id: String? = null
 ) : SdkResource()
 
 data class UpdateBroadcastOptions(
-    /**
-     * Name of the broadcast.
-     */
+    /** Name of the broadcast. */
     val name: String? = null,
     /**
      * Use `segment_id` instead. Unique identifier of the audience this broadcast will be sent to.
      */
     @JsonProperty("audience_id") val audienceId: String? = null,
-    /**
-     * Unique identifier of the segment this broadcast will be sent to.
-     */
+    /** Unique identifier of the segment this broadcast will be sent to. */
     @JsonProperty("segment_id") val segmentId: String? = null,
-    /**
-     * The email address of the sender.
-     */
+    /** The email address of the sender. */
     val from: String? = null,
-    /**
-     * The subject line of the email.
-     */
+    /** The subject line of the email. */
     val subject: String? = null,
-    /**
-     * The email addresses to which replies should be sent.
-     */
+    /** The email addresses to which replies should be sent. */
     @JsonProperty("reply_to") val replyTo: List<String>? = null,
-    /**
-     * The preview text of the email.
-     */
+    /** The preview text of the email. */
     @JsonProperty("preview_text") val previewText: String? = null,
-    /**
-     * The HTML version of the message.
-     */
+    /** The HTML version of the message. */
     val html: String? = null,
-    /**
-     * The plain text version of the message.
-     */
+    /** The plain text version of the message. */
     val text: String? = null,
-    /**
-     * The topic ID that the broadcast will be scoped to.
-     */
-    @JsonProperty("topic_id") val topicId: String? = null
+    /** The topic ID that the broadcast will be scoped to. */
+    @JsonProperty("topic_id") val topicId: String? = null,
 ) : SdkResource()
 
 data class UpdateBroadcastResponseSuccess(
-    /**
-     * The ID of the broadcast.
-     */
+    /** The ID of the broadcast. */
     val id: String? = null,
-    /**
-     * The object type of the response.
-     */
-    @JsonProperty("object") val `object`: String? = null
+    /** The object type of the response. */
+    @JsonProperty("object") val `object`: String? = null,
 ) : SdkResource()

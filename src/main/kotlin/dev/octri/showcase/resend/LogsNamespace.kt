@@ -10,83 +10,110 @@ import kotlinx.coroutines.flow.Flow
 
 class LogsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists logs with cursor-based pagination. Use `after` or `before` to position results relative to a cursor, and
-     * `limit` to control the number of items returned.
+     * Lists logs with cursor-based pagination. Use `after` or `before` to position results relative
+     * to a cursor, and `limit` to control the number of items returned.
      */
     suspend fun list(
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListLogsResponse {
-        return dev.octri.showcase.resend.methods.Logs.logsList(clientConfig, limit, after, before, options)
+        return dev.octri.showcase.resend.methods.Logs.logsList(
+            clientConfig,
+            limit,
+            after,
+            before,
+            options,
+        )
     }
 
     /**
-     * Lists logs with cursor-based pagination. Use `after` or `before` to position results relative to a cursor, and
-     * `limit` to control the number of items returned.
+     * Lists logs with cursor-based pagination. Use `after` or `before` to position results relative
+     * to a cursor, and `limit` to control the number of items returned.
      */
     fun listPaginated(
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<LogSummary> {
-        return dev.octri.showcase.resend.methods.Logs.logsListPaginated(clientConfig, limit, after, before, options)
+        return dev.octri.showcase.resend.methods.Logs.logsListPaginated(
+            clientConfig,
+            limit,
+            after,
+            before,
+            options,
+        )
     }
 
     /**
-     * Lists logs with cursor-based pagination. Use `after` or `before` to position results relative to a cursor, and
-     * `limit` to control the number of items returned.
+     * Lists logs with cursor-based pagination. Use `after` or `before` to position results relative
+     * to a cursor, and `limit` to control the number of items returned.
      */
     fun listPages(
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListLogsResponse, LogSummary>> {
-        return dev.octri.showcase.resend.methods.Logs.logsListPages(clientConfig, limit, after, before, options)
+        return dev.octri.showcase.resend.methods.Logs.logsListPages(
+            clientConfig,
+            limit,
+            after,
+            before,
+            options,
+        )
     }
 
     /**
-     * Retrieves a single log record by its identifier. Use the log details to inspect the API endpoint, method,
-     * response status, and request or response bodies recorded for the request.
+     * Retrieves a single log record by its identifier. Use the log details to inspect the API
+     * endpoint, method, response status, and request or response bodies recorded for the request.
      */
     suspend fun get(logId: String, options: RequestOptions? = null): Log {
         return dev.octri.showcase.resend.methods.Logs.logsGet(clientConfig, logId, options)
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [LogsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [LogsNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists logs with cursor-based pagination. Use `after` or `before` to position results relative to a cursor,
-         * and `limit` to control the number of items returned.
+         * Lists logs with cursor-based pagination. Use `after` or `before` to position results
+         * relative to a cursor, and `limit` to control the number of items returned.
          */
         suspend fun list(
             limit: Long? = null,
             after: String? = null,
             before: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListLogsResponse> {
             return dev.octri.showcase.resend.methods.Logs.logsListWithRawResponse(
                 clientConfig,
                 limit,
                 after,
                 before,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a single log record by its identifier. Use the log details to inspect the API endpoint, method,
-         * response status, and request or response bodies recorded for the request.
+         * Retrieves a single log record by its identifier. Use the log details to inspect the API
+         * endpoint, method, response status, and request or response bodies recorded for the
+         * request.
          */
         suspend fun get(logId: String, options: RequestOptions? = null): SdkResponse<Log> {
-            return dev.octri.showcase.resend.methods.Logs.logsGetWithRawResponse(clientConfig, logId, options)
+            return dev.octri.showcase.resend.methods.Logs.logsGetWithRawResponse(
+                clientConfig,
+                logId,
+                options,
+            )
         }
-
     }
 }

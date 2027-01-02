@@ -19,28 +19,27 @@ import dev.octri.showcase.resend.SdkResource
 
 data class CreateContactPropertyOptions(
     /**
-     * The property key. Max length is 50 characters. Only alphanumeric characters and underscores are allowed.
+     * The property key. Max length is 50 characters. Only alphanumeric characters and underscores
+     * are allowed.
      */
     val key: String,
-    /**
-     * The property type.
-     */
+    /** The property type. */
     val type: CreateContactPropertyOptionsTypeEnum,
     /**
-     * The default value to use when the property is not set for a contact. Must match the type specified in the type
-     * field.
+     * The default value to use when the property is not set for a contact. Must match the type
+     * specified in the type field.
      */
-    @JsonProperty("fallback_value") val fallbackValue: CreateContactPropertyOptionsFallbackValue? = null
+    @JsonProperty("fallback_value")
+    val fallbackValue: CreateContactPropertyOptionsFallbackValue? = null,
 ) : SdkResource()
 
-/**
- * The property type.
- */
-class CreateContactPropertyOptionsTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateContactPropertyOptionsTypeEnum && value == other.value
+/** The property type. */
+class CreateContactPropertyOptionsTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateContactPropertyOptionsTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -49,12 +48,14 @@ class CreateContactPropertyOptionsTypeEnum private constructor(
         @JvmField val NUMBER = CreateContactPropertyOptionsTypeEnum("number")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateContactPropertyOptionsTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateContactPropertyOptionsTypeEnum(value)
     }
 }
 
 /**
- * The default value to use when the property is not set for a contact. Must match the type specified in the type field.
+ * The default value to use when the property is not set for a contact. Must match the type
+ * specified in the type field.
  */
 @JsonDeserialize(using = CreateContactPropertyOptionsFallbackValue.Deserializer::class)
 sealed interface CreateContactPropertyOptionsFallbackValue {
@@ -67,69 +68,61 @@ sealed interface CreateContactPropertyOptionsFallbackValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateContactPropertyOptionsFallbackValue::class.java,
-                    "no CreateContactPropertyOptionsFallbackValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateContactPropertyOptionsFallbackValue::class.java,
+                        "no CreateContactPropertyOptionsFallbackValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CreateContactPropertyOptionsFallbackValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CreateContactPropertyOptionsFallbackValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : CreateContactPropertyOptionsFallbackValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        CreateContactPropertyOptionsFallbackValue
 
     companion object {
         fun of(value: String): CreateContactPropertyOptionsFallbackValue = StringValue(value)
+
         fun of(value: Double): CreateContactPropertyOptionsFallbackValue = DoubleValue(value)
     }
 }
 
 data class CreateContactPropertyResponseSuccess(
-    /**
-     * The ID of the contact property.
-     */
+    /** The ID of the contact property. */
     val id: String? = null,
-    /**
-     * The object type of the response.
-     */
-    @JsonProperty("object") val `object`: String? = null
+    /** The object type of the response. */
+    @JsonProperty("object") val `object`: String? = null,
 ) : SdkResource()
 
 data class GetContactPropertyResponseSuccess(
-    /**
-     * The object type.
-     */
+    /** The object type. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * The ID of the contact property.
-     */
+    /** The ID of the contact property. */
     val id: String? = null,
-    /**
-     * The property key.
-     */
+    /** The property key. */
     val key: String? = null,
-    /**
-     * The property type.
-     */
+    /** The property type. */
     val type: String? = null,
-    /**
-     * The default value when the property is not set for a contact.
-     */
-    @JsonProperty("fallback_value") val fallbackValue: GetContactPropertyResponseSuccessFallbackValue? = null,
-    /**
-     * Timestamp indicating when the contact property was created.
-     */
-    @JsonProperty("created_at") val createdAt: String? = null
+    /** The default value when the property is not set for a contact. */
+    @JsonProperty("fallback_value")
+    val fallbackValue: GetContactPropertyResponseSuccessFallbackValue? = null,
+    /** Timestamp indicating when the contact property was created. */
+    @JsonProperty("created_at") val createdAt: String? = null,
 ) : SdkResource()
 
-/**
- * The default value when the property is not set for a contact.
- */
+/** The default value when the property is not set for a contact. */
 @JsonDeserialize(using = GetContactPropertyResponseSuccessFallbackValue.Deserializer::class)
 sealed interface GetContactPropertyResponseSuccessFallbackValue {
     /** Chooses the branch this payload is shaped like. */
@@ -141,74 +134,68 @@ sealed interface GetContactPropertyResponseSuccessFallbackValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetContactPropertyResponseSuccessFallbackValue::class.java,
-                    "no GetContactPropertyResponseSuccessFallbackValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetContactPropertyResponseSuccessFallbackValue::class.java,
+                        "no GetContactPropertyResponseSuccessFallbackValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetContactPropertyResponseSuccessFallbackValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetContactPropertyResponseSuccessFallbackValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : GetContactPropertyResponseSuccessFallbackValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        GetContactPropertyResponseSuccessFallbackValue
 
     companion object {
         fun of(value: String): GetContactPropertyResponseSuccessFallbackValue = StringValue(value)
+
         fun of(value: Double): GetContactPropertyResponseSuccessFallbackValue = DoubleValue(value)
     }
 }
 
 data class ListContactPropertiesResponseSuccessDataItem(
-    /**
-     * Unique identifier for the contact property.
-     */
+    /** Unique identifier for the contact property. */
     val id: String? = null,
-    /**
-     * The property key.
-     */
+    /** The property key. */
     val key: String? = null,
-    /**
-     * The property type.
-     */
+    /** The property type. */
     val type: String? = null,
-    /**
-     * The default value when the property is not set for a contact.
-     */
+    /** The default value when the property is not set for a contact. */
     @JsonProperty("fallback_value")
     val fallbackValue: ListContactPropertiesResponseSuccessDataItemFallbackValue? = null,
-    /**
-     * Timestamp indicating when the contact property was created.
-     */
-    @JsonProperty("created_at") val createdAt: String? = null
+    /** Timestamp indicating when the contact property was created. */
+    @JsonProperty("created_at") val createdAt: String? = null,
 ) : SdkResource()
 
 data class ListContactPropertiesResponseSuccess(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Indicates if there are more results available.
-     */
+    /** Indicates if there are more results available. */
     @JsonProperty("has_more") val hasMore: Boolean? = null,
-    /**
-     * Array containing contact property information.
-     */
-    val data: List<ListContactPropertiesResponseSuccessDataItem>? = null
+    /** Array containing contact property information. */
+    val data: List<ListContactPropertiesResponseSuccessDataItem>? = null,
 ) : SdkResource()
 
-/**
- * The default value when the property is not set for a contact.
- */
-@JsonDeserialize(using = ListContactPropertiesResponseSuccessDataItemFallbackValue.Deserializer::class)
+/** The default value when the property is not set for a contact. */
+@JsonDeserialize(
+    using = ListContactPropertiesResponseSuccessDataItemFallbackValue.Deserializer::class
+)
 sealed interface ListContactPropertiesResponseSuccessDataItemFallbackValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<ListContactPropertiesResponseSuccessDataItemFallbackValue>() {
+    class Deserializer :
+        JsonDeserializer<ListContactPropertiesResponseSuccessDataItemFallbackValue>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -216,52 +203,60 @@ sealed interface ListContactPropertiesResponseSuccessDataItemFallbackValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ListContactPropertiesResponseSuccessDataItemFallbackValue::class.java,
-                    "no ListContactPropertiesResponseSuccessDataItemFallbackValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ListContactPropertiesResponseSuccessDataItemFallbackValue::class.java,
+                        "no ListContactPropertiesResponseSuccessDataItemFallbackValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : ListContactPropertiesResponseSuccessDataItemFallbackValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        ListContactPropertiesResponseSuccessDataItemFallbackValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : ListContactPropertiesResponseSuccessDataItemFallbackValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        ListContactPropertiesResponseSuccessDataItemFallbackValue
 
     companion object {
-        fun of(value: String): ListContactPropertiesResponseSuccessDataItemFallbackValue = StringValue(value)
-        fun of(value: Double): ListContactPropertiesResponseSuccessDataItemFallbackValue = DoubleValue(value)
+        fun of(value: String): ListContactPropertiesResponseSuccessDataItemFallbackValue =
+            StringValue(value)
+
+        fun of(value: Double): ListContactPropertiesResponseSuccessDataItemFallbackValue =
+            DoubleValue(value)
     }
 }
 
 data class RemoveContactPropertyResponseSuccess(
-    /**
-     * The ID of the contact property.
-     */
+    /** The ID of the contact property. */
     val id: String? = null,
-    /**
-     * The object type.
-     */
+    /** The object type. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Indicates whether the contact property was successfully deleted.
-     */
-    val deleted: Boolean? = null
+    /** Indicates whether the contact property was successfully deleted. */
+    val deleted: Boolean? = null,
 ) : SdkResource()
 
 data class UpdateContactPropertyOptions(
     /**
-     * The default value to use when the property is not set for a contact. Must match the type of the property.
+     * The default value to use when the property is not set for a contact. Must match the type of
+     * the property.
      */
-    @JsonProperty("fallback_value") val fallbackValue: UpdateContactPropertyOptionsFallbackValue? = null
+    @JsonProperty("fallback_value")
+    val fallbackValue: UpdateContactPropertyOptionsFallbackValue? = null
 ) : SdkResource()
 
 /**
- * The default value to use when the property is not set for a contact. Must match the type of the property.
+ * The default value to use when the property is not set for a contact. Must match the type of the
+ * property.
  */
 @JsonDeserialize(using = UpdateContactPropertyOptionsFallbackValue.Deserializer::class)
 sealed interface UpdateContactPropertyOptionsFallbackValue {
@@ -274,35 +269,40 @@ sealed interface UpdateContactPropertyOptionsFallbackValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateContactPropertyOptionsFallbackValue::class.java,
-                    "no UpdateContactPropertyOptionsFallbackValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateContactPropertyOptionsFallbackValue::class.java,
+                        "no UpdateContactPropertyOptionsFallbackValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UpdateContactPropertyOptionsFallbackValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UpdateContactPropertyOptionsFallbackValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : UpdateContactPropertyOptionsFallbackValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        UpdateContactPropertyOptionsFallbackValue
 
     companion object {
         fun of(value: String): UpdateContactPropertyOptionsFallbackValue = StringValue(value)
+
         fun of(value: Double): UpdateContactPropertyOptionsFallbackValue = DoubleValue(value)
     }
 }
 
 data class UpdateContactPropertyResponseSuccess(
-    /**
-     * The ID of the contact property.
-     */
+    /** The ID of the contact property. */
     val id: String? = null,
-    /**
-     * The object type.
-     */
-    @JsonProperty("object") val `object`: String? = null
+    /** The object type. */
+    @JsonProperty("object") val `object`: String? = null,
 ) : SdkResource()

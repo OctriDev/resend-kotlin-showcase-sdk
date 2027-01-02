@@ -14,8 +14,8 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.transform
 
 /**
- * What the API sends bit by bit, each item as it arrives. Reading to the end closes the
- * connection. A caller that may stop earlier reads it in [use], which closes it then.
+ * What the API sends bit by bit, each item as it arrives. Reading to the end closes the connection.
+ * A caller that may stop earlier reads it in [use], which closes it then.
  */
 class SdkStream<out T>
 internal constructor(
@@ -48,18 +48,21 @@ internal fun <R, T, S : Any> sdkPages(
 }
 
 /** The items of all pages, one after the other. */
-
-internal fun <T> sdkItems(pages: Flow<SdkPage<*, T>>): Flow<T> =
-    pages.transform { page -> page.items.forEach { emit(it) } }
+internal fun <T> sdkItems(pages: Flow<SdkPage<*, T>>): Flow<T> = pages.transform { page ->
+    page.items.forEach { emit(it) }
+}
 
 /** The keys of the [fields] a caller clears on [model], each with a null to send. */
 internal fun <T : Any> sdkNulls(model: T, fields: Set<KProperty1<T, Any?>>): Map<String, Any?> {
     if (fields.isEmpty()) return emptyMap()
     val names =
-        model::class.constructors.flatMap { it.parameters }.associate { parameter ->
-            val renamed = parameter.annotations.filterIsInstance<JsonProperty>()
-            parameter.name to (renamed.firstOrNull()?.value ?: parameter.name)
-        }
+        model::class
+            .constructors
+            .flatMap { it.parameters }
+            .associate { parameter ->
+                val renamed = parameter.annotations.filterIsInstance<JsonProperty>()
+                parameter.name to (renamed.firstOrNull()?.value ?: parameter.name)
+            }
     return fields.filter { it.get(model) == null }.associate { (names[it.name] ?: it.name) to null }
 }
 
@@ -71,18 +74,29 @@ internal fun numberText(value: Double): String =
  * [value] without the class a union holds a plain value in: its text, number or list. A model, a
  * list, a map and a plain value stay as they are.
  */
-internal fun plainValue(value: Any?): Any? = when (value) {
-    null, is CharSequence, is Number, is Boolean, is Enum<*>, is Iterable<*>, is Array<*>, is Map<*, *> -> value
-    is ByteArray, is Temporal, is SdkResource -> value
-    is SdkClient.UploadFile, is SdkClient.MultipartPart -> value
-    else -> {
-        val node = SdkClient.mapper.valueToTree<JsonNode>(value)
-        when {
-            node.isObject -> value
-            node.isArray -> node.toList()
-            node.isBinary -> node.binaryValue()
-            node.isDouble -> node.doubleValue()
-            else -> node.asText()
+internal fun plainValue(value: Any?): Any? =
+    when (value) {
+        null,
+        is CharSequence,
+        is Number,
+        is Boolean,
+        is Enum<*>,
+        is Iterable<*>,
+        is Array<*>,
+        is Map<*, *> -> value
+        is ByteArray,
+        is Temporal,
+        is SdkResource -> value
+        is SdkClient.UploadFile,
+        is SdkClient.MultipartPart -> value
+        else -> {
+            val node = SdkClient.mapper.valueToTree<JsonNode>(value)
+            when {
+                node.isObject -> value
+                node.isArray -> node.toList()
+                node.isBinary -> node.binaryValue()
+                node.isDouble -> node.doubleValue()
+                else -> node.asText()
+            }
         }
     }
-}

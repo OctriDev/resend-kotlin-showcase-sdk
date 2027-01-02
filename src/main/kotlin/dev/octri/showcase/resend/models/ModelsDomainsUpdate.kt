@@ -9,36 +9,28 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.resend.SdkResource
 
 data class UpdateDomainOptions(
-    /**
-     * Track the open rate of each email.
-     */
+    /** Track the open rate of each email. */
     @JsonProperty("open_tracking") val openTracking: Boolean? = null,
-    /**
-     * Track clicks within the body of each HTML email.
-     */
+    /** Track clicks within the body of each HTML email. */
     @JsonProperty("click_tracking") val clickTracking: Boolean? = null,
-    /**
-     * enforced | opportunistic.
-     */
+    /** enforced | opportunistic. */
     val tls: UpdateDomainOptionsTlsEnum? = null,
     /**
-     * Configure the domain capabilities for sending and receiving emails. At least one capability must be enabled.
+     * Configure the domain capabilities for sending and receiving emails. At least one capability
+     * must be enabled.
      */
     val capabilities: DomainCapabilities? = null,
-    /**
-     * The subdomain to use for click and open tracking.
-     */
-    @JsonProperty("tracking_subdomain") val trackingSubdomain: String? = null
+    /** The subdomain to use for click and open tracking. */
+    @JsonProperty("tracking_subdomain") val trackingSubdomain: String? = null,
 ) : SdkResource()
 
-/**
- * enforced | opportunistic.
- */
-class UpdateDomainOptionsTlsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateDomainOptionsTlsEnum && value == other.value
+/** enforced | opportunistic. */
+class UpdateDomainOptionsTlsEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateDomainOptionsTlsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -47,17 +39,14 @@ class UpdateDomainOptionsTlsEnum private constructor(
         @JvmField val ENFORCED = UpdateDomainOptionsTlsEnum("enforced")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateDomainOptionsTlsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateDomainOptionsTlsEnum(value)
     }
 }
 
 data class UpdateDomainResponseSuccess(
-    /**
-     * The ID of the updated domain.
-     */
+    /** The ID of the updated domain. */
     val id: String? = null,
-    /**
-     * The object type representing the updated domain.
-     */
-    @JsonProperty("object") val `object`: String? = null
+    /** The object type representing the updated domain. */
+    @JsonProperty("object") val `object`: String? = null,
 ) : SdkResource()

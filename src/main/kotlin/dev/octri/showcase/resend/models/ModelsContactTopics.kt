@@ -10,25 +10,20 @@ import dev.octri.showcase.resend.SdkResource
 import java.time.OffsetDateTime
 
 data class ContactTopicsEventDataTopicsItem(
-    /**
-     * Unique identifier for the topic.
-     */
+    /** Unique identifier for the topic. */
     val id: String,
-    /**
-     * The new subscription status for this topic.
-     */
-    val subscription: ContactTopicsEventDataTopicsItemSubscriptionEnum
+    /** The new subscription status for this topic. */
+    val subscription: ContactTopicsEventDataTopicsItemSubscriptionEnum,
 ) : SdkResource()
 
-/**
- * The new subscription status for this topic.
- */
-class ContactTopicsEventDataTopicsItemSubscriptionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The new subscription status for this topic. */
+class ContactTopicsEventDataTopicsItemSubscriptionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ContactTopicsEventDataTopicsItemSubscriptionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -37,36 +32,27 @@ class ContactTopicsEventDataTopicsItemSubscriptionEnum private constructor(
         @JvmField val OPT_OUT = ContactTopicsEventDataTopicsItemSubscriptionEnum("opt_out")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContactTopicsEventDataTopicsItemSubscriptionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContactTopicsEventDataTopicsItemSubscriptionEnum(value)
     }
 }
 
 data class ContactTopicsEventData(
-    /**
-     * Contact's email address.
-     */
+    /** Contact's email address. */
     val email: String,
-    /**
-     * Topics whose subscription changed in this update.
-     */
-    val topics: List<ContactTopicsEventDataTopicsItem>
+    /** Topics whose subscription changed in this update. */
+    val topics: List<ContactTopicsEventDataTopicsItem>,
 ) : SdkResource()
 
 data class ContactTopicsUpdatedEvent(
-    /**
-     * The event type.
-     */
+    /** The event type. */
     val type: ContactTopicsUpdatedEventTypeEnum,
-    /**
-     * Timestamp when the event was emitted.
-     */
+    /** Timestamp when the event was emitted. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    val data: ContactTopicsEventData
+    val data: ContactTopicsEventData,
 ) : SdkResource()
 
-/**
- * The event type.
- */
+/** The event type. */
 enum class ContactTopicsUpdatedEventTypeEnum(@JsonValue val value: String) {
     CONTACT_TOPICS_UPDATED("contact.topics.updated");
 
@@ -75,7 +61,8 @@ enum class ContactTopicsUpdatedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

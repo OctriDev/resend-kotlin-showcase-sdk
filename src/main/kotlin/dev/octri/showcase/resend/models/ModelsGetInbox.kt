@@ -11,32 +11,25 @@ import dev.octri.showcase.resend.SdkResource
 import java.time.OffsetDateTime
 
 data class GetInboxAgentResponseSuccess(
-    /**
-     * The object type. Always `inbox_agent`.
-     */
+    /** The object type. Always `inbox_agent`. */
     @JsonProperty("object") val `object`: String,
     /**
-     * Instructions the agent follows when it handles the threads of the inbox. Null when no instructions are set.
+     * Instructions the agent follows when it handles the threads of the inbox. Null when no
+     * instructions are set.
      */
     @get:JsonInclude val instructions: String?,
-    /**
-     * The tone the agent writes in. Null when no tone is set.
-     */
+    /** The tone the agent writes in. Null when no tone is set. */
     @get:JsonInclude val tone: InboxAgentToneEnum?,
-    /**
-     * The actions the agent can take. Empty when no actions are enabled.
-     */
-    @JsonProperty("enabled_actions") val enabledActions: List<InboxAgentEnabledActionsItemEnum>
+    /** The actions the agent can take. Empty when no actions are enabled. */
+    @JsonProperty("enabled_actions") val enabledActions: List<InboxAgentEnabledActionsItemEnum>,
 ) : SdkResource()
 
-/**
- * The tone the agent writes in. Null when no tone is set.
- */
-class InboxAgentToneEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The tone the agent writes in. Null when no tone is set. */
+class InboxAgentToneEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is InboxAgentToneEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -47,15 +40,17 @@ class InboxAgentToneEnum private constructor(
         @JvmField val EXPANDED_CASUAL = InboxAgentToneEnum("expanded_casual")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InboxAgentToneEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = InboxAgentToneEnum(value)
     }
 }
 
-class InboxAgentEnabledActionsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is InboxAgentEnabledActionsItemEnum && value == other.value
+class InboxAgentEnabledActionsItemEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is InboxAgentEnabledActionsItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -69,82 +64,58 @@ class InboxAgentEnabledActionsItemEnum private constructor(
         @JvmField val DELETE_THREAD = InboxAgentEnabledActionsItemEnum("delete_thread")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InboxAgentEnabledActionsItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = InboxAgentEnabledActionsItemEnum(value)
     }
 }
 
 data class GetInboxDraftResponseSuccess(
-    /**
-     * The object type.
-     */
+    /** The object type. */
     @JsonProperty("object") val `object`: String,
-    /**
-     * The ID of the draft.
-     */
+    /** The ID of the draft. */
     val id: String,
     /**
-     * `reply` when the draft replies to an email in an existing thread. `standalone` when the draft starts a new
-     * thread.
+     * `reply` when the draft replies to an email in an existing thread. `standalone` when the draft
+     * starts a new thread.
      */
     val type: InboxDraftTypeEnum,
-    /**
-     * The recipients. `null` or empty when no recipients are set.
-     */
+    /** The recipients. `null` or empty when no recipients are set. */
     @get:JsonInclude val to: List<String>?,
-    /**
-     * The CC recipients.
-     */
+    /** The CC recipients. */
     val cc: List<String>,
-    /**
-     * The BCC recipients.
-     */
+    /** The BCC recipients. */
     val bcc: List<String>,
-    /**
-     * The subject.
-     */
+    /** The subject. */
     @get:JsonInclude val subject: String?,
-    /**
-     * The HTML body.
-     */
+    /** The HTML body. */
     @get:JsonInclude val html: String?,
-    /**
-     * The plain text body. A reply draft created without a body has an empty string.
-     */
+    /** The plain text body. A reply draft created without a body has an empty string. */
     @get:JsonInclude val text: String?,
-    /**
-     * The Thread ID when the draft is a reply. `null` otherwise.
-     */
+    /** The Thread ID when the draft is a reply. `null` otherwise. */
     @get:JsonInclude @JsonProperty("thread_id") val threadId: String?,
-    /**
-     * The Email ID the draft replies to. `null` otherwise.
-     */
+    /** The Email ID the draft replies to. `null` otherwise. */
     @get:JsonInclude @JsonProperty("reply_to_email_id") val replyToEmailId: String?,
     /**
      * The ID of the outbound email queued when the draft was sent. `null` until the draft is sent.
      */
     @get:JsonInclude @JsonProperty("email_id") val emailId: String?,
-    /**
-     * Timestamp when the draft was created.
-     */
+    /** Timestamp when the draft was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * Timestamp when the draft was last saved.
-     */
+    /** Timestamp when the draft was last saved. */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * The files stored on the draft.
-     */
-    val attachments: List<InboxDraftAttachment>
+    /** The files stored on the draft. */
+    val attachments: List<InboxDraftAttachment>,
 ) : SdkResource()
 
 /**
- * `reply` when the draft replies to an email in an existing thread. `standalone` when the draft starts a new thread.
+ * `reply` when the draft replies to an email in an existing thread. `standalone` when the draft
+ * starts a new thread.
  */
-class InboxDraftTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class InboxDraftTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is InboxDraftTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -153,66 +124,47 @@ class InboxDraftTypeEnum private constructor(
         @JvmField val REPLY = InboxDraftTypeEnum("reply")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InboxDraftTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = InboxDraftTypeEnum(value)
     }
 }
 
 data class GetInboxResponseSuccess(
-    /**
-     * The object type. Always `inbox`.
-     */
+    /** The object type. Always `inbox`. */
     @JsonProperty("object") val `object`: String,
-    /**
-     * The ID of the inbox.
-     */
+    /** The ID of the inbox. */
     val id: String,
     /**
      * Internal name for the inbox. Recipients do not see it. Falls back to the inbox email address.
      */
     val name: String,
-    /**
-     * The address of the inbox.
-     */
+    /** The address of the inbox. */
     @JsonProperty("email_address") val emailAddress: String,
-    /**
-     * The ID of the domain that owns the address.
-     */
+    /** The ID of the domain that owns the address. */
     @JsonProperty("domain_id") val domainId: String,
-    /**
-     * The address to forward mail to when forwarding is enabled. `null` otherwise.
-     */
+    /** The address to forward mail to when forwarding is enabled. `null` otherwise. */
     @get:JsonInclude @JsonProperty("receiving_address") val receivingAddress: String?,
-    /**
-     * The name recipients see when mail is sent from this inbox. `null` when not set.
-     */
+    /** The name recipients see when mail is sent from this inbox. `null` when not set. */
     @get:JsonInclude @JsonProperty("from_name") val fromName: String?,
-    /**
-     * The number of unread threads in the Inbox folder.
-     */
+    /** The number of unread threads in the Inbox folder. */
     val unread: Long,
-    /**
-     * The number of unsent drafts.
-     */
+    /** The number of unsent drafts. */
     val drafts: Long,
     /**
-     * ISO 8601 timestamp of the newest received email in the Inbox folder. `null` when the folder has no received
-     * email.
+     * ISO 8601 timestamp of the newest received email in the Inbox folder. `null` when the folder
+     * has no received email.
      */
     @get:JsonInclude @JsonProperty("last_received") val lastReceived: OffsetDateTime?,
-    /**
-     * ISO 8601 timestamp when the inbox was created.
-     */
-    @JsonProperty("created_at") val createdAt: OffsetDateTime
+    /** ISO 8601 timestamp when the inbox was created. */
+    @JsonProperty("created_at") val createdAt: OffsetDateTime,
 ) : SdkResource()
 
 data class GetInboxThreadEmailResponseSuccess(
-    /**
-     * The ID of the message.
-     */
+    /** The ID of the message. */
     val id: String,
     /**
-     * Whether the inbox received the message (`inbound`) or sent it (`outbound`). A message the inbox sent to itself is
-     * `inbound`, so a reply to it goes to its sender.
+     * Whether the inbox received the message (`inbound`) or sent it (`outbound`). A message the
+     * inbox sent to itself is `inbound`, so a reply to it goes to its sender.
      */
     val direction: InboxThreadEmailDirectionEnum,
     /**
@@ -221,61 +173,42 @@ data class GetInboxThreadEmailResponseSuccess(
      */
     val from: String,
     /**
-     * The recipients of the message. For a received message, these are the addresses it was delivered to, not the full
-     * `To` header.
+     * The recipients of the message. For a received message, these are the addresses it was
+     * delivered to, not the full `To` header.
      */
     val to: List<String>,
-    /**
-     * The CC recipients of the message.
-     */
+    /** The CC recipients of the message. */
     val cc: List<String>,
-    /**
-     * The BCC recipients of the message. Always empty for a received message.
-     */
+    /** The BCC recipients of the message. Always empty for a received message. */
     val bcc: List<String>,
-    /**
-     * The Reply-To addresses of the message.
-     */
+    /** The Reply-To addresses of the message. */
     @JsonProperty("reply_to") val replyTo: List<String>,
-    /**
-     * The subject of the message.
-     */
+    /** The subject of the message. */
     @get:JsonInclude val subject: String?,
-    /**
-     * The Message-ID header of the message.
-     */
+    /** The Message-ID header of the message. */
     @get:JsonInclude @JsonProperty("message_id") val messageId: String?,
-    /**
-     * The HTML body.
-     */
+    /** The HTML body. */
     @get:JsonInclude val html: String?,
-    /**
-     * The plain-text body.
-     */
+    /** The plain-text body. */
     @get:JsonInclude val text: String?,
-    /**
-     * The attachments of the message.
-     */
+    /** The attachments of the message. */
     val attachments: List<InboxThreadEmailAttachment>,
-    /**
-     * Whether the message has been read.
-     */
+    /** Whether the message has been read. */
     val read: Boolean,
-    /**
-     * Timestamp when the inbox received the message, or when the inbox sent it.
-     */
-    @JsonProperty("received_at") val receivedAt: OffsetDateTime
+    /** Timestamp when the inbox received the message, or when the inbox sent it. */
+    @JsonProperty("received_at") val receivedAt: OffsetDateTime,
 ) : SdkResource()
 
 /**
- * Whether the inbox received the message (`inbound`) or sent it (`outbound`). A message the inbox sent to itself is
- * `inbound`, so a reply to it goes to its sender.
+ * Whether the inbox received the message (`inbound`) or sent it (`outbound`). A message the inbox
+ * sent to itself is `inbound`, so a reply to it goes to its sender.
  */
-class InboxThreadEmailDirectionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is InboxThreadEmailDirectionEnum && value == other.value
+class InboxThreadEmailDirectionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is InboxThreadEmailDirectionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -284,48 +217,34 @@ class InboxThreadEmailDirectionEnum private constructor(
         @JvmField val OUTBOUND = InboxThreadEmailDirectionEnum("outbound")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InboxThreadEmailDirectionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = InboxThreadEmailDirectionEnum(value)
     }
 }
 
-/**
- * The summary of a single thread.
- */
+/** The summary of a single thread. */
 data class GetInboxThreadResponseSuccess(
-    /**
-     * The object type.
-     */
+    /** The object type. */
     @JsonProperty("object") val `object`: String,
-    /**
-     * The ID of the thread.
-     */
+    /** The ID of the thread. */
     val id: String,
-    /**
-     * The subject of the thread.
-     */
+    /** The subject of the thread. */
     @get:JsonInclude val subject: String?,
-    /**
-     * The folder the thread is in.
-     */
+    /** The folder the thread is in. */
     val folder: InboxThreadSummaryFolderEnum,
-    /**
-     * The labels attached to the thread.
-     */
+    /** The labels attached to the thread. */
     val labels: List<InboxThreadLabel>,
-    /**
-     * True only when every email in the thread is read.
-     */
-    val read: Boolean
+    /** True only when every email in the thread is read. */
+    val read: Boolean,
 ) : SdkResource()
 
-/**
- * The folder the thread is in.
- */
-class InboxThreadSummaryFolderEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is InboxThreadSummaryFolderEnum && value == other.value
+/** The folder the thread is in. */
+class InboxThreadSummaryFolderEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is InboxThreadSummaryFolderEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -337,6 +256,7 @@ class InboxThreadSummaryFolderEnum private constructor(
         @JvmField val TRASH = InboxThreadSummaryFolderEnum("trash")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InboxThreadSummaryFolderEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = InboxThreadSummaryFolderEnum(value)
     }
 }

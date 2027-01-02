@@ -10,20 +10,14 @@ import dev.octri.showcase.resend.SdkResource
 import java.time.OffsetDateTime
 
 data class EmailClickedEvent(
-    /**
-     * The event type.
-     */
+    /** The event type. */
     val type: EmailClickedEventTypeEnum,
-    /**
-     * Timestamp when the event was emitted.
-     */
+    /** Timestamp when the event was emitted. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    val data: EmailClickedEventData
+    val data: EmailClickedEventData,
 ) : SdkResource()
 
-/**
- * The event type.
- */
+/** The event type. */
 enum class EmailClickedEventTypeEnum(@JsonValue val value: String) {
     EMAIL_CLICKED("email.clicked");
 
@@ -32,47 +26,30 @@ enum class EmailClickedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class EmailClickedEventData(
-    /**
-     * Unique identifier for the email.
-     */
+    /** Unique identifier for the email. */
     @JsonProperty("email_id") val emailId: String,
-    /**
-     * Timestamp when the email was created.
-     */
+    /** Timestamp when the email was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * Sender email address and name in the format `Name <email@domain.com>`.
-     */
+    /** Sender email address and name in the format `Name <email@domain.com>`. */
     val from: String,
-    /**
-     * Array of impacted recipient email addresses.
-     */
+    /** Array of impacted recipient email addresses. */
     val to: List<String>,
-    /**
-     * Email subject line.
-     */
+    /** Email subject line. */
     val subject: String,
     val click: WebhookEventClick,
-    /**
-     * Unique identifier for the broadcast campaign, if applicable.
-     */
+    /** Unique identifier for the broadcast campaign, if applicable. */
     @JsonProperty("broadcast_id") val broadcastId: String? = null,
-    /**
-     * Unique identifier for the template used, if applicable.
-     */
+    /** Unique identifier for the template used, if applicable. */
     @JsonProperty("template_id") val templateId: String? = null,
-    /**
-     * Tag key-value pairs associated with the email.
-     */
+    /** Tag key-value pairs associated with the email. */
     val tags: Map<String, String>? = null,
-    /**
-     * Custom headers included with the email (omitted when no custom headers are set).
-     */
-    val headers: List<OutboundEmailEventDataHeadersItem>? = null
+    /** Custom headers included with the email (omitted when no custom headers are set). */
+    val headers: List<OutboundEmailEventDataHeadersItem>? = null,
 ) : SdkResource()

@@ -15,100 +15,121 @@ import kotlinx.coroutines.flow.Flow
 
 class SegmentsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates a segment. Provide a `name` and optionally specify the audience and filter conditions for the segment.
+     * Creates a segment. Provide a `name` and optionally specify the audience and filter conditions
+     * for the segment.
      */
     suspend fun create(
         name: String,
         audienceId: String? = null,
         filter: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateSegmentResponseSuccess {
         return dev.octri.showcase.resend.methods.Segments.segmentsCreate(
             clientConfig,
             name,
             audienceId,
             filter,
-            options
+            options,
         )
     }
 
     /**
-     * Lists segments. Use `limit` to control the number of results and `after` or `before` to navigate the results with
-     * cursors.
+     * Lists segments. Use `limit` to control the number of results and `after` or `before` to
+     * navigate the results with cursors.
      */
     suspend fun list(
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListSegmentsResponseSuccess {
-        return dev.octri.showcase.resend.methods.Segments.segmentsList(clientConfig, limit, after, before, options)
+        return dev.octri.showcase.resend.methods.Segments.segmentsList(
+            clientConfig,
+            limit,
+            after,
+            before,
+            options,
+        )
     }
 
     /**
-     * Lists segments. Use `limit` to control the number of results and `after` or `before` to navigate the results with
-     * cursors.
+     * Lists segments. Use `limit` to control the number of results and `after` or `before` to
+     * navigate the results with cursors.
      */
     fun listPaginated(
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListSegmentsResponseSuccessDataItem> {
         return dev.octri.showcase.resend.methods.Segments.segmentsListPaginated(
             clientConfig,
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists segments. Use `limit` to control the number of results and `after` or `before` to navigate the results with
-     * cursors.
+     * Lists segments. Use `limit` to control the number of results and `after` or `before` to
+     * navigate the results with cursors.
      */
     fun listPages(
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListSegmentsResponseSuccess, ListSegmentsResponseSuccessDataItem>> {
-        return dev.octri.showcase.resend.methods.Segments.segmentsListPages(clientConfig, limit, after, before, options)
+        return dev.octri.showcase.resend.methods.Segments.segmentsListPages(
+            clientConfig,
+            limit,
+            after,
+            before,
+            options,
+        )
     }
 
     /**
-     * Retrieves a segment by its identifier. Use the segment ID to look up a specific segment and its filter
-     * conditions.
+     * Retrieves a segment by its identifier. Use the segment ID to look up a specific segment and
+     * its filter conditions.
      */
     suspend fun get(id: String, options: RequestOptions? = null): GetSegmentResponseSuccess {
         return dev.octri.showcase.resend.methods.Segments.segmentsGet(clientConfig, id, options)
     }
 
     /**
-     * Updates the name of an existing segment. Supply `name` in the request body to set the segment's name.
+     * Updates the name of an existing segment. Supply `name` in the request body to set the
+     * segment's name.
      */
-    suspend fun update(id: String, name: String, options: RequestOptions? = null): UpdateSegmentResponseSuccess {
-        return dev.octri.showcase.resend.methods.Segments.segmentsUpdate(clientConfig, id, name, options)
+    suspend fun update(
+        id: String,
+        name: String,
+        options: RequestOptions? = null,
+    ): UpdateSegmentResponseSuccess {
+        return dev.octri.showcase.resend.methods.Segments.segmentsUpdate(
+            clientConfig,
+            id,
+            name,
+            options,
+        )
     }
 
-    /**
-     * Deletes an existing segment. Use the segment ID to select the segment to remove.
-     */
+    /** Deletes an existing segment. Use the segment ID to select the segment to remove. */
     suspend fun remove(id: String, options: RequestOptions? = null): RemoveSegmentResponseSuccess {
         return dev.octri.showcase.resend.methods.Segments.segmentsRemove(clientConfig, id, options)
     }
 
     /**
-     * Lists the contacts in a segment. Use `after` or `before` to navigate results with cursors, and `limit` to control
-     * the number of contacts returned.
+     * Lists the contacts in a segment. Use `after` or `before` to navigate results with cursors,
+     * and `limit` to control the number of contacts returned.
      */
     suspend fun listContacts(
         id: String,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListContactsResponseSuccess {
         return dev.octri.showcase.resend.methods.Segments.segmentsListContacts(
             clientConfig,
@@ -116,20 +137,20 @@ class SegmentsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the contacts in a segment. Use `after` or `before` to navigate results with cursors, and `limit` to control
-     * the number of contacts returned.
+     * Lists the contacts in a segment. Use `after` or `before` to navigate results with cursors,
+     * and `limit` to control the number of contacts returned.
      */
     fun listContactsPaginated(
         id: String,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListContactsResponseSuccessDataItem> {
         return dev.octri.showcase.resend.methods.Segments.segmentsListContactsPaginated(
             clientConfig,
@@ -137,20 +158,20 @@ class SegmentsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the contacts in a segment. Use `after` or `before` to navigate results with cursors, and `limit` to control
-     * the number of contacts returned.
+     * Lists the contacts in a segment. Use `after` or `before` to navigate results with cursors,
+     * and `limit` to control the number of contacts returned.
      */
     fun listContactsPages(
         id: String,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListContactsResponseSuccess, ListContactsResponseSuccessDataItem>> {
         return dev.octri.showcase.resend.methods.Segments.segmentsListContactsPages(
             clientConfig,
@@ -158,94 +179,113 @@ class SegmentsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [SegmentsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [SegmentsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates a segment. Provide a `name` and optionally specify the audience and filter conditions for the
-         * segment.
+         * Creates a segment. Provide a `name` and optionally specify the audience and filter
+         * conditions for the segment.
          */
         suspend fun create(
             name: String,
             audienceId: String? = null,
             filter: Map<String, Any>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CreateSegmentResponseSuccess> {
             return dev.octri.showcase.resend.methods.Segments.segmentsCreateWithRawResponse(
                 clientConfig,
                 name,
                 audienceId,
                 filter,
-                options
+                options,
             )
         }
 
         /**
-         * Lists segments. Use `limit` to control the number of results and `after` or `before` to navigate the results
-         * with cursors.
+         * Lists segments. Use `limit` to control the number of results and `after` or `before` to
+         * navigate the results with cursors.
          */
         suspend fun list(
             limit: Long? = null,
             after: String? = null,
             before: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListSegmentsResponseSuccess> {
             return dev.octri.showcase.resend.methods.Segments.segmentsListWithRawResponse(
                 clientConfig,
                 limit,
                 after,
                 before,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a segment by its identifier. Use the segment ID to look up a specific segment and its filter
-         * conditions.
+         * Retrieves a segment by its identifier. Use the segment ID to look up a specific segment
+         * and its filter conditions.
          */
-        suspend fun get(id: String, options: RequestOptions? = null): SdkResponse<GetSegmentResponseSuccess> {
-            return dev.octri.showcase.resend.methods.Segments.segmentsGetWithRawResponse(clientConfig, id, options)
+        suspend fun get(
+            id: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<GetSegmentResponseSuccess> {
+            return dev.octri.showcase.resend.methods.Segments.segmentsGetWithRawResponse(
+                clientConfig,
+                id,
+                options,
+            )
         }
 
         /**
-         * Updates the name of an existing segment. Supply `name` in the request body to set the segment's name.
+         * Updates the name of an existing segment. Supply `name` in the request body to set the
+         * segment's name.
          */
         suspend fun update(
             id: String,
             name: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<UpdateSegmentResponseSuccess> {
             return dev.octri.showcase.resend.methods.Segments.segmentsUpdateWithRawResponse(
                 clientConfig,
                 id,
                 name,
-                options
+                options,
+            )
+        }
+
+        /** Deletes an existing segment. Use the segment ID to select the segment to remove. */
+        suspend fun remove(
+            id: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<RemoveSegmentResponseSuccess> {
+            return dev.octri.showcase.resend.methods.Segments.segmentsRemoveWithRawResponse(
+                clientConfig,
+                id,
+                options,
             )
         }
 
         /**
-         * Deletes an existing segment. Use the segment ID to select the segment to remove.
-         */
-        suspend fun remove(id: String, options: RequestOptions? = null): SdkResponse<RemoveSegmentResponseSuccess> {
-            return dev.octri.showcase.resend.methods.Segments.segmentsRemoveWithRawResponse(clientConfig, id, options)
-        }
-
-        /**
-         * Lists the contacts in a segment. Use `after` or `before` to navigate results with cursors, and `limit` to
-         * control the number of contacts returned.
+         * Lists the contacts in a segment. Use `after` or `before` to navigate results with
+         * cursors, and `limit` to control the number of contacts returned.
          */
         suspend fun listContacts(
             id: String,
             limit: Long? = null,
             after: String? = null,
             before: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListContactsResponseSuccess> {
             return dev.octri.showcase.resend.methods.Segments.segmentsListContactsWithRawResponse(
                 clientConfig,
@@ -253,9 +293,8 @@ class SegmentsNamespace(private val clientConfig: ClientConfig) {
                 limit,
                 after,
                 before,
-                options
+                options,
             )
         }
-
     }
 }

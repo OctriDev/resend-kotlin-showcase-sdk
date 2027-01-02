@@ -19,8 +19,8 @@ import kotlinx.coroutines.flow.Flow
 object Oauth {
 
     /**
-     * Lists OAuth grants available to the authenticated user. Use `after` or `before` to navigate the results with a
-     * cursor, and `limit` to control the number of grants returned.
+     * Lists OAuth grants available to the authenticated user. Use `after` or `before` to navigate
+     * the results with a cursor, and `limit` to control the number of grants returned.
      *
      * @param limit Number of items to return.
      * @param after Return items after this cursor.
@@ -31,18 +31,21 @@ object Oauth {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListOAuthGrantsResponse {
         return listGrantsWithRawResponse(clientConfig, limit, after, before, options).data
     }
 
-    /** [listGrants], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listGrants], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listGrantsWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListOAuthGrantsResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -53,20 +56,21 @@ object Oauth {
                 "GET",
                 "/oauth/grants",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                    ),
                 operationId = "listGrants",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists OAuth grants available to the authenticated user. Use `after` or `before` to navigate the results with a
-     * cursor, and `limit` to control the number of grants returned.
+     * Lists OAuth grants available to the authenticated user. Use `after` or `before` to navigate
+     * the results with a cursor, and `limit` to control the number of grants returned.
      *
      * @param limit Number of items to return.
      * @param after Return items after this cursor.
@@ -77,9 +81,8 @@ object Oauth {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<OAuthGrant> =
-        sdkItems(listGrantsPages(clientConfig, limit, after, before, options))
+        options: RequestOptions? = null,
+    ): Flow<OAuthGrant> = sdkItems(listGrantsPages(clientConfig, limit, after, before, options))
 
     /** The pages of [listGrantsPaginated], each with the answer it came in. */
     fun listGrantsPages(
@@ -87,34 +90,39 @@ object Oauth {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListOAuthGrantsResponse, OAuthGrant>> = sdkPages(after) { position ->
-        val answer = listGrants(clientConfig, limit, position, before, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore == true) found.last().id else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListOAuthGrantsResponse, OAuthGrant>> =
+        sdkPages(after) { position ->
+            val answer = listGrants(clientConfig, limit, position, before, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore == true) found.last().id else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Revokes an OAuth grant, removing the authorization associated with it. Supply the grant's ID to identify which
-     * authorization to revoke. The response includes the revocation time and reason.
+     * Revokes an OAuth grant, removing the authorization associated with it. Supply the grant's ID
+     * to identify which authorization to revoke. The response includes the revocation time and
+     * reason.
      *
      * @param oauthGrantId The OAuth grant ID.
      */
     suspend fun revokeOauthGrant(
         clientConfig: ClientConfig,
         oauthGrantId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RevokeOAuthGrantResponse {
         return revokeOauthGrantWithRawResponse(clientConfig, oauthGrantId, options).data
     }
 
-    /** [revokeOauthGrant], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [revokeOauthGrant], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun revokeOauthGrantWithRawResponse(
         clientConfig: ClientConfig,
         oauthGrantId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RevokeOAuthGrantResponse> {
         return SdkClient.request<RevokeOAuthGrantResponse>(
             SdkClient.RequestSpec(
@@ -123,9 +131,8 @@ object Oauth {
                     "/${SdkClient.encodePathSegment(oauthGrantId, name = "oauth_grant_id")}",
                 config = clientConfig,
                 operationId = "revokeOauthGrant",
-                options = options
+                options = options,
             )
         )
     }
-
 }

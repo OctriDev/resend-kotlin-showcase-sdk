@@ -24,24 +24,27 @@ import kotlinx.coroutines.flow.Flow
 object Suppressions {
 
     /**
-     * Creates a suppression for an email address. Supply the required `email` value to add that address to the
-     * suppression list.
+     * Creates a suppression for an email address. Supply the required `email` value to add that
+     * address to the suppression list.
      *
      * @param email Email address to suppress.
      */
     suspend fun suppressionsAdd(
         clientConfig: ClientConfig,
         email: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateSuppressionResponseSuccess {
         return suppressionsAddWithRawResponse(clientConfig, email, options).data
     }
 
-    /** [suppressionsAdd], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [suppressionsAdd], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun suppressionsAddWithRawResponse(
         clientConfig: ClientConfig,
         email: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateSuppressionResponseSuccess> {
         return SdkClient.request<CreateSuppressionResponseSuccess>(
             SdkClient.RequestSpec(
@@ -50,14 +53,14 @@ object Suppressions {
                 config = clientConfig,
                 body = SdkClient.bodyMap("email" to email),
                 operationId = "suppressionsAdd",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists suppressions, with an optional filter for their origin. Use `after` or `before` to navigate results and
-     * `limit` to control the number of suppressions returned per request.
+     * Lists suppressions, with an optional filter for their origin. Use `after` or `before` to
+     * navigate results and `limit` to control the number of suppressions returned per request.
      *
      * @param origin Filter suppressions by origin.
      * @param limit Number of items to return.
@@ -70,19 +73,23 @@ object Suppressions {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListSuppressionsResponseSuccess {
-        return suppressionsListWithRawResponse(clientConfig, origin, limit, after, before, options).data
+        return suppressionsListWithRawResponse(clientConfig, origin, limit, after, before, options)
+            .data
     }
 
-    /** [suppressionsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [suppressionsList], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun suppressionsListWithRawResponse(
         clientConfig: ClientConfig,
         origin: SuppressionsListOrigin? = null,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListSuppressionsResponseSuccess> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -93,21 +100,22 @@ object Suppressions {
                 "GET",
                 "/suppressions",
                 config = clientConfig,
-                query = mapOf(
-                    "origin" to SdkClient.queryValue(origin),
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before)
-                ),
+                query =
+                    mapOf(
+                        "origin" to SdkClient.queryValue(origin),
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                    ),
                 operationId = "suppressionsList",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists suppressions, with an optional filter for their origin. Use `after` or `before` to navigate results and
-     * `limit` to control the number of suppressions returned per request.
+     * Lists suppressions, with an optional filter for their origin. Use `after` or `before` to
+     * navigate results and `limit` to control the number of suppressions returned per request.
      *
      * @param origin Filter suppressions by origin.
      * @param limit Number of items to return.
@@ -120,7 +128,7 @@ object Suppressions {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListSuppressionsResponseSuccessDataItem> =
         sdkItems(suppressionsListPages(clientConfig, origin, limit, after, before, options))
 
@@ -131,35 +139,38 @@ object Suppressions {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListSuppressionsResponseSuccess, ListSuppressionsResponseSuccessDataItem>> =
         sdkPages(after) { position ->
-        val answer = suppressionsList(clientConfig, origin, limit, position, before, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore == true) found.last().id else null
-        Triple(answer, found, next)
-    }
+            val answer = suppressionsList(clientConfig, origin, limit, position, before, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore == true) found.last().id else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Adds multiple email addresses to the suppression list in one request. Supply an `emails` array containing between
-     * 1 and 100 addresses.
+     * Adds multiple email addresses to the suppression list in one request. Supply an `emails`
+     * array containing between 1 and 100 addresses.
      *
      * @param emails Email addresses to suppress.
      */
     suspend fun suppressionsBatchAdd(
         clientConfig: ClientConfig,
         emails: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BatchAddSuppressionsResponseSuccess {
         return suppressionsBatchAddWithRawResponse(clientConfig, emails, options).data
     }
 
-    /** [suppressionsBatchAdd], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [suppressionsBatchAdd], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun suppressionsBatchAddWithRawResponse(
         clientConfig: ClientConfig,
         emails: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BatchAddSuppressionsResponseSuccess> {
         Validation.validateItems("emails", emails, Validation.LengthOpts(min = 1, max = 100))
 
@@ -170,14 +181,15 @@ object Suppressions {
                 config = clientConfig,
                 body = SdkClient.bodyMap("emails" to emails),
                 operationId = "suppressionsBatchAdd",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Removes multiple suppressions from the suppression list in one request. Provide either an `emails` array or an
-     * `ids` array, but not both, with between 1 and 100 values in the selected array.
+     * Removes multiple suppressions from the suppression list in one request. Provide either an
+     * `emails` array or an `ids` array, but not both, with between 1 and 100 values in the selected
+     * array.
      *
      * @param emails Email addresses to remove from the suppression list.
      * @param ids Suppression IDs to remove from the suppression list.
@@ -186,19 +198,20 @@ object Suppressions {
         clientConfig: ClientConfig,
         emails: List<String>? = null,
         ids: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BatchRemoveSuppressionsResponseSuccess {
         return suppressionsBatchRemoveWithRawResponse(clientConfig, emails, ids, options).data
     }
 
     /**
-     * [suppressionsBatchRemove], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [suppressionsBatchRemove], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun suppressionsBatchRemoveWithRawResponse(
         clientConfig: ClientConfig,
         emails: List<String>? = null,
         ids: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BatchRemoveSuppressionsResponseSuccess> {
         if (emails != null) {
             Validation.validateItems("emails", emails, Validation.LengthOpts(min = 1, max = 100))
@@ -213,32 +226,39 @@ object Suppressions {
                 "POST",
                 "/suppressions/batch/remove",
                 config = clientConfig,
-                body = SdkClient.bodyMap("emails" to SdkClient.omitIfNull(emails), "ids" to SdkClient.omitIfNull(ids)),
+                body =
+                    SdkClient.bodyMap(
+                        "emails" to SdkClient.omitIfNull(emails),
+                        "ids" to SdkClient.omitIfNull(ids),
+                    ),
                 operationId = "suppressionsBatchRemove",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Retrieves a single suppression by its identifier or email address. Use `suppression` to look up the matching
-     * suppression record.
+     * Retrieves a single suppression by its identifier or email address. Use `suppression` to look
+     * up the matching suppression record.
      *
      * @param suppression The Suppression ID or email address.
      */
     suspend fun suppressionsGet(
         clientConfig: ClientConfig,
         suppression: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetSuppressionResponseSuccess {
         return suppressionsGetWithRawResponse(clientConfig, suppression, options).data
     }
 
-    /** [suppressionsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [suppressionsGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun suppressionsGetWithRawResponse(
         clientConfig: ClientConfig,
         suppression: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetSuppressionResponseSuccess> {
         return SdkClient.request<GetSuppressionResponseSuccess>(
             SdkClient.RequestSpec(
@@ -246,30 +266,33 @@ object Suppressions {
                 "/suppressions/${SdkClient.encodePathSegment(suppression, name = "suppression")}",
                 config = clientConfig,
                 operationId = "suppressionsGet",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes a single suppression by its identifier or email address. Use `suppression` to select the suppression to
-     * remove.
+     * Deletes a single suppression by its identifier or email address. Use `suppression` to select
+     * the suppression to remove.
      *
      * @param suppression The Suppression ID or email address.
      */
     suspend fun suppressionsRemove(
         clientConfig: ClientConfig,
         suppression: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RemoveSuppressionResponseSuccess {
         return suppressionsRemoveWithRawResponse(clientConfig, suppression, options).data
     }
 
-    /** [suppressionsRemove], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [suppressionsRemove], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun suppressionsRemoveWithRawResponse(
         clientConfig: ClientConfig,
         suppression: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RemoveSuppressionResponseSuccess> {
         return SdkClient.request<RemoveSuppressionResponseSuccess>(
             SdkClient.RequestSpec(
@@ -277,9 +300,8 @@ object Suppressions {
                 "/suppressions/${SdkClient.encodePathSegment(suppression, name = "suppression")}",
                 config = clientConfig,
                 operationId = "suppressionsRemove",
-                options = options
+                options = options,
             )
         )
     }
-
 }

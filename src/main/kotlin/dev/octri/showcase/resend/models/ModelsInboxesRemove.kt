@@ -7,61 +7,37 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.resend.SdkResource
 
 data class RemoveInboxDraftResponseSuccess(
-    /**
-     * The object type.
-     */
+    /** The object type. */
     @JsonProperty("object") val `object`: String,
-    /**
-     * The ID of the draft.
-     */
+    /** The ID of the draft. */
     val id: String,
-    /**
-     * Indicates whether the draft was successfully deleted.
-     */
-    val deleted: Boolean
+    /** Indicates whether the draft was successfully deleted. */
+    val deleted: Boolean,
 ) : SdkResource()
 
 data class RemoveInboxLabelResponseSuccess(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String,
-    /**
-     * The ID of the removed label.
-     */
+    /** The ID of the removed label. */
     val id: String,
-    /**
-     * Indicates whether the label was deleted.
-     */
-    val deleted: Boolean
+    /** Indicates whether the label was deleted. */
+    val deleted: Boolean,
 ) : SdkResource()
 
 data class RemoveInboxResponseSuccess(
-    /**
-     * The object type.
-     */
+    /** The object type. */
     @JsonProperty("object") val `object`: String,
-    /**
-     * The ID of the inbox.
-     */
+    /** The ID of the inbox. */
     val id: String,
-    /**
-     * Indicates whether the inbox was successfully deleted.
-     */
-    val deleted: Boolean
+    /** Indicates whether the inbox was successfully deleted. */
+    val deleted: Boolean,
 ) : SdkResource()
 
 data class RemoveInboxThreadResponseSuccess(
-    /**
-     * The object type.
-     */
+    /** The object type. */
     @JsonProperty("object") val `object`: String,
-    /**
-     * The ID of the thread.
-     */
+    /** The ID of the thread. */
     val id: String,
-    /**
-     * True when this call moved the thread to `trash`. False when the thread was already there.
-     */
-    val deleted: Boolean
+    /** True when this call moved the thread to `trash`. False when the thread was already there. */
+    val deleted: Boolean,
 ) : SdkResource()

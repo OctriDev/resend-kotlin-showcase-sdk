@@ -10,190 +10,126 @@ import dev.octri.showcase.resend.SdkResource
 import java.time.OffsetDateTime
 
 data class Attachment(
-    /**
-     * Content of an attached file.
-     */
+    /** Content of an attached file. */
     val content: ByteArray? = null,
-    /**
-     * Name of attached file.
-     */
+    /** Name of attached file. */
     val filename: String? = null,
-    /**
-     * Path where the attachment file is hosted
-     */
+    /** Path where the attachment file is hosted */
     val path: String? = null,
     /**
-     * Optional content type for the attachment, if not set it will be derived from the filename property
+     * Optional content type for the attachment, if not set it will be derived from the filename
+     * property
      */
     @JsonProperty("content_type") val contentType: String? = null,
-    /**
-     * Content ID for embedding inline images using cid references (e.g., cid:image001).
-     */
-    @JsonProperty("content_id") val contentId: String? = null
+    /** Content ID for embedding inline images using cid references (e.g., cid:image001). */
+    @JsonProperty("content_id") val contentId: String? = null,
 ) : SdkResource()
 
 data class ListAttachmentsResponseDataItem(
-    /**
-     * The ID of the attachment.
-     */
+    /** The ID of the attachment. */
     val id: String? = null,
-    /**
-     * The filename of the attachment.
-     */
+    /** The filename of the attachment. */
     val filename: String? = null,
-    /**
-     * The MIME type of the attachment.
-     */
+    /** The MIME type of the attachment. */
     @JsonProperty("content_type") val contentType: String? = null,
-    /**
-     * The content ID for inline attachments.
-     */
+    /** The content ID for inline attachments. */
     @JsonProperty("content_id") val contentId: String? = null,
-    /**
-     * How the attachment should be displayed.
-     */
+    /** How the attachment should be displayed. */
     @JsonProperty("content_disposition")
     val contentDisposition: ListAttachmentsResponseDataItemContentDispositionEnum? = null,
-    /**
-     * Signed URL to download the attachment content.
-     */
+    /** Signed URL to download the attachment content. */
     @JsonProperty("download_url") val downloadUrl: String? = null,
-    /**
-     * Timestamp when the download URL expires.
-     */
+    /** Timestamp when the download URL expires. */
     @JsonProperty("expires_at") val expiresAt: OffsetDateTime? = null,
-    /**
-     * Size of the attachment in bytes.
-     */
-    val size: Long? = null
+    /** Size of the attachment in bytes. */
+    val size: Long? = null,
 ) : SdkResource()
 
-/**
- * How the attachment should be displayed.
- */
-class ListAttachmentsResponseDataItemContentDispositionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** How the attachment should be displayed. */
+class ListAttachmentsResponseDataItemContentDispositionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListAttachmentsResponseDataItemContentDispositionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val INLINE = ListAttachmentsResponseDataItemContentDispositionEnum("inline")
-        @JvmField val ATTACHMENT = ListAttachmentsResponseDataItemContentDispositionEnum("attachment")
+        @JvmField
+        val ATTACHMENT = ListAttachmentsResponseDataItemContentDispositionEnum("attachment")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListAttachmentsResponseDataItemContentDispositionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListAttachmentsResponseDataItemContentDispositionEnum(value)
     }
 }
 
 data class ListAttachmentsResponse(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Indicates if there are more results available.
-     */
+    /** Indicates if there are more results available. */
     @JsonProperty("has_more") val hasMore: Boolean? = null,
-    /**
-     * Array containing attachment information.
-     */
-    val data: List<ListAttachmentsResponseDataItem>? = null
+    /** Array containing attachment information. */
+    val data: List<ListAttachmentsResponseDataItem>? = null,
 ) : SdkResource()
 
 data class ListContactsResponseSuccessDataItem(
-    /**
-     * Unique identifier for the contact.
-     */
+    /** Unique identifier for the contact. */
     val id: String? = null,
-    /**
-     * Email address of the contact.
-     */
+    /** Email address of the contact. */
     val email: String? = null,
-    /**
-     * First name of the contact.
-     */
+    /** First name of the contact. */
     @JsonProperty("first_name") val firstName: String? = null,
-    /**
-     * Last name of the contact.
-     */
+    /** Last name of the contact. */
     @JsonProperty("last_name") val lastName: String? = null,
-    /**
-     * Timestamp indicating when the contact was created.
-     */
+    /** Timestamp indicating when the contact was created. */
     @JsonProperty("created_at") val createdAt: String? = null,
-    /**
-     * Indicates if the contact is unsubscribed.
-     */
-    val unsubscribed: Boolean? = null
+    /** Indicates if the contact is unsubscribed. */
+    val unsubscribed: Boolean? = null,
 ) : SdkResource()
 
 data class ListContactsResponseSuccess(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Indicates if there are more results available.
-     */
+    /** Indicates if there are more results available. */
     @JsonProperty("has_more") val hasMore: Boolean? = null,
-    /**
-     * Array containing contact information.
-     */
-    val data: List<ListContactsResponseSuccessDataItem>? = null
+    /** Array containing contact information. */
+    val data: List<ListContactsResponseSuccessDataItem>? = null,
 ) : SdkResource()
 
 data class RetrievedAttachment(
-    /**
-     * The type of object.
-     */
+    /** The type of object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * The ID of the attachment.
-     */
+    /** The ID of the attachment. */
     val id: String? = null,
-    /**
-     * The filename of the attachment.
-     */
+    /** The filename of the attachment. */
     val filename: String? = null,
-    /**
-     * The MIME type of the attachment.
-     */
+    /** The MIME type of the attachment. */
     @JsonProperty("content_type") val contentType: String? = null,
-    /**
-     * The content ID for inline attachments.
-     */
+    /** The content ID for inline attachments. */
     @JsonProperty("content_id") val contentId: String? = null,
-    /**
-     * How the attachment should be displayed.
-     */
-    @JsonProperty("content_disposition") val contentDisposition: RetrievedAttachmentContentDispositionEnum? = null,
-    /**
-     * Signed URL to download the attachment content.
-     */
+    /** How the attachment should be displayed. */
+    @JsonProperty("content_disposition")
+    val contentDisposition: RetrievedAttachmentContentDispositionEnum? = null,
+    /** Signed URL to download the attachment content. */
     @JsonProperty("download_url") val downloadUrl: String? = null,
-    /**
-     * Timestamp when the download URL expires.
-     */
+    /** Timestamp when the download URL expires. */
     @JsonProperty("expires_at") val expiresAt: OffsetDateTime? = null,
-    /**
-     * Size of the attachment in bytes.
-     */
-    val size: Long? = null
+    /** Size of the attachment in bytes. */
+    val size: Long? = null,
 ) : SdkResource()
 
-/**
- * How the attachment should be displayed.
- */
-class RetrievedAttachmentContentDispositionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** How the attachment should be displayed. */
+class RetrievedAttachmentContentDispositionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RetrievedAttachmentContentDispositionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -202,6 +138,7 @@ class RetrievedAttachmentContentDispositionEnum private constructor(
         @JvmField val ATTACHMENT = RetrievedAttachmentContentDispositionEnum("attachment")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RetrievedAttachmentContentDispositionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RetrievedAttachmentContentDispositionEnum(value)
     }
 }

@@ -9,27 +9,23 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.resend.SdkResource
 
 /**
- * Configure the domain capabilities for sending and receiving emails. At least one capability must be enabled.
+ * Configure the domain capabilities for sending and receiving emails. At least one capability must
+ * be enabled.
  */
 data class DomainCapabilities(
-    /**
-     * Enable or disable sending emails from this domain.
-     */
+    /** Enable or disable sending emails from this domain. */
     val sending: DomainCapabilitiesSendingEnum? = null,
-    /**
-     * Enable or disable receiving emails to this domain.
-     */
-    val receiving: DomainCapabilitiesReceivingEnum? = null
+    /** Enable or disable receiving emails to this domain. */
+    val receiving: DomainCapabilitiesReceivingEnum? = null,
 ) : SdkResource()
 
-/**
- * Enable or disable sending emails from this domain.
- */
-class DomainCapabilitiesSendingEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DomainCapabilitiesSendingEnum && value == other.value
+/** Enable or disable sending emails from this domain. */
+class DomainCapabilitiesSendingEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DomainCapabilitiesSendingEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -38,18 +34,18 @@ class DomainCapabilitiesSendingEnum private constructor(
         @JvmField val DISABLED = DomainCapabilitiesSendingEnum("disabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DomainCapabilitiesSendingEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DomainCapabilitiesSendingEnum(value)
     }
 }
 
-/**
- * Enable or disable receiving emails to this domain.
- */
-class DomainCapabilitiesReceivingEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DomainCapabilitiesReceivingEnum && value == other.value
+/** Enable or disable receiving emails to this domain. */
+class DomainCapabilitiesReceivingEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DomainCapabilitiesReceivingEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -58,65 +54,43 @@ class DomainCapabilitiesReceivingEnum private constructor(
         @JvmField val DISABLED = DomainCapabilitiesReceivingEnum("disabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DomainCapabilitiesReceivingEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DomainCapabilitiesReceivingEnum(value)
     }
 }
 
 data class DomainClaim(
-    /**
-     * The type of object.
-     */
+    /** The type of object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * The ID of the claim.
-     */
+    /** The ID of the claim. */
     val id: String? = null,
-    /**
-     * The name of the domain being claimed.
-     */
+    /** The name of the domain being claimed. */
     val name: String? = null,
-    /**
-     * The status of the claim.
-     */
+    /** The status of the claim. */
     val status: DomainClaimStatusEnum? = null,
-    /**
-     * The ID of the placeholder domain created for the claim.
-     */
+    /** The ID of the placeholder domain created for the claim. */
     @JsonProperty("domain_id") val domainId: String? = null,
-    /**
-     * The region where the claimed domain will send from.
-     */
+    /** The region where the claimed domain will send from. */
     val region: DomainClaimRegionEnum? = null,
-    /**
-     * The TXT record to add to your DNS to prove ownership of the claimed domain.
-     */
+    /** The TXT record to add to your DNS to prove ownership of the claimed domain. */
     val record: DomainClaimRecord? = null,
-    /**
-     * Why the claim is currently blocked, if applicable.
-     */
+    /** Why the claim is currently blocked, if applicable. */
     @JsonProperty("blocked_reason") val blockedReason: DomainClaimBlockedReasonEnum? = null,
-    /**
-     * Why the claim failed, if applicable.
-     */
+    /** Why the claim failed, if applicable. */
     @JsonProperty("failure_reason") val failureReason: String? = null,
-    /**
-     * The date and time the claim was created.
-     */
+    /** The date and time the claim was created. */
     @JsonProperty("created_at") val createdAt: String? = null,
-    /**
-     * The date and time the claim expires if not verified.
-     */
-    @JsonProperty("expires_at") val expiresAt: String? = null
+    /** The date and time the claim expires if not verified. */
+    @JsonProperty("expires_at") val expiresAt: String? = null,
 ) : SdkResource()
 
-/**
- * The status of the claim.
- */
-class DomainClaimStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DomainClaimStatusEnum && value == other.value
+/** The status of the claim. */
+class DomainClaimStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DomainClaimStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -131,18 +105,18 @@ class DomainClaimStatusEnum private constructor(
         @JvmField val FAILED = DomainClaimStatusEnum("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DomainClaimStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DomainClaimStatusEnum(value)
     }
 }
 
-/**
- * The region where the claimed domain will send from.
- */
-class DomainClaimRegionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DomainClaimRegionEnum && value == other.value
+/** The region where the claimed domain will send from. */
+class DomainClaimRegionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DomainClaimRegionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -153,61 +127,52 @@ class DomainClaimRegionEnum private constructor(
         @JvmField val AP_NORTHEAST_1 = DomainClaimRegionEnum("ap-northeast-1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DomainClaimRegionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DomainClaimRegionEnum(value)
     }
 }
 
-/**
- * Why the claim is currently blocked, if applicable.
- */
-class DomainClaimBlockedReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DomainClaimBlockedReasonEnum && value == other.value
+/** Why the claim is currently blocked, if applicable. */
+class DomainClaimBlockedReasonEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DomainClaimBlockedReasonEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val GRACE_PERIOD = DomainClaimBlockedReasonEnum("grace_period")
         @JvmField val RECENT_OWNER_ACTIVITY = DomainClaimBlockedReasonEnum("recent_owner_activity")
-        @JvmField val PENDING_SCHEDULED_EMAILS = DomainClaimBlockedReasonEnum("pending_scheduled_emails")
+        @JvmField
+        val PENDING_SCHEDULED_EMAILS = DomainClaimBlockedReasonEnum("pending_scheduled_emails")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DomainClaimBlockedReasonEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DomainClaimBlockedReasonEnum(value)
     }
 }
 
-/**
- * The TXT record to add to your DNS to prove ownership of the claimed domain.
- */
+/** The TXT record to add to your DNS to prove ownership of the claimed domain. */
 data class DomainClaimRecord(
-    /**
-     * The DNS record type. Always TXT for domain claims.
-     */
+    /** The DNS record type. Always TXT for domain claims. */
     val type: DomainClaimRecordTypeEnum? = null,
-    /**
-     * The name of the DNS record (the domain being claimed).
-     */
+    /** The name of the DNS record (the domain being claimed). */
     val name: String? = null,
-    /**
-     * The value of the TXT record.
-     */
+    /** The value of the TXT record. */
     val value: String? = null,
-    /**
-     * The time to live for the record.
-     */
-    val ttl: String? = null
+    /** The time to live for the record. */
+    val ttl: String? = null,
 ) : SdkResource()
 
-/**
- * The DNS record type. Always TXT for domain claims.
- */
-class DomainClaimRecordTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DomainClaimRecordTypeEnum && value == other.value
+/** The DNS record type. Always TXT for domain claims. */
+class DomainClaimRecordTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DomainClaimRecordTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -215,51 +180,41 @@ class DomainClaimRecordTypeEnum private constructor(
         @JvmField val TXT = DomainClaimRecordTypeEnum("TXT")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DomainClaimRecordTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DomainClaimRecordTypeEnum(value)
     }
 }
 
 data class DomainRecord(
     /**
-     * The type of record (SPF for sending, DKIM for sending, Receiving for inbound emails, Tracking & TrackingCAA for
-     * click and open tracking).
+     * The type of record (SPF for sending, DKIM for sending, Receiving for inbound emails, Tracking
+     * & TrackingCAA for click and open tracking).
      */
     val record: DomainRecordRecordEnum? = null,
-    /**
-     * The name of the DNS record.
-     */
+    /** The name of the DNS record. */
     val name: String? = null,
-    /**
-     * The DNS record type.
-     */
+    /** The DNS record type. */
     val type: DomainRecordTypeEnum? = null,
-    /**
-     * The time to live for the record.
-     */
+    /** The time to live for the record. */
     val ttl: String? = null,
-    /**
-     * The status of the record.
-     */
+    /** The status of the record. */
     val status: DomainRecordStatusEnum? = null,
-    /**
-     * The value of the record.
-     */
+    /** The value of the record. */
     val value: String? = null,
-    /**
-     * The priority of the record (only applicable for MX records).
-     */
-    val priority: Long? = null
+    /** The priority of the record (only applicable for MX records). */
+    val priority: Long? = null,
 ) : SdkResource()
 
 /**
- * The type of record (SPF for sending, DKIM for sending, Receiving for inbound emails, Tracking & TrackingCAA for click
- * and open tracking).
+ * The type of record (SPF for sending, DKIM for sending, Receiving for inbound emails, Tracking &
+ * TrackingCAA for click and open tracking).
  */
-class DomainRecordRecordEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DomainRecordRecordEnum && value == other.value
+class DomainRecordRecordEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DomainRecordRecordEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -271,18 +226,18 @@ class DomainRecordRecordEnum private constructor(
         @JvmField val TRACKINGCAA = DomainRecordRecordEnum("TrackingCAA")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DomainRecordRecordEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DomainRecordRecordEnum(value)
     }
 }
 
-/**
- * The DNS record type.
- */
-class DomainRecordTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DomainRecordTypeEnum && value == other.value
+/** The DNS record type. */
+class DomainRecordTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DomainRecordTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -293,18 +248,18 @@ class DomainRecordTypeEnum private constructor(
         @JvmField val CAA = DomainRecordTypeEnum("CAA")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DomainRecordTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DomainRecordTypeEnum(value)
     }
 }
 
-/**
- * The status of the record.
- */
-class DomainRecordStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DomainRecordStatusEnum && value == other.value
+/** The status of the record. */
+class DomainRecordStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DomainRecordStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -316,6 +271,7 @@ class DomainRecordStatusEnum private constructor(
         @JvmField val NOT_STARTED = DomainRecordStatusEnum("not_started")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DomainRecordStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DomainRecordStatusEnum(value)
     }
 }

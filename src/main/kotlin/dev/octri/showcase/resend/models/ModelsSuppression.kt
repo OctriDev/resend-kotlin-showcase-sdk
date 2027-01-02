@@ -11,20 +11,14 @@ import dev.octri.showcase.resend.SdkResource
 import java.time.OffsetDateTime
 
 data class SuppressionAddedEvent(
-    /**
-     * The event type.
-     */
+    /** The event type. */
     val type: SuppressionAddedEventTypeEnum,
-    /**
-     * Timestamp when the event was emitted.
-     */
+    /** Timestamp when the event was emitted. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    val data: SuppressionEventData
+    val data: SuppressionEventData,
 ) : SdkResource()
 
-/**
- * The event type.
- */
+/** The event type. */
 enum class SuppressionAddedEventTypeEnum(@JsonValue val value: String) {
     SUPPRESSION_ADDED("suppression.added");
 
@@ -33,43 +27,35 @@ enum class SuppressionAddedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class SuppressionEventData(
-    /**
-     * Unique identifier for the suppression.
-     */
+    /** Unique identifier for the suppression. */
     val id: String,
-    /**
-     * Email address that is suppressed.
-     */
+    /** Email address that is suppressed. */
     val email: String,
-    /**
-     * Origin of the suppression.
-     */
+    /** Origin of the suppression. */
     val origin: SuppressionEventDataOriginEnum,
     /**
-     * Identifier of the event that caused the suppression, such as the email that bounced or complained. Null for
-     * manually added suppressions.
+     * Identifier of the event that caused the suppression, such as the email that bounced or
+     * complained. Null for manually added suppressions.
      */
     @get:JsonInclude @JsonProperty("source_id") val sourceId: String?,
-    /**
-     * Timestamp when the suppression was created.
-     */
-    @JsonProperty("created_at") val createdAt: OffsetDateTime
+    /** Timestamp when the suppression was created. */
+    @JsonProperty("created_at") val createdAt: OffsetDateTime,
 ) : SdkResource()
 
-/**
- * Origin of the suppression.
- */
-class SuppressionEventDataOriginEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SuppressionEventDataOriginEnum && value == other.value
+/** Origin of the suppression. */
+class SuppressionEventDataOriginEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SuppressionEventDataOriginEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -79,25 +65,20 @@ class SuppressionEventDataOriginEnum private constructor(
         @JvmField val MANUAL = SuppressionEventDataOriginEnum("manual")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SuppressionEventDataOriginEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SuppressionEventDataOriginEnum(value)
     }
 }
 
 data class SuppressionRemovedEvent(
-    /**
-     * The event type.
-     */
+    /** The event type. */
     val type: SuppressionRemovedEventTypeEnum,
-    /**
-     * Timestamp when the event was emitted.
-     */
+    /** Timestamp when the event was emitted. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    val data: SuppressionEventData
+    val data: SuppressionEventData,
 ) : SdkResource()
 
-/**
- * The event type.
- */
+/** The event type. */
 enum class SuppressionRemovedEventTypeEnum(@JsonValue val value: String) {
     SUPPRESSION_REMOVED("suppression.removed");
 
@@ -106,7 +87,8 @@ enum class SuppressionRemovedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

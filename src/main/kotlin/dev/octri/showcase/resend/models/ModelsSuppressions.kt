@@ -9,119 +9,82 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.resend.SdkResource
 
 data class BatchAddSuppressionsOptions(
-    /**
-     * Email addresses to suppress.
-     */
+    /** Email addresses to suppress. */
     val emails: List<String>
 ) : SdkResource()
 
 data class BatchAddSuppressionsResponseSuccessDataItem(
-    /**
-     * Type of the object.
-     */
+    /** Type of the object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Unique identifier for the suppression.
-     */
-    val id: String? = null
+    /** Unique identifier for the suppression. */
+    val id: String? = null,
 ) : SdkResource()
 
 data class BatchAddSuppressionsResponseSuccess(
-    /**
-     * Array containing the created suppressions.
-     */
+    /** Array containing the created suppressions. */
     val data: List<BatchAddSuppressionsResponseSuccessDataItem>? = null
 ) : SdkResource()
 
-/**
- * Provide either `emails` or `ids`, but not both.
- */
+/** Provide either `emails` or `ids`, but not both. */
 data class BatchRemoveSuppressionsOptions(
-    /**
-     * Email addresses to remove from the suppression list.
-     */
+    /** Email addresses to remove from the suppression list. */
     val emails: List<String>? = null,
-    /**
-     * Suppression IDs to remove from the suppression list.
-     */
-    val ids: List<String>? = null
+    /** Suppression IDs to remove from the suppression list. */
+    val ids: List<String>? = null,
 ) : SdkResource()
 
 data class BatchRemoveSuppressionsResponseSuccessDataItem(
-    /**
-     * Type of the object.
-     */
+    /** Type of the object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Unique identifier for the suppression.
-     */
+    /** Unique identifier for the suppression. */
     val id: String? = null,
-    /**
-     * Indicates whether the suppression was successfully deleted.
-     */
-    val deleted: Boolean? = null
+    /** Indicates whether the suppression was successfully deleted. */
+    val deleted: Boolean? = null,
 ) : SdkResource()
 
 data class BatchRemoveSuppressionsResponseSuccess(
-    /**
-     * Array containing the removed suppressions.
-     */
+    /** Array containing the removed suppressions. */
     val data: List<BatchRemoveSuppressionsResponseSuccessDataItem>? = null
 ) : SdkResource()
 
 data class CreateSuppressionOptions(
-    /**
-     * Email address to suppress.
-     */
+    /** Email address to suppress. */
     val email: String
 ) : SdkResource()
 
 data class CreateSuppressionResponseSuccess(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Unique identifier for the created suppression.
-     */
-    val id: String? = null
+    /** Unique identifier for the created suppression. */
+    val id: String? = null,
 ) : SdkResource()
 
 data class GetSuppressionResponseSuccess(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Unique identifier for the suppression.
-     */
+    /** Unique identifier for the suppression. */
     val id: String? = null,
-    /**
-     * Email address that is suppressed.
-     */
+    /** Email address that is suppressed. */
     val email: String? = null,
-    /**
-     * Origin of the suppression.
-     */
+    /** Origin of the suppression. */
     val origin: GetSuppressionResponseSuccessOriginEnum? = null,
     /**
-     * Identifier of the event that caused the suppression, such as the email that bounced or complained.
+     * Identifier of the event that caused the suppression, such as the email that bounced or
+     * complained.
      */
     @JsonProperty("source_id") val sourceId: String? = null,
-    /**
-     * Timestamp indicating when the suppression was created.
-     */
-    @JsonProperty("created_at") val createdAt: String? = null
+    /** Timestamp indicating when the suppression was created. */
+    @JsonProperty("created_at") val createdAt: String? = null,
 ) : SdkResource()
 
-/**
- * Origin of the suppression.
- */
-class GetSuppressionResponseSuccessOriginEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetSuppressionResponseSuccessOriginEnum && value == other.value
+/** Origin of the suppression. */
+class GetSuppressionResponseSuccessOriginEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetSuppressionResponseSuccessOriginEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -131,42 +94,35 @@ class GetSuppressionResponseSuccessOriginEnum private constructor(
         @JvmField val MANUAL = GetSuppressionResponseSuccessOriginEnum("manual")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetSuppressionResponseSuccessOriginEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetSuppressionResponseSuccessOriginEnum(value)
     }
 }
 
 data class ListSuppressionsResponseSuccessDataItem(
-    /**
-     * Unique identifier for the suppression.
-     */
+    /** Unique identifier for the suppression. */
     val id: String? = null,
-    /**
-     * Email address that is suppressed.
-     */
+    /** Email address that is suppressed. */
     val email: String? = null,
-    /**
-     * Origin of the suppression.
-     */
+    /** Origin of the suppression. */
     val origin: ListSuppressionsResponseSuccessDataItemOriginEnum? = null,
     /**
-     * Identifier of the event that caused the suppression, such as the email that bounced or complained.
+     * Identifier of the event that caused the suppression, such as the email that bounced or
+     * complained.
      */
     @JsonProperty("source_id") val sourceId: String? = null,
-    /**
-     * Timestamp indicating when the suppression was created.
-     */
-    @JsonProperty("created_at") val createdAt: String? = null
+    /** Timestamp indicating when the suppression was created. */
+    @JsonProperty("created_at") val createdAt: String? = null,
 ) : SdkResource()
 
-/**
- * Origin of the suppression.
- */
-class ListSuppressionsResponseSuccessDataItemOriginEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Origin of the suppression. */
+class ListSuppressionsResponseSuccessDataItemOriginEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListSuppressionsResponseSuccessDataItemOriginEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -176,36 +132,25 @@ class ListSuppressionsResponseSuccessDataItemOriginEnum private constructor(
         @JvmField val MANUAL = ListSuppressionsResponseSuccessDataItemOriginEnum("manual")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListSuppressionsResponseSuccessDataItemOriginEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListSuppressionsResponseSuccessDataItemOriginEnum(value)
     }
 }
 
 data class ListSuppressionsResponseSuccess(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Indicates if there are more results available.
-     */
+    /** Indicates if there are more results available. */
     @JsonProperty("has_more") val hasMore: Boolean? = null,
-    /**
-     * Array containing suppression information.
-     */
-    val data: List<ListSuppressionsResponseSuccessDataItem>? = null
+    /** Array containing suppression information. */
+    val data: List<ListSuppressionsResponseSuccessDataItem>? = null,
 ) : SdkResource()
 
 data class RemoveSuppressionResponseSuccess(
-    /**
-     * Type of the response object.
-     */
+    /** Type of the response object. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Unique identifier for the removed suppression.
-     */
+    /** Unique identifier for the removed suppression. */
     val id: String? = null,
-    /**
-     * Indicates whether the suppression was successfully deleted.
-     */
-    val deleted: Boolean? = null
+    /** Indicates whether the suppression was successfully deleted. */
+    val deleted: Boolean? = null,
 ) : SdkResource()

@@ -10,20 +10,14 @@ import dev.octri.showcase.resend.SdkResource
 import java.time.OffsetDateTime
 
 data class EmailComplainedEvent(
-    /**
-     * The event type.
-     */
+    /** The event type. */
     val type: EmailComplainedEventTypeEnum,
-    /**
-     * Timestamp when the event was emitted.
-     */
+    /** Timestamp when the event was emitted. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    val data: OutboundEmailEventData
+    val data: OutboundEmailEventData,
 ) : SdkResource()
 
-/**
- * The event type.
- */
+/** The event type. */
 enum class EmailComplainedEventTypeEnum(@JsonValue val value: String) {
     EMAIL_COMPLAINED("email.complained");
 
@@ -32,26 +26,21 @@ enum class EmailComplainedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class EmailDeliveredEvent(
-    /**
-     * The event type.
-     */
+    /** The event type. */
     val type: EmailDeliveredEventTypeEnum,
-    /**
-     * Timestamp when the event was emitted.
-     */
+    /** Timestamp when the event was emitted. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    val data: OutboundEmailEventData
+    val data: OutboundEmailEventData,
 ) : SdkResource()
 
-/**
- * The event type.
- */
+/** The event type. */
 enum class EmailDeliveredEventTypeEnum(@JsonValue val value: String) {
     EMAIL_DELIVERED("email.delivered");
 
@@ -60,26 +49,21 @@ enum class EmailDeliveredEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class EmailDeliveryDelayedEvent(
-    /**
-     * The event type.
-     */
+    /** The event type. */
     val type: EmailDeliveryDelayedEventTypeEnum,
-    /**
-     * Timestamp when the event was emitted.
-     */
+    /** Timestamp when the event was emitted. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    val data: OutboundEmailEventData
+    val data: OutboundEmailEventData,
 ) : SdkResource()
 
-/**
- * The event type.
- */
+/** The event type. */
 enum class EmailDeliveryDelayedEventTypeEnum(@JsonValue val value: String) {
     EMAIL_DELIVERY_DELAYED("email.delivery_delayed");
 
@@ -88,26 +72,21 @@ enum class EmailDeliveryDelayedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class EmailOpenedEvent(
-    /**
-     * The event type.
-     */
+    /** The event type. */
     val type: EmailOpenedEventTypeEnum,
-    /**
-     * Timestamp when the event was emitted.
-     */
+    /** Timestamp when the event was emitted. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    val data: OutboundEmailEventData
+    val data: OutboundEmailEventData,
 ) : SdkResource()
 
-/**
- * The event type.
- */
+/** The event type. */
 enum class EmailOpenedEventTypeEnum(@JsonValue val value: String) {
     EMAIL_OPENED("email.opened");
 
@@ -116,26 +95,21 @@ enum class EmailOpenedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class EmailScheduledEvent(
-    /**
-     * The event type.
-     */
+    /** The event type. */
     val type: EmailScheduledEventTypeEnum,
-    /**
-     * Timestamp when the event was emitted.
-     */
+    /** Timestamp when the event was emitted. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    val data: OutboundEmailEventData
+    val data: OutboundEmailEventData,
 ) : SdkResource()
 
-/**
- * The event type.
- */
+/** The event type. */
 enum class EmailScheduledEventTypeEnum(@JsonValue val value: String) {
     EMAIL_SCHEDULED("email.scheduled");
 
@@ -144,26 +118,21 @@ enum class EmailScheduledEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class EmailSentEvent(
-    /**
-     * The event type.
-     */
+    /** The event type. */
     val type: EmailSentEventTypeEnum,
-    /**
-     * Timestamp when the event was emitted.
-     */
+    /** Timestamp when the event was emitted. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    val data: OutboundEmailEventData
+    val data: OutboundEmailEventData,
 ) : SdkResource()
 
-/**
- * The event type.
- */
+/** The event type. */
 enum class EmailSentEventTypeEnum(@JsonValue val value: String) {
     EMAIL_SENT("email.sent");
 
@@ -172,7 +141,8 @@ enum class EmailSentEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
